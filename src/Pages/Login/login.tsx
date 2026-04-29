@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import styles from './Login.module.css';
+import styles from './Login.module.scss';
 import api from '../../services/api';
 
-const Login: Function = () => {
+const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
