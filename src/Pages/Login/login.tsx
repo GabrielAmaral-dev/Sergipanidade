@@ -65,7 +65,7 @@ const Login: React.FC = () => {
 
         <div className={styles.divider}>ou</div>
 
-        <p className={styles.signupText}>Ainda não tem uma conta?</p>
+        <p className={styles.signupText}>Ainda não tem uma contaaaaa?</p>
         <button className={styles.btnOutline}>Criar novo cadastro</button>
       </div>
     </div>
