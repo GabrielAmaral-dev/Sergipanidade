@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import styles from './Login.module.css';
-import api from '../../services/api'; // O serviço axios que criamos antes
-import { FiMail, FiLock } from 'react-icons/fi'; // npm install react-icons
+import api from '../../services/api';
 
 const Login: Function = () => {
   const [email, setEmail] = useState('');
@@ -12,7 +11,6 @@ const Login: Function = () => {
     try {
       const response = await api.post('/auth/login', { email, password });
       console.log('Sucesso:', response.data);
-      // Aqui você salvaria o token e redirecionaria
     } catch (error) {
       console.error('Erro ao logar:', error);
     }
