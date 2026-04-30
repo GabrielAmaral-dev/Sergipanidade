@@ -5,6 +5,9 @@
   align-items: center;
   background-color: #f5f3ee;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-image: url('Gemini_Generated_Image_uoi7pjuoi7pjuoi7.png');
+  background-size: 100%;
+  background-repeat: no-repeat;
 }
 
 .card {
@@ -26,8 +29,10 @@
   align-items: center;
 }
 
-.logo span:nth-child(1) { color: #2e7d32; } /* Verde */
-.logo span:nth-child(2) { color: #f57c00; } /* Laranja */
+.logo span:nth-child(1) { background: linear-gradient(45deg, #f2b705 29%, #038c33, #0367a6 65%);
+                          -webkit-background-clip: text;
+                          -webkit-text-fill-color: transparent; } 
+.logo span:nth-child(2) { color: #f57c00; } 
 
 .title {
   font-size: 24px;
