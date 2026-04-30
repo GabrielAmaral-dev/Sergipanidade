@@ -1,19 +1,26 @@
 import React, { useState } from 'react';
 import styles from './Login.module.scss';
 import api from '../../services/api';
+import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import { useNavigate } from 'react-router-dom';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const navigate = useNavigate();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
       const response = await api.post('/auth/login', { email, password });
       console.log('Sucesso:', response.data);
+      
     } catch (error) {
       console.error('Erro ao logar:', error);
     }
+
+    navigate('/Home');
   };
 
   return (
@@ -30,7 +37,7 @@ const Login: React.FC = () => {
           <div className={styles.formGroup}>
             <label>E-mail ou usuário</label>
             <div className={styles.inputWrapper}>
-              
+              <EmailOutlinedIcon className={styles.icon} sx={{ fontSize: 20 }} />
               <input 
                 type="text" 
                 className={styles.input} 
@@ -47,7 +54,7 @@ const Login: React.FC = () => {
               <a href="#" className={styles.forgotPass}>Esqueceu?</a>
             </div>
             <div className={styles.inputWrapper}>
-              
+              <LockOutlinedIcon className={styles.icon} sx={{ fontSize: 20 }} />
               <input 
                 type="password" 
                 className={styles.input} 

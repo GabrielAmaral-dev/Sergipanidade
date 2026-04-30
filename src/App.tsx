@@ -1,25 +1,33 @@
 import React from 'react';
 import logo from './logo.svg';
-import './App.css';
+import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
+import Login from './Pages/Login/login';
+import { Home } from '@mui/icons-material';
+import NavBar from './components/NavBar/NavBar';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Routes>
+        <Route path='' element={<Login />} />
+        <Route
+          path="*"
+          element={
+            <>
+              <NavBar />
+              <main style={{ minHeight: 'calc(100vh - 80px)' }}>
+                <Routes>
+                  <Route path="/Home" element={<Home />} />
+                  
+                  {/* Redirecionamento padrão dentro da área logada */}
+                  <Route path="/" element={<Navigate to="/Home" />} />
+                </Routes>
+              </main>
+            </>
+          }
+        />
+      </Routes>
+    </Router>
   );
 }
 
