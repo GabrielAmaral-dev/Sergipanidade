@@ -4,11 +4,13 @@ import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-d
 import Login from './Pages/Login/login';
 import { Home } from '@mui/icons-material';
 import NavBar from './components/NavBar/NavBar';
+import NewUser from './Pages/NewUser/NewUser';
 
 function App() {
   return (
     <Router>
       <Routes>
+        <Route path='/NewUser' element={<NewUser />} />
         <Route path='' element={<Login />} />
         <Route
           path="*"
