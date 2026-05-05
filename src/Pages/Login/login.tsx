@@ -41,7 +41,7 @@ const Login: React.FC = () => {
               <input 
                 type="text" 
                 className={styles.input} 
-                placeholder="Seu acesso"
+                placeholder="Email ou usuário"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -73,7 +73,9 @@ const Login: React.FC = () => {
         <div className={styles.divider}>ou</div>
 
         <p className={styles.signupText}>Ainda não tem uma conta?</p>
-        <button className={styles.btnOutline}>Criar novo Usuario</button>
+        <button type="button" className={styles.btnOutline} onClick={() => navigate('/NewUser')}>
+          Criar novo Usuario
+        </button>
       </div>
     </div>
   );
