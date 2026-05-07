@@ -7,8 +7,8 @@ function Home(){
 
     return(
         
-        <div >
-            VO FAZE
-        </div>
+        <section className="hero">
+            <h1>Descubra Sergipe</h1>
+        </section>
     )
 }
