@@ -1,10 +1,12 @@
 import React from 'react';
 import logo from './logo.svg';
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
-import Login from './Pages/Login/login';
-import { Home } from '@mui/icons-material';
-import NavBar from './components/NavBar/NavBar';
-import NewUser from './Pages/NewUser/NewUser';
+import Login from './Pages/Login/login.tsx';
+import NavBar from './components/NavBar/NavBar.tsx';
+import NewUser from './Pages/NewUser/NewUser.tsx';
+import Mapa from './Pages/Mapa/Mapa.tsx';
+import Home from './Pages/Home/Home.tsx';
+import Footer from './components/Footer/Footer.tsx';
 
 function App() {
   return (
@@ -17,14 +19,15 @@ function App() {
           element={
             <>
               <NavBar />
-              <main style={{ minHeight: 'calc(100vh - 80px)' }}>
-                <Routes>
-                  <Route path="/Home" element={<Home />} />
-                  
-                  {/* Redirecionamento padrão dentro da área logada */}
-                  <Route path="/" element={<Navigate to="/Home" />} />
-                </Routes>
-              </main>
+                <main style={{ minHeight: 'calc(100vh - 80px)' }}>
+                  <Routes>
+                    <Route path="/Home" element={<Home />} />
+                    
+                    <Route path="/" element={<Navigate to="/Home" />} />
+                    <Route path='/mapa' element={<Mapa />} />
+                  </Routes>
+                </main>
+              <Footer />
             </>
           }
         />
