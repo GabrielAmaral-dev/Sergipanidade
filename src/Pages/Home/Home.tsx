@@ -1,6 +1,6 @@
 import React, {useState} from "react";
 import { useNavigate } from "react-router-dom";
-import NavBar from "../../components/NavBar/NavBar";
+import NavBar from "../../components/NavBar/NavBar.tsx";
 
 function Home(){
     const navigate = useNavigate();
@@ -12,3 +12,5 @@ function Home(){
         </div>
     )
 }
+
+export default Home;

@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8080/api', // Endereço do seu Spring Boot
+  baseURL: 'http://146.235.38.123:8080/', 
   headers: {
     'Content-Type': 'application/json',
   },
