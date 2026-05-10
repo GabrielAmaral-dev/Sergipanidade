@@ -8,7 +8,7 @@ function Home(){
     return(
         
         <div >
-            VO FAZE
+            VO FAZER
         </div>
     )
 }
