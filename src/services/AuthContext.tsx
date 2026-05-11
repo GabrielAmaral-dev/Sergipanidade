@@ -26,12 +26,20 @@ export const AuthProvider = ({ children }: any) => {
         const token = localStorage.getItem("@Sergipanidade:token");
 
         if (recoveredUser && token) {
-            setUsuario(JSON.parse(recoveredUser));
+            if(recoveredUser === "undefined" || token === "undefined"){
+                localStorage.removeItem("@Sergipanidade:user");
+                localStorage.removeItem("@Sergipanidade:token");
+                setUsuario(null);
+            } else {
+                setUsuario(JSON.parse(recoveredUser));
+            }
         }
         setLoading(false);
     }, []);
 
     const loginSession = (usuario: User, token: string) => {
+        if(!usuario || !token) return;
+        if(usuario === undefined) return;
         localStorage.setItem("@Sergipanidade:user", JSON.stringify(usuario));
         localStorage.setItem("@Sergipanidade:token", token);
         setUsuario(usuario);

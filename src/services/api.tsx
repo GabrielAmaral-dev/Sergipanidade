@@ -18,4 +18,19 @@ export const login = async (identifier: any, senha: any) => {
   }
 }
 
+export const getLocais = async () => {
+  const token = localStorage.getItem("@Sergipanidade:token");
+  try {
+    const response = await api.get('/locais', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao buscar locais:', error);
+    throw error;
+  }
+}
+
 export default api;

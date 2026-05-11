@@ -70,7 +70,7 @@ const Login: React.FC = () => {
             </div>
           </div>
 
-          <button type="submit" className={styles.btnPrimary}>
+          <button type="submit" className={styles.btnPrimary} onSubmit={handleLogin}>
             Acessar conta
           </button>
         </form>
