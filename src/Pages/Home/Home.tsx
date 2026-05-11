@@ -1,9 +1,36 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import styles from './Home.module.scss';
 
+/* ─── hook: scroll-reveal ─────────────────────────────────────────────────── */
+function useScrollReveal(selector = '[data-reveal]') {
+    useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(selector);
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+            entry.target.classList.add(styles.revealed);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -48px 0px' }
+    );
+
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [selector]);
+}
+
+/* ─── component ───────────────────────────────────────────────────────────── */
 function Home() {
+  useScrollReveal();
+
   return (
     <div className={styles.homePage}>
+
+      {/* ── HERO ─────────────────────────────────────────────────────────── */}
       <section className={styles.hero}>
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
@@ -20,7 +47,12 @@ function Home() {
         </div>
       </section>
 
-      <section className={styles.categories}>
+      {/* ── CATEGORIES ───────────────────────────────────────────────────── */}
+      <section
+        className={styles.categories}
+        data-reveal
+        data-delay="0"
+      >
         <div className={styles.sectionHeader}>
           <div>
             <span>Explore por Categorias</span>
@@ -30,22 +62,29 @@ function Home() {
         </div>
 
         <div className={styles.categoryGrid}>
-          <article className={styles.categoryCard}>
-            <h3>Restaurantes</h3>
-            <p>Sabores regionais e experiências gastronômicas em Sergipe.</p>
-          </article>
-          <article className={styles.categoryCard}>
-            <h3>Hotéis</h3>
-            <p>Conforto e localização ideal para sua estadia.</p>
-          </article>
-          <article className={styles.categoryCard}>
-            <h3>Cultura</h3>
-            <p>Patrimônios históricos e eventos tradicionais para aproveitar.</p>
-          </article>
+          {[
+            { title: 'Restaurantes', desc: 'Sabores regionais e experiências gastronômicas em Sergipe.' },
+            { title: 'Hotéis',       desc: 'Conforto e localização ideal para sua estadia.' },
+            { title: 'Cultura',      desc: 'Patrimônios históricos e eventos tradicionais para aproveitar.' },
+          ].map((card, i) => (
+            <article
+              key={card.title}
+              className={`${styles.categoryCard} ${styles.revealItem}`}
+              data-reveal
+              style={{ '--delay': `${i * 100}ms` } as React.CSSProperties}
+            >
+              <h3>{card.title}</h3>
+              <p>{card.desc}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className={styles.mapSection}>
+      {/* ── MAP ──────────────────────────────────────────────────────────── */}
+      <section
+        className={styles.mapSection}
+        data-reveal
+      >
         <div className={styles.mapCard}>
           <span>Explore o Mapa</span>
           <h2>Veja os principais pontos turísticos de Sergipe em um só lugar.</h2>
@@ -57,24 +96,34 @@ function Home() {
         </div>
       </section>
 
-      <section className={styles.highlightSection}>
+      {/* ── HIGHLIGHTS ───────────────────────────────────────────────────── */}
+      <section
+        className={styles.highlightSection}
+        data-reveal
+      >
         <div className={styles.sectionHeader}>
           <div>
             <span>O melhor de Sergipe</span>
           </div>
         </div>
         <div className={styles.highlightGrid}>
-          <article className={styles.highlightCard}>
-            <h3>Cristo do Gongo</h3>
-          </article>
-          <article className={styles.highlightCard}>
-            <h3>História e arquitetura de São Cristóvão</h3>
-          </article>
-          <article className={styles.highlightCard}>
-            <h3>Praias e natureza</h3>
-          </article>
+          {[
+            'Cristo do Gongo',
+            'História e arquitetura de São Cristóvão',
+            'Praias e natureza',
+          ].map((title, i) => (
+            <article
+              key={title}
+              className={`${styles.highlightCard} ${styles.revealItem}`}
+              data-reveal
+              style={{ '--delay': `${i * 120}ms` } as React.CSSProperties}
+            >
+              <h3>{title}</h3>
+            </article>
+          ))}
         </div>
       </section>
+
     </div>
   );
 }
