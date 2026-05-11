@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './Login.module.scss';
-import api from '../../services/api';
+import api, { login } from '../../services/api.tsx';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useNavigate } from 'react-router-dom';
@@ -13,14 +13,15 @@ const Login: React.FC = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await api.post('/auth/login', { email, password });
-      console.log('Sucesso:', response.data);
-      
+      const response = await login(email, password);
+      console.log('Sucesso:', response);
+      if (response.token) {
+        navigate('/Home');
+      }
     } catch (error) {
       console.error('Erro ao logar:', error);
     }
-
-    navigate('/Home');
+    
   };
 
   return (

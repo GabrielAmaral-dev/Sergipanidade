@@ -20,7 +20,7 @@ function NavBar() {
       <ul className={styles.menu}>
         <li>
           <NavLink 
-            to="/inicio" 
+            to="/Home" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
           >
             Início

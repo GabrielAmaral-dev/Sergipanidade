@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './NewUser.module.scss';
-import api from '../../services/api';
+import api from '../../services/api.tsx';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useNavigate } from 'react-router-dom';
@@ -26,11 +26,11 @@ const NewUser: React.FC = () => {
     e.preventDefault();
     
     try {
-      const response = await api.post('/auth/login', { email, password });
+      const response = await api.post('/auth/register', { email: email, senha: password, nome: usuario, isAdmin: false });
       console.log('Sucesso:', response.data);
       
     } catch (error) {
-      console.error('Erro ao logar:', error);
+      console.error('Erro ao registrar:', error);
     }
 
     navigate('/Home');
@@ -48,13 +48,13 @@ const NewUser: React.FC = () => {
 
         <form onSubmit={handleLogin}>
           <div className={styles.formGroup}>
-            <label>E-mail ou usuário</label>
+            <label>E-mail</label>
             <div className={styles.inputWrapper}>
               <EmailOutlinedIcon className={styles.icon} sx={{ fontSize: 20 }} />
               <input 
                 type="text" 
                 className={styles.input} 
-                placeholder="Novo Email ou usuário"
+                placeholder="Novo Email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
