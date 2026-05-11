@@ -7,6 +7,7 @@ import NewUser from './Pages/NewUser/NewUser.tsx';
 import Mapa from './Pages/Mapa/Mapa.tsx';
 import Home from './Pages/Home/Home.tsx';
 import Footer from './components/Footer/Footer.tsx';
+import Profile from './Pages/UserPage/Profile';
 
 function App() {
   return (
@@ -25,6 +26,8 @@ function App() {
                     
                     <Route path="/" element={<Navigate to="/Home" />} />
                     <Route path='/mapa' element={<Mapa />} />
+                    
+                    <Route path="/perfil" element={<Profile />} />
                   </Routes>
                 </main>
               <Footer />

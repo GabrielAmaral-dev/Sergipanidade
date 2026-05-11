@@ -55,7 +55,12 @@ function NavBar() {
       
       <div className={styles.actions}>
         <SearchIcon className={styles.icon} />
-        <AccountCircleOutlinedIcon className={styles.icon} />
+        {/* Adicionado o evento onClick e o cursor pointer para indicar que é clicável */}
+        <AccountCircleOutlinedIcon 
+          className={styles.icon} 
+          onClick={() => navigate('/perfil')} 
+          style={{ cursor: 'pointer' }}
+        />
       </div>
     </nav>
   );
