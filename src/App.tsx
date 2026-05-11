@@ -7,31 +7,35 @@ import NewUser from './Pages/NewUser/NewUser.tsx';
 import Mapa from './Pages/Mapa/Mapa.tsx';
 import Home from './Pages/Home/Home.tsx';
 import Footer from './components/Footer/Footer.tsx';
+import { AuthProvider } from './services/AuthContext.tsx';
 
 function App() {
   return (
+    
     <Router>
-      <Routes>
-        <Route path='/NewUser' element={<NewUser />} />
-        <Route path='' element={<Login />} />
-        <Route
-          path="*"
-          element={
-            <>
-              <NavBar />
-                <main style={{ minHeight: 'calc(100vh - 80px)' }}>
-                  <Routes>
-                    <Route path="/Home" element={<Home />} />
-                    
-                    <Route path="/" element={<Navigate to="/Home" />} />
-                    <Route path='/mapa' element={<Mapa />} />
-                  </Routes>
-                </main>
-              <Footer />
-            </>
-          }
-        />
-      </Routes>
+      <AuthProvider>
+        <Routes>
+          <Route path='/NewUser' element={<NewUser />} />
+          <Route path='' element={<Login />} />
+          <Route
+            path="*"
+            element={
+              <>
+                <NavBar />
+                  <main style={{ minHeight: 'calc(100vh - 80px)' }}>
+                    <Routes>
+                      <Route path="/Home" element={<Home />} />
+                      
+                      <Route path="/" element={<Navigate to="/Home" />} />
+                      <Route path='/mapa' element={<Mapa />} />
+                    </Routes>
+                  </main>
+                <Footer />
+              </>
+            }
+          />
+        </Routes>
+      </AuthProvider>
     </Router>
   );
 }
