@@ -1,134 +1,514 @@
-/* --- CONTAINER E CENTRALIZAÇÃO --- */
-.container {
+/* ==========================================================================
+   LAYOUT GERAL E CAPA
+   ========================================================================== */
+.pageContainer {
   min-height: 100vh;
-  background-color: #fff3dd;
-  padding: 40px 20px;
-  display: flex;
-  justify-content: center;
+  background-color: #fafafa;
   font-family: 'Comfortaa', sans-serif;
+  padding-bottom: 60px;
 }
 
-.content {
+.coverPhotoContainer {
   width: 100%;
-  max-width: 500px;
+  padding: 0 20px;
+  max-width: 1300px; /* Aumentado ligeiramente para acomodar o gap maior */
+  margin: 0 auto;
+  padding-top: 20px;
+}
+
+.coverPhoto {
+  width: 100%;
+  height: 250px;
+  border-radius: 20px;
+  background: linear-gradient(to right, #2b2b2b, #4a4a4a);
+  background-size: cover;
+  background-position: center;
+  position: relative; 
+}
+
+.editCoverBtn {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+
+  &:hover {
+    transform: scale(1.1);
+    background-color: #ff6b00;
+  }
+}
+
+.mainLayout {
+  display: flex;
+  gap: 80px; /* <--- ALTERAÇÃO PRINCIPAL: Espaçamento aumentado de 40px para 80px */
+  max-width: 1300px; /* Ajustado para acompanhar o container da capa */
+  margin: 0 auto;
+  padding: 0 20px;
+  margin-top: -60px;
+  
+  @media (max-width: 900px) {
+    flex-direction: column;
+    margin-top: -80px;
+    gap: 40px; /* Volta para 40px no mobile para não ficar um buraco gigante */
+  }
+}
+
+/* ==========================================================================
+   COLUNA ESQUERDA (SIDEBAR E PERFIL)
+   ========================================================================== */
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  
+  @media (max-width: 900px) {
+    width: 100%;
+    align-items: center;
+  }
+}
+
+.profileHeader {
+  display: flex;
+  flex-direction: column;
+  
+  @media (max-width: 900px) {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+.avatarWrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  padding: 5px;
+  background: #fafafa;
+  margin-bottom: 15px;
+}
+
+.avatarImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #1e293b;
+}
+
+.editPhotoBtn {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #ff6b00;
+  color: white;
+  border: 2px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  
+  &:hover { transform: scale(1.1); }
+}
+
+.nameAndSettings {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  
+  @media (max-width: 900px) {
+    justify-content: center;
+    gap: 15px;
+  }
+}
+
+.nameTitles {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-size: 1.8rem;
+  color: #111;
+  margin: 0;
+  font-weight: 800;
+}
+
+.userUsername {
+  color: #ff6b00;
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin: 2px 0 10px 0;
+}
+
+.settingsBtn {
+  background: transparent;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  margin-top: 5px;
+  
+  &:hover { background: #f0f0f0; color: #ff6b00; }
+}
+
+.userLocation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+  
+  svg { color: #ff6b00; }
+}
+
+/* --- CARDS DA SIDEBAR --- */
+.infoCard {
+  background: white;
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid #eee;
+  width: 100%;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+  
+  h3 { margin: 0; font-size: 1.1rem; color: #111; font-weight: bold; }
+}
+
+.cardHeaderFlex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cardHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  
+  h3 { margin: 0; font-size: 1.1rem; color: #111; font-weight: bold; }
+}
+
+.headerIcon { color: #ff6b00; }
+
+.bioText {
+  color: #555;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.statsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  
+  span { color: #666; }
+  strong { color: #111; font-weight: bold; }
+}
+
+.badgesContainer {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.badgeItem {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: help; 
+  transition: transform 0.2s;
+  
+  &:hover { transform: scale(1.1); }
+}
+
+/* ==========================================================================
+   COLUNA DIREITA (CONTEÚDO PRINCIPAL)
+   ========================================================================== */
+.contentArea {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-top: 80px;
+  
+  @media (max-width: 900px) {
+    margin-top: 0;
+  }
+}
+
+.sectionBlock {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
-/* --- HEADER CARD --- */
-.headerCard {
-  background: white; padding: 30px; border-radius: 25px; text-align: center;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.05); position: relative;
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  
+  h2 { margin: 0 0 5px 0; font-size: 1.5rem; color: #111; }
+  p { margin: 0; color: #666; font-size: 0.9rem; }
 }
 
-.settingsBtn {
-  position: absolute; top: 20px; right: 20px; background: transparent;
-  border: none; color: #999; cursor: pointer; transition: 0.3s;
-  &:hover { color: #ff823a; }
+.seeAllBtn {
+  background: transparent;
+  border: none;
+  color: #ff6b00;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0;
+  
+  &:hover { text-decoration: underline; }
 }
 
-.avatarWrapper { position: relative; width: 100px; height: 100px; margin: 0 auto 15px; }
-.avatarIcon { font-size: 100px !important; color: #ff823a; }
-.avatarImage { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid white; }
-
-.editBtn {
-  position: absolute; bottom: 0; right: 0; background: #ff823a; color: white;
-  border: none; border-radius: 50%; padding: 6px; cursor: pointer; display: flex;
+/* --- CARDS DE FAVORITOS --- */
+.favoritesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
 }
 
-.userName { color: #333; margin: 10px 0 2px; font-size: 1.5rem; display: flex; justify-content: center; align-items: center; gap: 8px; }
-.userPronouns { font-size: 0.9rem; color: #888; font-weight: normal; }
-.userUsername { color: #ff823a; font-weight: bold; font-size: 0.9rem; margin-bottom: 8px; }
-.userLocation { display: flex; align-items: center; justify-content: center; gap: 4px; color: #666; font-size: 0.85rem; margin-bottom: 12px; svg {color: #ff823a;} }
-.userLevel { background: #dcfd8b; color: #4a5d23; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block; }
-.userBio { margin-top: 15px; color: #666; font-size: 0.9rem; line-height: 1.4; }
-
-/* --- ESTATÍSTICAS / ABAS --- */
-.statsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-.statTile {
-  background: white; padding: 20px; border-radius: 20px; display: flex; align-items: center; gap: 15px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.05); cursor: pointer; border: 2px solid transparent; transition: 0.3s;
-  &:hover { transform: translateY(-3px); }
+.favoriteCard {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
 }
-.activeTile { border-color: #ff823a; background-color: #fffaf0; }
-.statIcon { color: #ff823a; font-size: 2rem !important; }
-.statInfo { display: flex; flex-direction: column; strong {font-size: 1.4rem; color: #333;} span {font-size: 0.75rem; color: #999; text-transform: uppercase;} }
 
-/* --- CONTEÚDO DAS ABAS --- */
-.tabContent { animation: fadeIn 0.4s ease-in-out; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.favImageWrapper {
+  position: relative;
+  height: 160px;
+  
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
 
-.passportSection { background: white; padding: 25px; border-radius: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
-.sectionTitle { margin-bottom: 20px; font-size: 1.1rem; color: #333; border-left: 4px solid #ff823a; padding-left: 10px; }
-.medalsGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
-.medal { background: #f9f9f9; padding: 15px; border-radius: 15px; text-align: center; filter: grayscale(1); opacity: 0.6; transition: 0.3s; cursor: help; }
-.medalIcon { font-size: 2.5rem; margin-bottom: 8px; }
-.unlocked { filter: grayscale(0); opacity: 1; background: #fff3dd; border: 1px solid #fdd5bd; }
+.favCategory {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #ff6b00;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
 
-.visitedDetailedSection { display: flex; flex-direction: column; gap: 15px; }
-.placeCard { background: white; padding: 20px; border-radius: 20px; display: flex; align-items: center; gap: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.2s; &:hover {transform: scale(1.02); border-left: 5px solid #ff823a;}}
-.placeIconWrapper { background-color: #fff3dd; width: 50px; height: 50px; border-radius: 50%; display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
-.placeCardIcon { color: #ff823a; }
-.placeDetails { display: flex; flex-direction: column; flex-grow: 1; h4 {margin: 0 0 5px 0; color: #333;} }
-.placeType { font-size: 0.75rem; color: #4a5d23; background-color: #dcfd8b; padding: 2px 8px; border-radius: 10px; align-self: flex-start; margin-bottom: 8px; font-weight: bold; }
-.placeMeta { display: flex; justify-content: space-between; align-items: center; }
-.placeDate { display: flex; align-items: center; gap: 5px; font-size: 0.8rem; color: #888; }
-.placeRating { display: flex; color: #ffd700; }
+.favContent {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  
+  h3 { margin: 0; font-size: 1.2rem; color: #111; }
+  p { margin: 0; color: #666; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; svg {color: #ff6b00;} }
+}
 
-/* --- MODAIS (CORRIGIDO PARA CENTRALIZAÇÃO E SCROLL) --- */
+.favFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.stars { color: #ffc107; display: flex; }
+.heartIcon { color: #ff6b00; cursor: pointer; }
+
+/* --- LISTA DE HISTÓRICO --- */
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.historyCard {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 20px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  
+  @media (max-width: 600px) { flex-wrap: wrap; }
+}
+
+.historyImage {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.historyDetails {
+  flex-grow: 1;
+  h4 { margin: 0 0 5px 0; font-size: 1.1rem; color: #111; }
+  p { margin: 0; color: #666; font-size: 0.9rem; }
+}
+
+.historyDate {
+  background: #f5f5f5;
+  color: #666;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   MODAIS
+   ========================================================================== */
 .modalOverlay {
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5); z-index: 1000;
-  display: flex; justify-content: center; align-items: center; /* CENTRALIZAÇÃO TOTAL */
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0; 
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px; 
 }
 
 .modalContent {
-  background-color: white; width: 90%; max-width: 450px; border-radius: 25px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.15); overflow: hidden;
-  display: flex; flex-direction: column; max-height: 85vh; /* TRAVA ALTURA */
+  background-color: white;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px); 
+  overflow: hidden; 
 }
 
-.modalHeader { background-color: #fff3dd; padding: 20px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
-.modalFooter { padding: 20px; background-color: #fafafa; display: flex; justify-content: flex-end; gap: 15px; border-top: 1px solid #eee; flex-shrink: 0; }
+.modalHeader {
+  background-color: white;
+  padding: 20px 25px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0; 
+
+  h3 { margin: 0; color: #111; font-size: 1.2rem; }
+}
+
+.closeModalBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #999;
+  display: flex;
+  align-items: center;
+  padding: 5px;
+  border-radius: 50%;
+  
+  &:hover { color: #ff6b00; background: #f0f0f0; }
+}
 
 .scrollableBody {
-  padding: 30px; overflow-y: auto; overflow-x: hidden; /* SCROLL VERTICAL ATIVO */
-  display: flex; flex-direction: column; gap: 20px;
-  flex: 1 1 auto; min-height: 0; /* PERMITE ENCOLHER PARA ROLAR */
+  padding: 25px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1 1 auto; 
+  min-height: 0; 
   overscroll-behavior: contain;
   
   &::-webkit-scrollbar { width: 6px; }
-  &::-webkit-scrollbar-thumb { background: #fdd5bd; border-radius: 10px; }
+  &::-webkit-scrollbar-thumb { background: #ddd; border-radius: 10px; }
 }
 
-.modalBody { padding: 30px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.modalFooter {
+  padding: 15px 25px;
+  background-color: #fafafa;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  flex-shrink: 0; 
+}
 
-/* --- FORMULÁRIOS --- */
+/* --- FORMULÁRIOS MODAL --- */
 .formGroup { display: flex; flex-direction: column; text-align: left; width: 100%; }
 .formRow { display: flex; gap: 15px; width: 100%; .formGroup { flex: 1; min-width: 0; } }
 .formLabel { font-size: 0.85rem; color: #555; margin-bottom: 8px; font-weight: bold; }
 .inputField, .textareaField {
   width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 12px;
   font-family: inherit; background-color: #f9f9f9; transition: 0.3s;
-  &:focus { outline: none; border-color: #ff823a; background-color: #fff; box-shadow: 0 0 0 3px rgba(255, 130, 58, 0.2); }
+  &:focus { outline: none; border-color: #ff6b00; background-color: #fff; box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2); }
 }
+.textareaField { resize: vertical; min-height: 80px; }
 
-/* --- PRIVACIDADE --- */
-.privacySection { background-color: #fffaf0; border: 1px solid #fdd5bd; border-radius: 12px; overflow: hidden; }
+/* --- PRIVACIDADE (MODAL) --- */
+.privacySection { background-color: #fafafa; border: 1px solid #eee; border-radius: 12px; overflow: hidden; }
 .privacyHeader { display: flex; justify-content: space-between; align-items: center; padding: 15px; cursor: pointer; font-weight: bold; color: #555; }
 .privacyHeaderLeft { display: flex; align-items: center; gap: 10px; }
-.privacyIcon { color: #ff823a; }
-.privacyOptions { display: flex; flex-direction: column; padding: 15px; gap: 10px; border-top: 1px dashed #fdd5bd; animation: expandDown 0.3s ease-out; }
+.privacyIcon { color: #ff6b00; }
+.privacyOptions { display: flex; flex-direction: column; padding: 15px; gap: 10px; border-top: 1px dashed #eee; animation: expandDown 0.3s ease-out; }
 @keyframes expandDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 .privacyOptionBtn { display: flex; align-items: center; gap: 10px; padding: 12px; background: white; border: 1px solid #eee; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
 .dangerBtn { color: #dc3545; &:hover { background-color: #fff5f5; border-color: #dc3545; } }
 
-/* --- BOTÕES MODAL --- */
+/* --- BOTÕES MODAIS --- */
 .cancelBtn, .saveBtn { padding: 10px 20px; border-radius: 10px; font-weight: bold; cursor: pointer; border: none; }
-.saveBtn { background-color: #dcfd8b; color: #4a5d23; &:disabled { background-color: #ddd; cursor: not-allowed; } }
+.cancelBtn { background-color: #eee; color: #666; &:hover { background-color: #ddd; } }
+.saveBtn { background-color: #ff6b00; color: white; &:hover { background-color: #e65c00; } &:disabled { background-color: #ddd; cursor: not-allowed; } }
 
-/* --- FOTO --- */
-.previewAvatarWrapper { width: 150px; height: 150px; border-radius: 50%; border: 6px solid #ff823a; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+/* --- FOTO MODAL --- */
+.previewAvatarWrapper { width: 150px; height: 150px; border-radius: 50%; border: 6px solid #fafafa; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin: 0 auto; }
 .previewAvatarImage { width: 100%; height: 100%; object-fit: cover; }
-.chooseImageBtn { background-color: #ff823a; color: white; border: none; padding: 12px 25px; border-radius: 15px; font-weight: bold; cursor: pointer; }
+.previewCoverWrapper { width: 100%; height: 150px; border-radius: 12px; border: 2px dashed #ccc; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+.previewCoverImage { width: 100%; height: 100%; object-fit: cover; }
+.placeholderAvatar { width: 100%; height: 100%; background: #1e293b; color: white; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+.chooseImageBtn { background-color: #ff6b00; color: white; border: none; padding: 12px 25px; border-radius: 15px; font-weight: bold; cursor: pointer; margin: 0 auto; display: block; }

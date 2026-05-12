@@ -1,16 +1,19 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from './Profile.module.scss';
 
 // Ícones do Material UI
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
-import MapIcon from '@mui/icons-material/Map';
 import EditIcon from '@mui/icons-material/Edit';
 import CloseIcon from '@mui/icons-material/Close';
 import SettingsIcon from '@mui/icons-material/Settings';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import StarIcon from '@mui/icons-material/Star';
+import FavoriteIcon from '@mui/icons-material/Favorite';
+import AssignmentIndIcon from '@mui/icons-material/AssignmentInd';
+import BeachAccessIcon from '@mui/icons-material/BeachAccess';
+import RestaurantIcon from '@mui/icons-material/Restaurant';
+import AccountBalanceIcon from '@mui/icons-material/AccountBalance';
 import LockIcon from '@mui/icons-material/Lock';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
@@ -19,29 +22,30 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 
 const Profile: React.FC = () => {
-  // Aba inicial: Medalhas
-  const [activeTab, setActiveTab] = useState<'medalhas' | 'locais'>('medalhas');
+  const navigate = useNavigate();
 
   const [user, setUser] = useState({
-    name: "Viajante Sergipano",
-    username: "viajante_aju",
-    pronouns: "Ele/Dele",
-    location: "Aracaju, SE",
-    level: "Explorador Nível 5",
-    bio: "Apaixonado pela culinária de Aracaju e pelas praias do litoral sul.",
-    stats: { visited: 12, reviews: 8, medals: 4 },
-    visitedPlacesDetailed: [
-      { id: 1, name: "Praia de Atalaia", type: "Praia", date: "08 Mai 2026", rating: 5 },
-      { id: 2, name: "Museu da Gente Sergipana", type: "Cultura", date: "02 Mai 2026", rating: 5 },
-      { id: 3, name: "Cânion do Xingó", type: "Natureza", date: "15 Abr 2026", rating: 4 },
-      { id: 4, name: "Passarela do Caranguejo", type: "Gastronomia", date: "10 Abr 2026", rating: 5 },
-      { id: 5, name: "Orla Pôr do Sol", type: "Lazer", date: "28 Mar 2026", rating: 4 }
+    name: "Mateus Oliveira",
+    username: "mateus_oliveira",
+    location: "Aracaju, Sergipe",
+    bio: "Explorador nato das belezas sergipanas. Adoro descobrir novos sabores na Orla de Atalaia e trilhas escondidas pelo interior do nosso estado.",
+    memberSince: "Março 2023",
+    totalVisits: 42,
+    reviewsCount: 18,
+    favorites: [
+      { id: 1, name: "Mercado Central", category: "ARTESANATO", location: "Centro, Aracaju", rating: 5, image: "https://placehold.co/400x200/e2e8f0/64748b?text=Mercado" },
+      { id: 2, name: "Mangue e Piche", category: "GASTRONOMIA", location: "Mosqueiro, Aracaju", rating: 5, image: "https://placehold.co/400x200/e2e8f0/64748b?text=Restaurante" }
+    ],
+    history: [
+      { id: 1, name: "Canyon de Xingó", location: "Canindé de São Francisco, SE", date: "12 JAN 2024", image: "https://placehold.co/100x100/e2e8f0/64748b?text=Xingo" },
+      { id: 2, name: "Praça São Francisco", location: "São Cristóvão, SE", date: "05 DEZ 2023", image: "https://placehold.co/100x100/e2e8f0/64748b?text=Praca" },
+      { id: 3, name: "Praia do Saco", location: "Estância, SE", date: "15 OUT 2023", image: "https://placehold.co/100x100/e2e8f0/64748b?text=Praia" }
     ]
   });
 
-  // Estados das Modais
-  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
+  const [editingPhotoType, setEditingPhotoType] = useState<'avatar' | 'cover' | null>(null);
   const [currentAvatar, setCurrentAvatar] = useState<string | null>(null);
+  const [currentCover, setCurrentCover] = useState<string | null>(null);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -49,159 +53,213 @@ const Profile: React.FC = () => {
   const [isSettingsModalOpen, setIsSettingsModalOpen] = useState(false);
   const [editName, setEditName] = useState("");
   const [editUsername, setEditUsername] = useState("");
-  const [editPronouns, setEditPronouns] = useState("");
   const [editLocation, setEditLocation] = useState("");
   const [editBio, setEditBio] = useState("");
   const [isPrivacyMenuOpen, setIsPrivacyMenuOpen] = useState(false);
 
-  // Bloquear scroll do fundo quando modal estiver aberta
   useEffect(() => {
-    if (isSettingsModalOpen || isPhotoModalOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'auto';
-    }
+    if (isSettingsModalOpen || editingPhotoType !== null) document.body.style.overflow = 'hidden';
+    else document.body.style.overflow = 'auto';
     return () => { document.body.style.overflow = 'auto'; };
-  }, [isSettingsModalOpen, isPhotoModalOpen]);
+  }, [isSettingsModalOpen, editingPhotoType]);
 
-  const handleOpenPhotoModal = () => { setIsPhotoModalOpen(true); setSelectedImage(null); setPreviewUrl(currentAvatar); };
-  const handleClosePhotoModal = () => { setIsPhotoModalOpen(false); setSelectedImage(null); setPreviewUrl(null); };
-  
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    if (event.target.files && event.target.files[0]) {
-      const file = event.target.files[0];
+  const handleOpenPhotoModal = (type: 'avatar' | 'cover') => { 
+    setEditingPhotoType(type); 
+    setSelectedImage(null); 
+    setPreviewUrl(type === 'avatar' ? currentAvatar : currentCover); 
+  };
+  const handleClosePhotoModal = () => { 
+    setEditingPhotoType(null); 
+    setSelectedImage(null); 
+    setPreviewUrl(null); 
+  };
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
       setSelectedImage(file);
       const reader = new FileReader();
       reader.onloadend = () => setPreviewUrl(reader.result as string);
       reader.readAsDataURL(file);
     }
   };
-
-  const handleSavePhoto = () => { if (selectedImage) setCurrentAvatar(previewUrl); handleClosePhotoModal(); };
+  const handleSavePhoto = () => { 
+    if (selectedImage) {
+      if (editingPhotoType === 'avatar') setCurrentAvatar(previewUrl);
+      else setCurrentCover(previewUrl);
+    }
+    handleClosePhotoModal(); 
+  };
 
   const handleOpenSettingsModal = () => {
-    setEditName(user.name); setEditUsername(user.username); setEditPronouns(user.pronouns); setEditLocation(user.location); setEditBio(user.bio);   
-    setIsSettingsModalOpen(true);
-    setIsPrivacyMenuOpen(false);
+    setEditName(user.name); setEditUsername(user.username); setEditLocation(user.location); setEditBio(user.bio);   
+    setIsSettingsModalOpen(true); setIsPrivacyMenuOpen(false);
   };
-  
   const handleCloseSettingsModal = () => setIsSettingsModalOpen(false);
-  
   const handleSaveSettings = () => {
-    setUser(prev => ({ ...prev, name: editName, username: editUsername, pronouns: editPronouns, location: editLocation, bio: editBio }));
+    setUser(prev => ({ ...prev, name: editName, username: editUsername, location: editLocation, bio: editBio }));
     handleCloseSettingsModal();
   };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.content}>
-        
-        {/* header */}
-        <section className={styles.headerCard}>
-          <button className={styles.settingsBtn} title="Editar Perfil" onClick={handleOpenSettingsModal}>
-            <SettingsIcon />
+    <div className={styles.pageContainer}>
+      
+      <div className={styles.coverPhotoContainer}>
+        <div className={styles.coverPhoto} style={currentCover ? { backgroundImage: `url(${currentCover})` } : {}}>
+          <button className={styles.editCoverBtn} onClick={() => handleOpenPhotoModal('cover')} title="Alterar foto de capa">
+            <EditIcon fontSize="small" />
           </button>
+        </div>
+      </div>
+
+      <div className={styles.mainLayout}>
+        
+        {/* COLUNA ESQUERDA (Sidebar) */}
+        <aside className={styles.sidebar}>
           
-          <div className={styles.avatarWrapper}>
-            {currentAvatar ? (
-                <img src={currentAvatar} alt="Avatar" className={styles.avatarImage} />
-            ) : (
-                <AccountCircleIcon className={styles.avatarIcon} />
-            )}
-            <button className={styles.editBtn} onClick={handleOpenPhotoModal} title="Alterar foto">
-                <EditIcon />
-            </button>
-          </div>
-          
-          <h2 className={styles.userName}>{user.name} <span className={styles.userPronouns}>({user.pronouns})</span></h2>
-          <p className={styles.userUsername}>@{user.username}</p>
-          <p className={styles.userLocation}><LocationOnIcon fontSize="small" /> {user.location}</p>
-          <span className={styles.userLevel}>{user.level}</span>
-          <p className={styles.userBio}>{user.bio}</p>
-        </section>
-
-        {/* abas clicáveis */}
-        <section className={styles.statsGrid}>
-          <div 
-            className={`${styles.statTile} ${activeTab === 'medalhas' ? styles.activeTile : ''}`}
-            onClick={() => setActiveTab('medalhas')}
-          >
-            <EmojiEventsIcon className={styles.statIcon} />
-            <div className={styles.statInfo}>
-              <strong>{user.stats.medals}</strong>
-              <span>Medalhas</span>
+          <div className={styles.profileHeader}>
+            <div className={styles.avatarWrapper}>
+              <img 
+                src={currentAvatar || "https://placehold.co/150x150/1e293b/ffffff?text=M"} 
+                alt="Avatar" 
+                className={styles.avatarImage} 
+              />
+              <button className={styles.editPhotoBtn} onClick={() => handleOpenPhotoModal('avatar')} title="Alterar foto de perfil">
+                <EditIcon fontSize="small" />
+              </button>
             </div>
-          </div>
-
-          <div 
-            className={`${styles.statTile} ${activeTab === 'locais' ? styles.activeTile : ''}`}
-            onClick={() => setActiveTab('locais')}
-          >
-            <MapIcon className={styles.statIcon} />
-            <div className={styles.statInfo}>
-              <strong>{user.stats.visited}</strong>
-              <span>Locais</span>
-            </div>
-          </div>
-        </section>
-
-        {/* conteúdo dinâmico */}
-        <div className={styles.tabContent}>
-          {activeTab === 'medalhas' ? (
-            <section className={styles.passportSection}>
-              <h3 className={styles.sectionTitle}>Meu Passaporte</h3>
-              <div className={styles.medalsGrid}>
-                <div className={`${styles.medal} ${styles.unlocked}`} title="Visitou 10 praias">
-                  <div className={styles.medalIcon}>🦀</div>
-                  <span>Caranguejo de Ouro</span>
-                </div>
-                <div className={`${styles.medal} ${styles.unlocked}`} title="Fez 5 avaliações">
-                  <div className={styles.medalIcon}>☀️</div>
-                  <span>Sol de Atalaia</span>
-                </div>
-                <div className={styles.medal} title="Visite 3 museus para desbloquear">
-                  <div className={styles.medalIcon}>⛪</div>
-                  <span>Historiador</span>
-                </div>
-                <div className={styles.medal} title="Passeio no Cânion necessário">
-                  <div className={styles.medalIcon}>⛵</div>
-                  <span>Navegador</span>
-                </div>
+            
+            <div className={styles.nameAndSettings}>
+              <div className={styles.nameTitles}>
+                <h1 className={styles.userName}>{user.name}</h1>
+                <p className={styles.userUsername}>@{user.username}</p>
               </div>
-            </section>
-          ) : (
-            <section className={styles.visitedDetailedSection}>
-              {user.visitedPlacesDetailed.map((place) => (
-                <div key={place.id} className={styles.placeCard}>
-                  <div className={styles.placeIconWrapper}><LocationOnIcon className={styles.placeCardIcon} /></div>
-                  <div className={styles.placeDetails}>
-                    <h4>{place.name}</h4>
-                    <span className={styles.placeType}>{place.type}</span>
-                    <div className={styles.placeMeta}>
-                      <span className={styles.placeDate}><CalendarTodayIcon fontSize="small" /> {place.date}</span>
-                      <span className={styles.placeRating}>
-                        {[...Array(place.rating)].map((_, i) => <StarIcon key={i} fontSize="small" className={styles.starIcon} />)}
-                      </span>
+              <button className={styles.settingsBtn} onClick={handleOpenSettingsModal} title="Editar Perfil">
+                <SettingsIcon fontSize="small" />
+              </button>
+            </div>
+            <p className={styles.userLocation}><LocationOnIcon fontSize="small" /> {user.location}</p>
+          </div>
+
+          <div className={styles.infoCard}>
+            <div className={styles.cardHeader}>
+              <AssignmentIndIcon className={styles.headerIcon} />
+              <h3>Sobre mim</h3>
+            </div>
+            <p className={styles.bioText}>{user.bio}</p>
+            
+            <div className={styles.statsList}>
+              <div className={styles.statRow}>
+                <span>Membro desde</span>
+                <strong>{user.memberSince}</strong>
+              </div>
+              <div className={styles.statRow}>
+                <span>Total Visitas</span>
+                <strong>{user.totalVisits} locais</strong>
+              </div>
+              <div className={styles.statRow}>
+                <span>Reviews</span>
+                <strong>{user.reviewsCount} enviadas</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.infoCard}>
+            <div className={styles.cardHeaderFlex}>
+              <div className={styles.cardHeaderTitle}>
+                <StarIcon className={styles.headerIcon} style={{color: '#ff6b00'}} />
+                <h3>Badges Conquistadas</h3>
+              </div>
+              <button className={styles.seeAllBtn} onClick={() => navigate('/badges')}>Detalhes</button>
+            </div>
+            <div className={styles.badgesContainer}>
+              <div className={styles.badgeItem} style={{backgroundColor: '#e0edff', color: '#3b82f6'}} title="Explorador de Praias: Visitou 10 praias pelo estado.">
+                <BeachAccessIcon />
+              </div>
+              <div className={styles.badgeItem} style={{backgroundColor: '#ffedd5', color: '#f97316'}} title="Avaliador Gastronômico: Fez 5 reviews de restaurantes.">
+                <RestaurantIcon />
+              </div>
+              <div className={styles.badgeItem} style={{backgroundColor: '#dcfce7', color: '#22c55e'}} title="Historiador: Visitou 3 museus ou praças históricas.">
+                <AccountBalanceIcon />
+              </div>
+            </div>
+          </div>
+
+        </aside>
+
+        {/* COLUNA DIREITA (Conteúdo Principal) */}
+        <main className={styles.contentArea}>
+          
+          {/* SEÇÃO: MEUS FAVORITOS */}
+          <section className={styles.sectionBlock}>
+            <div className={styles.sectionHeader}>
+              <div>
+                <h2>Meus Favoritos</h2>
+                <p>Locais que guardo no coração</p>
+              </div>
+              <button className={styles.seeAllBtn} onClick={() => navigate('/favoritos')}>VER TODOS &rarr;</button>
+            </div>
+
+            <div className={styles.favoritesGrid}>
+              {user.favorites.map(fav => (
+                <div key={fav.id} className={styles.favoriteCard}>
+                  <div className={styles.favImageWrapper}>
+                    <img src={fav.image} alt={fav.name} />
+                    <span className={styles.favCategory}>{fav.category}</span>
+                  </div>
+                  <div className={styles.favContent}>
+                    <h3>{fav.name}</h3>
+                    <p><LocationOnIcon fontSize="small" /> {fav.location}</p>
+                    <div className={styles.favFooter}>
+                      <div className={styles.stars}>
+                        {[...Array(fav.rating)].map((_, i) => <StarIcon key={i} fontSize="small" />)}
+                      </div>
+                      <FavoriteIcon className={styles.heartIcon} />
                     </div>
                   </div>
                 </div>
               ))}
-            </section>
-          )}
-        </div>
+            </div>
+          </section>
+
+          {/* SEÇÃO: HISTÓRICO DE VISITAS */}
+          <section className={styles.sectionBlock}>
+            <div className={styles.sectionHeader}>
+              <div>
+                <h2>Histórico de Visitas</h2>
+                <p>Minha jornada pelo território sergipano</p>
+              </div>
+            </div>
+
+            <div className={styles.historyList}>
+              {user.history.map(item => (
+                <div key={item.id} className={styles.historyCard}>
+                  <img src={item.image} alt={item.name} className={styles.historyImage} />
+                  <div className={styles.historyDetails}>
+                    <h4>{item.name}</h4>
+                    <p>{item.location}</p>
+                  </div>
+                  <div className={styles.historyDate}>
+                    {item.date}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+        </main>
       </div>
 
-      {/* modal foto */}
-      {isPhotoModalOpen && (
+      {/* MODAL FOTO (CAPA OU AVATAR) */}
+      {editingPhotoType !== null && (
         <div className={styles.modalOverlay} onClick={handleClosePhotoModal}>
           <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
             <div className={styles.modalHeader}>
-              <h3>Editar Foto</h3>
+              <h3>Editar Foto de {editingPhotoType === 'avatar' ? 'Perfil' : 'Capa'}</h3>
               <button className={styles.closeModalBtn} onClick={handleClosePhotoModal}><CloseIcon /></button>
             </div>
-            <div className={styles.modalBody}>
-              <div className={styles.previewAvatarWrapper}>
-                {previewUrl ? <img src={previewUrl} alt="Preview" className={styles.previewAvatarImage} /> : <AccountCircleIcon className={styles.previewAvatarIcon} />}
+            <div className={styles.scrollableBody}>
+              <div className={editingPhotoType === 'avatar' ? styles.previewAvatarWrapper : styles.previewCoverWrapper}>
+                {previewUrl ? <img src={previewUrl} alt="Preview" className={editingPhotoType === 'avatar' ? styles.previewAvatarImage : styles.previewCoverImage} /> : <div className={styles.placeholderAvatar}>M</div>}
               </div>
               <input type="file" accept="image/*" ref={fileInputRef} style={{display: 'none'}} onChange={handleFileChange} />
               <button className={styles.chooseImageBtn} onClick={() => fileInputRef.current?.click()}>Escolher Imagem</button>
@@ -214,32 +272,30 @@ const Profile: React.FC = () => {
         </div>
       )}
 
-      {/* modal config */}
+      {/* MODAL CONFIGURAÇÕES */}
       {isSettingsModalOpen && (
         <div className={styles.modalOverlay} onClick={handleCloseSettingsModal}>
           <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+            
             <div className={styles.modalHeader}>
               <h3>Editar Perfil</h3>
               <button className={styles.closeModalBtn} onClick={handleCloseSettingsModal}><CloseIcon /></button>
             </div>
+            
             <div className={styles.scrollableBody}>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Nome de Exibição</label>
-                <input type="text" className={styles.inputField} value={editName} onChange={e => setEditName(e.target.value)} />
-              </div>
-              <div className={styles.formGroup}>
-                <label className={styles.formLabel}>Nome de Usuário (@)</label>
-                <input type="text" className={styles.inputField} value={editUsername} onChange={e => setEditUsername(e.target.value)} />
-              </div>
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Pronomes</label>
-                  <input type="text" className={styles.inputField} value={editPronouns} onChange={e => setEditPronouns(e.target.value)} />
+                  <label className={styles.formLabel}>Nome de Exibição</label>
+                  <input type="text" className={styles.inputField} value={editName} onChange={e => setEditName(e.target.value)} />
                 </div>
                 <div className={styles.formGroup}>
-                  <label className={styles.formLabel}>Localização</label>
-                  <input type="text" className={styles.inputField} value={editLocation} onChange={e => setEditLocation(e.target.value)} />
+                  <label className={styles.formLabel}>Nome de Usuário (@)</label>
+                  <input type="text" className={styles.inputField} value={editUsername} onChange={e => setEditUsername(e.target.value)} />
                 </div>
+              </div>
+              <div className={styles.formGroup}>
+                <label className={styles.formLabel}>Localização</label>
+                <input type="text" className={styles.inputField} value={editLocation} onChange={e => setEditLocation(e.target.value)} />
               </div>
               <div className={styles.formGroup}>
                 <label className={styles.formLabel}>Biografia</label>
@@ -260,10 +316,12 @@ const Profile: React.FC = () => {
                 )}
               </div>
             </div>
+            
             <div className={styles.modalFooter}>
               <button className={styles.cancelBtn} onClick={handleCloseSettingsModal}>Cancelar</button>
               <button className={styles.saveBtn} onClick={handleSaveSettings}>Salvar</button>
             </div>
+
           </div>
         </div>
       )}
