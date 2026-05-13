@@ -1,0 +1,129 @@
+.sidebar {
+  position: relative;
+  width: 280px;
+  height: 100vh;
+  background-color: #ffffff;
+  box-shadow: 2px 0 15px rgba(196, 188, 188, 0.08);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 0;
+}
+
+.sidebarTop {
+  padding: 0 20px;
+}
+
+.sidebarTitle {
+  background-color: #f8f9fa;
+  color: #ff7b00;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  padding: 12px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  border: 1px solid #f0f0f0;
+}
+
+.sidebarMenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  color: #666;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.2s;
+  border-left: 4px solid transparent;
+
+  .icon {
+    margin-right: 15px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+  }
+
+  &:hover {
+    background-color: #fdfdfd;
+    color: #333;
+  }
+
+  &.active {
+    background-color: #fff8f3;
+    color: #ff7b00;
+    border-left: 4px solid #ff7b00;
+
+    .icon {
+      color: #ff7b00;
+    }
+  }
+}
+
+.sidebarFooter {
+  padding: 20px;
+}
+
+.filterButton {
+  width: 100%;
+  background-color: #f26522;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #d9561b;
+  }
+}
+
+.searchContainer {
+  position: relative;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #999;
+}
+
+.searchInput {
+  width: 80%;
+  padding: 12px 12px 12px 40px;
+  border-radius: 25px;
+  border: 1px solid #e0e0e0;
+  background-color: #f5f5f5;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+
+  &::placeholder {
+    color: #aaa;
+  }
+
+  &:focus {
+    border-color: #ff7b00;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 123, 0, 0.1);
+  }
+}
+
+.sidebarMenu {
+  margin-top: 10px;
+}
