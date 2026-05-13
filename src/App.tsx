@@ -7,29 +7,33 @@ import NewUser from './Pages/NewUser/NewUser.tsx';
 import Mapa from './Pages/Mapa/Mapa.tsx';
 import Home from './Pages/Home/Home.tsx';
 import Footer from './components/Footer/Footer.tsx';
-import Profile from './Pages/UserPage/Profile';
+import Profile from './Pages/UserPage/Profile.tsx';
+import FavoritesPage from './Pages/FavoritesPage/FavoritesPage.tsx';
 
 function App() {
   return (
     <Router>
       <Routes>
+        {/* Rotas sem NavBar/Footer */}
         <Route path='/NewUser' element={<NewUser />} />
-        <Route path='' element={<Login />} />
+        <Route path='/' element={<Login />} />
+
+        {/* Rotas com NavBar/Footer */}
         <Route
-          path="*"
+          path="/*"
           element={
             <>
               <NavBar />
-                <main style={{ minHeight: 'calc(100vh - 80px)' }}>
-                  <Routes>
-                    <Route path="/Home" element={<Home />} />
-                    
-                    <Route path="/" element={<Navigate to="/Home" />} />
-                    <Route path='/mapa' element={<Mapa />} />
-                    
-                    <Route path="/perfil" element={<Profile />} />
-                  </Routes>
-                </main>
+              <main style={{ minHeight: 'calc(100vh - 80px)' }}>
+                <Routes>
+                  <Route path="Home" element={<Home />} />
+                  <Route path="mapa" element={<Mapa />} />
+                  <Route path="favorites" element={<FavoritesPage />} />
+                  <Route path="perfil" element={<Profile />} />
+                  {/* Redireciona qualquer rota desconhecida dentro de /* para Home */}
+                  <Route path="*" element={<Navigate to="/Home" />} />
+                </Routes>
+              </main>
               <Footer />
             </>
           }

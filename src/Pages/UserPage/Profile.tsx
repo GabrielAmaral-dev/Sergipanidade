@@ -146,6 +146,8 @@ const Profile: React.FC = () => {
               <h3>Sobre mim</h3>
             </div>
             <p className={styles.bioText}>{user.bio}</p>
+
+            <hr className={styles.divider}/>
             
             <div className={styles.statsList}>
               <div className={styles.statRow}>
@@ -196,7 +198,7 @@ const Profile: React.FC = () => {
                 <h2>Meus Favoritos</h2>
                 <p>Locais que guardo no coração</p>
               </div>
-              <button className={styles.seeAllBtn} onClick={() => navigate('/favoritos')}>VER TODOS &rarr;</button>
+              <button className={styles.seeAllBtn} onClick={() => navigate('/favorites')}>VER TODOS &rarr;</button>
             </div>
 
             <div className={styles.favoritesGrid}>
