@@ -1,5 +1,4 @@
 import React from 'react';
-import logo from './logo.svg';
 import { Navigate, Route, BrowserRouter as Router, Routes } from 'react-router-dom';
 import Login from './Pages/Login/login.tsx';
 import NavBar from './components/NavBar/NavBar.tsx';
