@@ -3,7 +3,8 @@ import { Feature, Map, View } from 'ol';
 import TileLayer from 'ol/layer/Tile.js';
 import { OSM } from "ol/source.js";
 import { fromLonLat } from "ol/proj.js";
-import styles from './Mapa.module.scss';
+import styles from "./Mapa.module.scss";
+import Sidebar from "./SideBar.tsx";
 import Point from "ol/geom/Point.js";
 import { getLocais } from "../../services/api.tsx";
 import Style from "ol/style/Style.js";
@@ -17,8 +18,8 @@ function Mapa() {
     const [mapInstance, setMapInstance] = useState<Map | undefined>();
     const vectorSourceRef = useRef(new VectorSource());
 
-    useEffect(() => {
-        if(!mapElement.current) return;
+  useEffect(() => {
+    if (!mapElement.current) return;
 
         const initialMap = new Map({
             target: mapElement.current,
@@ -39,26 +40,26 @@ function Mapa() {
 
         loadPoints();
 
-        return () => {
-            initialMap.setTarget(undefined);
-        }
-    }, []);
-
-    const handleZoomIn = () => {
-        if (mapInstance) {
-            const view = mapInstance.getView();
-            const zoom = view.getZoom() || 0;
-            view.setZoom(zoom + 1);
-        }
+    return () => {
+      initialMap.setTarget(undefined);
     };
+  }, []);
 
-    const handleZoomOut = () => {
-        if (mapInstance) {
-            const view = mapInstance.getView();
-            const zoom = view.getZoom() || 0;
-            view.setZoom(zoom - 1);
-        }
-    };
+  const handleZoomIn = () => {
+    if (mapInstance) {
+      const view = mapInstance.getView();
+      const zoom = view.getZoom() || 0;
+      view.setZoom(zoom + 1);
+    }
+  };
+
+  const handleZoomOut = () => {
+    if (mapInstance) {
+      const view = mapInstance.getView();
+      const zoom = view.getZoom() || 0;
+      view.setZoom(zoom - 1);
+    }
+  };
 
     const handleResetLocation = () => {
         if (mapInstance) {
@@ -100,11 +101,39 @@ function Mapa() {
         }
     }
 
-    return (
-        <main className={styles.mapWrapper}>
-            <div ref={mapElement} className={styles.mapCanvas}></div>
-        </main>
-    );
+  return (
+    <main className={styles.mapWrapper}>
+      <Sidebar onFilterClick={() => console.log("Filtro clicado!")} />
+
+      <div ref={mapElement} className={styles.mapCanvas}></div>
+
+      <div className={styles["map-overlay"]}>
+        <div className={styles["map-filters"]} style={{ marginLeft: "280px" }}>
+          <button className={styles["filter-pill"]}>🏖️ Praias</button>
+          <button className={styles["filter-pill"]}>🏺 Artesanato</button>
+          <button className={styles["filter-pill"]}>
+            🏛️ Centros Históricos
+          </button>
+          <button className={styles["filter-pill"]}>🌿 Ecoturismo</button>
+        </div>
+
+        <div className={styles["map-controls"]}>
+          <button className={styles["control-btn"]} onClick={handleZoomIn}>
+            +
+          </button>
+          <button className={styles["control-btn"]} onClick={handleZoomOut}>
+            -
+          </button>
+          <button
+            className={`${styles["control-btn"]} ${styles["control-btn--blue"]}`}
+            onClick={handleResetLocation}
+          >
+            📍
+          </button>
+        </div>
+      </div>
+    </main>
+  );
 }
 
 export default Mapa;
