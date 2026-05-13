@@ -4,11 +4,14 @@ import api, { login } from '../../services/api.tsx';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../services/AuthContext.tsx';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
+
+  const { loginSession } = useAuth();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -16,6 +19,7 @@ const Login: React.FC = () => {
       const response = await login(email, password);
       console.log('Sucesso:', response);
       if (response.token) {
+        loginSession(response.user, response.token);
         navigate('/Home');
       }
     } catch (error) {
@@ -66,7 +70,7 @@ const Login: React.FC = () => {
             </div>
           </div>
 
-          <button type="submit" className={styles.btnPrimary}>
+          <button type="submit" className={styles.btnPrimary} onSubmit={handleLogin}>
             Acessar conta
           </button>
         </form>

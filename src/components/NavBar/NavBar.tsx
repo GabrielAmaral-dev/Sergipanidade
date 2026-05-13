@@ -9,7 +9,7 @@ function NavBar() {
 
   return (
     <nav className={styles.navBar}>
-      <div className={styles.logoContainer} onClick={() => navigate('/')}>
+      <div className={styles.logoContainer} onClick={() => navigate('/Home')}>
         <img 
           src='../assets/logo-simplificada.png'
           alt="Sergipanidade" 
