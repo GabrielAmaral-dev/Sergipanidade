@@ -1,26 +1,31 @@
 import React, { useState } from 'react';
 import styles from './Login.module.scss';
-import api from '../../services/api.tsx';
+import api, { login } from '../../services/api.tsx';
 import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../services/AuthContext.tsx';
 
 const Login: React.FC = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const navigate = useNavigate();
 
+  const { loginSession } = useAuth();
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await api.get('/api/hello');
-      console.log('Sucesso:', response.data);
-      
+      const response = await login(email, password);
+      console.log('Sucesso:', response);
+      if (response.token) {
+        loginSession(response.user, response.token);
+        navigate('/Home');
+      }
     } catch (error) {
       console.error('Erro ao logar:', error);
     }
-
-    navigate('/Home');
+    
   };
 
   return (
@@ -65,7 +70,7 @@ const Login: React.FC = () => {
             </div>
           </div>
 
-          <button type="submit" className={styles.btnPrimary}>
+          <button type="submit" className={styles.btnPrimary} onSubmit={handleLogin}>
             Acessar conta
           </button>
         </form>
