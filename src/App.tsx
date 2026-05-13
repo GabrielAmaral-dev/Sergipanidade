@@ -10,6 +10,7 @@ import { AuthProvider } from './services/AuthContext.tsx';
 import Stores from './Pages/Stores/Stores.tsx';
 import Profile from './Pages/UserPage/Profile.tsx';
 import FavoritesPage from './Pages/FavoritesPage/FavoritesPage.tsx';
+import Chatbot from './Pages/Chatbot/chatbot.tsx';
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
                       <Route path="/estabelecimentos" element={<Stores />} />
                       <Route path="favorites" element={<FavoritesPage />} />
                       <Route path="perfil" element={<Profile />} />
+                      <Route path='/chat' element={<Chatbot />} />
                   </Routes>
                   </main>
                 <Footer />
