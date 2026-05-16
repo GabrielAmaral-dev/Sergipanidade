@@ -1,9 +1,19 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Map, View } from 'ol';
+import TileLayer from 'ol/layer/Tile';
+import { OSM } from 'ol/source';
+import { fromLonLat } from 'ol/proj';
+import 'ol/ol.css';
 import styles from './Home.module.scss';
 import bgHero from './assets/background.webp';
 import imgRestaurante from './assets/restaurante.webp';
 import imgHotel from './assets/hotel.webp';
 import imgCultura from './assets/cultura.webp';
+import imgCroa from './assets/croa.jpg';
+import imgSaoCristovao from './assets/cristo-redentor-sao-cristovao-se.webp';
+import imgMangueSeco from './assets/mangue-seco.webp';
+import imgMercados from './assets/mercado-centrais.webp';
 
 /* ─── Scroll-reveal hook ──────────────────────────────────────────────────── */
 function useScrollReveal() {
@@ -83,6 +93,31 @@ const Icon = {
 /* ─── Component ───────────────────────────────────────────────────────────── */
 function Home() {
   useScrollReveal();
+  const navigate = useNavigate();
+  const [isFilterOpen, setIsFilterOpen] = React.useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    const initialMap = new Map({
+      target: mapRef.current,
+      layers: [
+        new TileLayer({
+          source: new OSM(),
+        }),
+      ],
+      view: new View({
+        center: fromLonLat([-37.0715, -10.9472]),
+        zoom: 9,
+      }),
+      controls: [],
+    });
+
+    return () => {
+      initialMap.setTarget(undefined);
+    };
+  }, []);
 
   return (
     <div className={styles.page}>
@@ -115,13 +150,35 @@ function Home() {
 
             <div className={styles.searchDivider} />
 
-            <button className={styles.searchCat}>
-              <span className={styles.searchIconWrap}>{Icon.plus}</span>
-              <span>Todas as Categorias</span>
-              {Icon.chevron}
-            </button>
+            <div className={styles.filterWrapper}>
+              <button 
+                className={styles.searchCat}
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+              >
+                <span className={styles.searchIconWrap}>{Icon.plus}</span>
+                <span>Todas as Categorias</span>
+                <span className={`${styles.chevron} ${isFilterOpen ? styles.chevronOpen : ''}`}>
+                  {Icon.chevron}
+                </span>
+              </button>
 
-            <button className={styles.searchBtn}>
+              <div className={`${styles.dropdown} ${isFilterOpen ? styles.dropdownActive : ''}`}>
+                <div className={styles.dropdownItem} onClick={() => navigate('/estabelecimentos')}>
+                  <span className={styles.dropIcon} style={{ color: '#e86c2c' }}>{Icon.fork}</span>
+                  <span>Restaurantes</span>
+                </div>
+                <div className={styles.dropdownItem} onClick={() => navigate('/estabelecimentos')}>
+                  <span className={styles.dropIcon} style={{ color: '#4a7fd6' }}>{Icon.hotel}</span>
+                  <span>Hotéis</span>
+                </div>
+                <div className={styles.dropdownItem} onClick={() => navigate('/estabelecimentos')}>
+                  <span className={styles.dropIcon} style={{ color: '#8b5cf6' }}>{Icon.house}</span>
+                  <span>Cultura</span>
+                </div>
+              </div>
+            </div>
+
+            <button className={styles.searchBtn} onClick={() => navigate('/estabelecimentos')}>
               {Icon.search}
               Buscar
             </button>
@@ -208,11 +265,12 @@ function Home() {
               Navegue geograficamente por todos os pontos de interesse.
               De praias desertas a centros históricos centenários.
             </p>
-            <button className={styles.mapBtn}>Abrir Mapa Interativo</button>
+            <button className={styles.mapBtn} onClick={() => navigate('/mapa')}>
+              Abrir Mapa Interativo
+            </button>
           </div>
-          <div className={styles.mapPreview}>
-            <div className={styles.mapGradientBg} />
-            <div className={styles.mapPinIcon}>{Icon.mapPinFilled}</div>
+          <div className={styles.mapPreview} ref={mapRef}>
+            {/* The OpenLayers map renders here */}
           </div>
         </section>
 
@@ -231,7 +289,10 @@ function Home() {
               data-reveal
               style={{ '--delay': '0ms' } as React.CSSProperties}
             >
-              <div className={styles.bentoImg} />
+              <div
+                className={styles.bentoImg}
+                style={{ backgroundImage: `url(${imgCroa})` }}
+              />
               <div className={styles.bentoGrad} />
               <div className={styles.bentoText}>
                 <span className={styles.bentoBadge}>Mais Visitado</span>
@@ -246,7 +307,10 @@ function Home() {
                 data-reveal
                 style={{ '--delay': '100ms' } as React.CSSProperties}
               >
-                <div className={styles.bentoImg} />
+                <div
+                  className={styles.bentoImg}
+                  style={{ backgroundImage: `url(${imgSaoCristovao})` }}
+                />
                 <div className={styles.bentoGrad} />
                 <div className={styles.bentoText}>
                   <h3 className={styles.bentoName}>São Cristóvão</h3>
@@ -255,17 +319,23 @@ function Home() {
               </article>
 
               <div className={styles.bentoRow}>
-                {['Mangue Seco', 'Mercados Centrais'].map((name, i) => (
+                {[
+                  { name: 'Mangue Seco', img: imgMangueSeco },
+                  { name: 'Mercados Centrais', img: imgMercados }
+                ].map((item, i) => (
                   <article
-                    key={name}
+                    key={item.name}
                     className={`${styles.bentoCard} ${styles.bentoSmall}`}
                     data-reveal
                     style={{ '--delay': `${180 + i * 70}ms` } as React.CSSProperties}
                   >
-                    <div className={styles.bentoImg} />
+                    <div
+                      className={styles.bentoImg}
+                      style={{ backgroundImage: `url(${item.img})` }}
+                    />
                     <div className={styles.bentoGrad} />
                     <div className={styles.bentoText}>
-                      <h3 className={styles.bentoNameSm}>{name}</h3>
+                      <h3 className={styles.bentoNameSm}>{item.name}</h3>
                     </div>
                   </article>
                 ))}

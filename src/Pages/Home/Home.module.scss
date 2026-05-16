@@ -22,7 +22,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: #f8f8f6;
+  background: #fcfaf8;
   font-family: 'Inter', system-ui, sans-serif;
 }
 
@@ -70,7 +70,7 @@
   left: 0;
   right: 0;
   height: 160px;
-  background: linear-gradient(to bottom, transparent, #f8f8f6);
+  background: linear-gradient(to bottom, transparent, #fcfaf8);
   z-index: 2;
 }
 
@@ -163,6 +163,10 @@
   flex-shrink: 0;
 }
 
+.filterWrapper {
+  position: relative;
+}
+
 .searchCat {
   display: flex;
   align-items: center;
@@ -180,6 +184,84 @@
   &:hover {
     background: #f5f5f5;
   }
+}
+
+.chevron {
+  display: flex;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  &.chevronOpen {
+    transform: rotate(180deg);
+  }
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 220px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  z-index: 100;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  
+  /* Fan animation properties */
+  transform-origin: top left;
+  transform: perspective(1000px) rotateX(-20deg) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  &.dropdownActive {
+    transform: perspective(1000px) rotateX(0deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.dropdownItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: #444;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  &:hover {
+    background: #fcfaf8;
+    transform: translateX(8px);
+    color: #e86c2c;
+  }
+  
+  .dropdownActive & {
+    animation: fanItem 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.18s; }
+    &:nth-child(3) { animation-delay: 0.26s; }
+  }
+}
+
+@keyframes fanItem {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+
+.dropIcon {
+  display: flex;
+  flex-shrink: 0;
 }
 
 .searchBtn {
@@ -435,38 +517,12 @@
 .mapPreview {
   position: relative;
   overflow: hidden;
-  background: #2a4a3e;
+  background: #e5e5e5; /* Placeholder map background color */
   min-height: 280px;
+  height: 100%;
+  width: 100%;
 }
 
-.mapGradientBg {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 40% 60%, #3a6b5a 0%, #1e3d30 50%, #152a22 100%);
-  /* In production: actual map screenshot or <MapComponent /> */
-}
-
-.mapPinIcon {
-  position: absolute;
-  top: 50%;
-  left: 48%;
-  transform: translate(-50%, -50%);
-  z-index: 2;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
-  animation: pinFloat 2.4s ease-in-out infinite;
-}
-
-@keyframes pinFloat {
-
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateY(0);
-  }
-
-  50% {
-    transform: translate(-50%, -50%) translateY(-8px);
-  }
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    BENTO HIGHLIGHTS
@@ -519,7 +575,8 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(135deg, #4a8fa8 0%, #2d6b7f 50%, #1a4a5e 100%);
-  /* In production: actual photo via background-image */
+  background-size: cover;
+  background-position: center;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 

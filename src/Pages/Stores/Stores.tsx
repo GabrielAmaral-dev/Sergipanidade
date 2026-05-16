@@ -10,6 +10,35 @@ import PoolOutlinedIcon from '@mui/icons-material/PoolOutlined';
 import LocalParkingOutlinedIcon from '@mui/icons-material/LocalParkingOutlined';
 import WifiOutlinedIcon from '@mui/icons-material/WifiOutlined';
 
+const Icon = {
+  plus: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
+      <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" />
+    </svg>
+  ),
+  chevron: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="14" height="14">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  ),
+  fork: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><line x1="7" y1="2" x2="7" y2="22" />
+      <path d="M21 15V2a5 5 0 0 0-5 5v6h3.5a1.5 1.5 0 0 1 0 3H14v4" />
+    </svg>
+  ),
+  hotel: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
+      <rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </svg>
+  ),
+  house: (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="20" height="20">
+      <path d="M2 20h20M4 20V10l8-8 8 8v10" /><rect x="9" y="14" width="6" height="6" />
+    </svg>
+  ),
+};
+
 type Categoria = 'restaurantes' | 'hoteis';
 
 type StoreItem = {
@@ -595,6 +624,7 @@ const Stores: React.FC = () => {
   const [categoriaAtiva, setCategoriaAtiva] = useState<Categoria>('restaurantes');
   const [busca, setBusca] = useState('');
   const [categoriaBusca, setCategoriaBusca] = useState('Todas as Categorias');
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [selectedItem, setSelectedItem] = useState<StoreItem | null>(null);
 
@@ -731,21 +761,49 @@ const Stores: React.FC = () => {
               />
             </div>
 
-            <div className={styles.selectField}>
-              <CategoryOutlinedIcon className={styles.searchIcon} />
-
-              <select
-                value={categoriaBusca}
-                onChange={(e) => setCategoriaBusca(e.target.value)}
+            <div className={styles.filterWrapper}>
+              <div 
+                className={styles.selectField}
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+                style={{ cursor: 'pointer' }}
               >
-                <option>Todas as Categorias</option>
-                <option>Restaurantes</option>
-                <option>Hotéis</option>
-                <option>Pousadas</option>
-                <option>Comida típica</option>
-                <option>Praia</option>
-                <option>Econômico</option>
-              </select>
+                <CategoryOutlinedIcon className={styles.searchIcon} />
+                <span className={styles.categoryText}>{categoriaBusca}</span>
+                <span className={`${styles.chevron} ${isFilterOpen ? styles.chevronOpen : ''}`}>
+                  {Icon.chevron}
+                </span>
+              </div>
+
+              <div className={`${styles.dropdown} ${isFilterOpen ? styles.dropdownActive : ''}`}>
+                <div 
+                  className={styles.dropdownItem} 
+                  onClick={() => { setCategoriaBusca('Todas as Categorias'); setIsFilterOpen(false); }}
+                >
+                  <span className={styles.dropIcon} style={{ color: '#aaa' }}>{Icon.plus}</span>
+                  <span>Todas as Categorias</span>
+                </div>
+                <div 
+                  className={styles.dropdownItem} 
+                  onClick={() => { setCategoriaBusca('Restaurantes'); setIsFilterOpen(false); }}
+                >
+                  <span className={styles.dropIcon} style={{ color: '#e86c2c' }}>{Icon.fork}</span>
+                  <span>Restaurantes</span>
+                </div>
+                <div 
+                  className={styles.dropdownItem} 
+                  onClick={() => { setCategoriaBusca('Hotéis'); setIsFilterOpen(false); }}
+                >
+                  <span className={styles.dropIcon} style={{ color: '#4a7fd6' }}>{Icon.hotel}</span>
+                  <span>Hotéis</span>
+                </div>
+                <div 
+                  className={styles.dropdownItem} 
+                  onClick={() => { setCategoriaBusca('Cultura'); setIsFilterOpen(false); }}
+                >
+                  <span className={styles.dropIcon} style={{ color: '#8b5cf6' }}>{Icon.house}</span>
+                  <span>Cultura</span>
+                </div>
+              </div>
             </div>
 
             <button className={styles.searchButton}>
@@ -755,6 +813,10 @@ const Stores: React.FC = () => {
           </div>
 
           <div className={styles.tabs}>
+            <div 
+              className={styles.tabIndicator} 
+              style={{ transform: categoriaAtiva === 'restaurantes' ? 'translateX(0)' : 'translateX(100%)' }}
+            />
             <button
               className={
                 categoriaAtiva === 'restaurantes'
@@ -767,6 +829,7 @@ const Stores: React.FC = () => {
                 setBusca('');
               }}
             >
+              {Icon.fork}
               Restaurantes
             </button>
 
@@ -782,6 +845,7 @@ const Stores: React.FC = () => {
                 setBusca('');
               }}
             >
+              {Icon.hotel}
               Hotéis
             </button>
           </div>
