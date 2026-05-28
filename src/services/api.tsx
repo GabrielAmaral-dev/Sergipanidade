@@ -1,5 +1,5 @@
 import axios from 'axios';
-import Estabelecimento from '../domain/estabelecimentos.tsx';
+import Estabelecimento from '../domain/Estabelecimentos.tsx';
 
 
 const api = axios.create({
