@@ -1,7 +1,7 @@
-import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './TripPlanner.module.scss';
-import { Map, Plus, X, Users, Star, MapPin, GripVertical, Calendar } from 'lucide-react';
+import { Map, Plus, X, Users, Star, MapPin, GripVertical, Calendar, Check, ExternalLink } from 'lucide-react';
 
 // ─────────────────────────────────────────────────────────────────
 // TYPES
@@ -46,16 +46,18 @@ const ESTABLISHMENTS: Establishment[] = [
   { id: 'e10', nome: 'Hotel Villa Nova',           tipo: 'Hotel',       cidade: 'Barra dos Coqueiros', avaliacao: 4.3, imagem: '/assets/hotel-villa-nova.jpg',   tempo: 0,   preco: 300 },
   { id: 'e11', nome: 'Pousada Sheik',              tipo: 'Pousada',     cidade: 'Itabaiana',     avaliacao: 4.0, imagem: '/assets/hotel-sheik.jpg',                tempo: 0,   preco: 150 },
   { id: 'e12', nome: 'Hotel Palace',               tipo: 'Hotel',       cidade: "Itaporanga",    avaliacao: 4.9, imagem: '/assets/hotel-palace.jpg',               tempo: 0,   preco: 240 },
+  { id: 'e13', nome: 'Museu da Gente Sergipana',   tipo: 'Entretenimento', cidade: 'Aracaju',     avaliacao: 4.9, imagem: '/assets/museu-gente-sergipana.jpg',      tempo: 120, preco: 0 },
+  { id: 'e14', nome: 'Orla de Atalaia',            tipo: 'Entretenimento', cidade: 'Aracaju',     avaliacao: 4.8, imagem: '/assets/orla-atalaia.jpg',               tempo: 180, preco: 0 },
+  { id: 'e15', nome: 'Parque dos Falcões',         tipo: 'Entretenimento', cidade: 'Itabaiana',   avaliacao: 4.7, imagem: '/assets/parque-falcoes.jpg',             tempo: 150, preco: 40 },
 ];
 
-// Cards para o carrossel "Mais visitados de Aracaju"
-const CAROUSEL_ITEMS = ESTABLISHMENTS.filter(e => e.cidade === 'Aracaju');
+const CATEGORIES = ['Todos', 'Hospedagem', 'Restaurante', 'Entretenimento'];
 
 // Alturas variadas para efeito masonry autêntico (simula imagens em proportion diferentes)
 const HEIGHTS: Record<string, number> = {
   e1: 220, e2: 165, e3: 260, e4: 200, e5: 180,
   e6: 240, e7: 170, e8: 210, e9: 195, e10: 230,
-  e11: 180, e12: 250,
+  e11: 180, e12: 250, e13: 190, e14: 250, e15: 220,
 };
 
 // Helper para gerar tempo baseado nos anteriores
@@ -64,7 +66,9 @@ function computeTime(steps: TimelineStep[], newEst: Establishment): string {
   const last = steps[steps.length - 1];
   const [h, m] = last.time.split(':').map(Number);
   const total = h * 60 + m + last.est.tempo + 30;
-  return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+  const newH = Math.floor(total / 60) % 24;
+  const newM = total % 60;
+  return `${String(newH).padStart(2, '0')}:${String(newM).padStart(2, '0')}`;
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -74,8 +78,25 @@ export default function TripPlanner() {
   const navigate = useNavigate();
 
   const [activeDayId, setActiveDayId] = useState<string>('d1');
+  const [activeCategory, setActiveCategory] = useState<string>('Todos');
   const [isInviteOpen, setIsInviteOpen] = useState(false);
+  const [isFinishModalOpen, setIsFinishModalOpen] = useState(false);
   const [inviteEmail, setInviteEmail] = useState('');
+  const [showTutorial, setShowTutorial] = useState(false);
+  const [isClearing, setIsClearing] = useState(false);
+  const [isRouteConfirmed, setIsRouteConfirmed] = useState(false);
+
+  useEffect(() => {
+    const hasSeenTutorial = localStorage.getItem('tripPlannerTutorialSeen');
+    if (!hasSeenTutorial) {
+      setShowTutorial(true);
+    }
+  }, []);
+
+  const closeTutorial = () => {
+    localStorage.setItem('tripPlannerTutorialSeen', 'true');
+    setShowTutorial(false);
+  };
 
   const [routes, setRoutes] = useState<DayRoute[]>([
     {
@@ -92,6 +113,17 @@ export default function TripPlanner() {
   const draggingFromGrid = useRef<Establishment | null>(null);
   const [dropZoneActive, setDropZoneActive] = useState(false);
 
+  // ─── Custom Drag Ghost ──────────────────────────────────────────
+  const ghostRef = useRef<HTMLDivElement>(null);
+  const ghostInitialPos = useRef({ x: 0, y: 0 });
+  const emptyDragImage = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const img = new Image();
+    img.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+    emptyDragImage.current = img;
+  }, []);
+
   // ─── Drag state inside timeline (reorder) ────────────────────────
   const draggingTimelineId = useRef<string | null>(null);
   const [dragOverTimelineId, setDragOverTimelineId] = useState<string | null>(null);
@@ -99,6 +131,15 @@ export default function TripPlanner() {
 
   // ─── Active route ─────────────────────────────────────────────────
   const activeRoute = routes.find(r => r.id === activeDayId)!;
+
+  // ─── Filtered establishments ──────────────────────────────────────
+  const filteredEstablishments = ESTABLISHMENTS.filter(est => {
+    if (activeCategory === 'Todos') return true;
+    if (activeCategory === 'Hospedagem') return est.tipo === 'Hotel' || est.tipo === 'Pousada';
+    if (activeCategory === 'Restaurante') return est.tipo === 'Restaurante';
+    if (activeCategory === 'Entretenimento') return est.tipo === 'Entretenimento';
+    return true;
+  });
 
   // ─── Add step ─────────────────────────────────────────────────────
   const addStep = useCallback((est: Establishment) => {
@@ -121,34 +162,64 @@ export default function TripPlanner() {
     ));
   };
 
+  // ─── Clear Timeline ───────────────────────────────────────────────
+  const clearTimeline = () => {
+    setIsClearing(true);
+    setTimeout(() => {
+      setRoutes(prev => prev.map(r =>
+        r.id === activeDayId ? { ...r, steps: [] } : r
+      ));
+      setIsClearing(false);
+    }, 350); // duração compatível com a animação CSS
+  };
+
   // ─── DRAG FROM GRID: handlers ────────────────────────────────────
   const onGridDragStart = (e: React.DragEvent, est: Establishment) => {
     draggingFromGrid.current = est;
     e.dataTransfer.effectAllowed = 'copy';
-    // Add a ghost image
-    const el = e.currentTarget as HTMLElement;
-    e.dataTransfer.setDragImage(el, el.offsetWidth / 2, el.offsetHeight / 2);
+    setDraggingCardId(est.id);
+    
+    if (emptyDragImage.current) {
+      e.dataTransfer.setDragImage(emptyDragImage.current, 0, 0);
+    }
+    
+    ghostInitialPos.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const onGridDrag = (e: React.DragEvent) => {
+    if (e.clientX === 0 && e.clientY === 0) return;
+    if (ghostRef.current) {
+      ghostRef.current.style.transform = `translate(${e.clientX + 15}px, ${e.clientY + 15}px) rotate(3deg)`;
+    }
   };
 
   const onGridDragEnd = () => {
     draggingFromGrid.current = null;
     setDropZoneActive(false);
+    setDraggingCardId(null);
   };
 
   // Sidebar as drop target
+  const sidebarRef = useRef<HTMLElement | null>(null);
+
   const onSidebarDragOver = (e: React.DragEvent) => {
     e.preventDefault();
     e.dataTransfer.dropEffect = 'copy';
     if (draggingFromGrid.current) setDropZoneActive(true);
   };
 
-  const onSidebarDragLeave = () => {
+  const onSidebarDragLeave = (e: React.DragEvent) => {
+    // Only deactivate if the mouse truly left the sidebar (not just moved to a child)
+    if (sidebarRef.current && e.relatedTarget instanceof Node && sidebarRef.current.contains(e.relatedTarget)) {
+      return;
+    }
     setDropZoneActive(false);
   };
 
   const onSidebarDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setDropZoneActive(false);
+    // Only handle drops from the grid (not timeline reorders)
     if (draggingFromGrid.current) {
       addStep(draggingFromGrid.current);
       draggingFromGrid.current = null;
@@ -165,6 +236,8 @@ export default function TripPlanner() {
 
   const onTimelineDragOver = (e: React.DragEvent, stepId: string) => {
     e.preventDefault();
+    // If dragging from grid, let the event bubble to the sidebar drop handler
+    if (draggingFromGrid.current) return;
     e.stopPropagation();
     if (draggingTimelineId.current && draggingTimelineId.current !== stepId) {
       setDragOverTimelineId(stepId);
@@ -173,6 +246,8 @@ export default function TripPlanner() {
 
   const onTimelineDrop = (e: React.DragEvent, targetId: string) => {
     e.preventDefault();
+    // If dragging from grid, let the sidebar handle it
+    if (draggingFromGrid.current) return;
     e.stopPropagation();
     const sourceId = draggingTimelineId.current;
     if (!sourceId || sourceId === targetId) return;
@@ -204,6 +279,7 @@ export default function TripPlanner() {
 
       {/* ── SIDEBAR ─────────────────────────────────────────── */}
       <aside
+        ref={sidebarRef}
         className={styles.sidebar}
         onDragOver={onSidebarDragOver}
         onDragLeave={onSidebarDragLeave}
@@ -213,6 +289,15 @@ export default function TripPlanner() {
         <div className={styles.sidebarHeader}>
           <div className={styles.sidebarTitleRow}>
             <h1>Meu Roteiro</h1>
+            {activeRoute.steps.length > 1 && (
+              <button 
+                className={styles.clearRouteBtn} 
+                onClick={clearTimeline}
+                title="Limpar roteiro do dia"
+              >
+                Limpar
+              </button>
+            )}
           </div>
           <p className={styles.sidebarSubtitle}>
             Arraste locais para cá ou adicione pelo botão.
@@ -260,7 +345,7 @@ export default function TripPlanner() {
               <p>Arraste um card da direita ou clique em "Adicionar" nos cards.</p>
             </div>
           ) : (
-            <div className={styles.timelineList}>
+            <div className={`${styles.timelineList} ${isClearing ? styles.isClearing : ''}`}>
               {activeRoute.steps.map((step, idx) => (
                 <div
                   key={step.id}
@@ -275,7 +360,8 @@ export default function TripPlanner() {
                   onDrop={e => onTimelineDrop(e, step.id)}
                   onDragEnd={onTimelineDragEnd}
                 >
-                  {/* Orange bullet on the gray rail */}
+                  {/* Time slot and bullet */}
+                  <div className={styles.timelineTimeLabel}>{step.time}</div>
                   <div className={styles.timelineBullet} />
 
                   {/* TIMELINE CARD */}
@@ -301,19 +387,38 @@ export default function TripPlanner() {
                           <span>{step.est.avaliacao}</span>
                         </div>
                       </div>
-                      <button
-                        className={styles.tcRemoveBtn}
-                        onClick={() => removeStep(step.id)}
-                        title="Remover"
-                      >
-                        <X size={12} strokeWidth={3} />
-                      </button>
+                      <div className={styles.tcActions}>
+                        <button
+                          className={styles.tcRemoveBtn}
+                          onClick={() => removeStep(step.id)}
+                          title="Remover"
+                        >
+                          <X size={12} strokeWidth={3} />
+                        </button>
+                        <div className={styles.tcDragHandle} title="Arraste para reordenar">
+                          <GripVertical size={16} />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
               ))}
+              {!dropZoneActive && (
+                <div className={styles.explicitDropZone}>
+                  <Plus size={16} /> Arraste um local aqui
+                </div>
+              )}
             </div>
           )}
+
+          {/* Finalizar Rota */}
+          <button 
+            className={styles.finishRouteBtn} 
+            disabled={activeRoute.steps.length === 0}
+            onClick={() => setIsFinishModalOpen(true)}
+          >
+            Finalizar Rota
+          </button>
         </div>
       </aside>
 
@@ -329,62 +434,51 @@ export default function TripPlanner() {
           </button>
         </div>
 
-        {/* CAROUSEL – Mais visitados de Aracaju */}
-        <div className={styles.carouselSection}>
-          <p className={styles.carouselLabel}>⭐ Mais visitados de Aracaju</p>
-          <div className={styles.carouselTrack}>
-            {CAROUSEL_ITEMS.map(est => (
-              <div
-                key={`car-${est.id}`}
-                className={styles.carouselCard}
-                draggable
-                onDragStart={e => onGridDragStart(e, est)}
-                onDragEnd={onGridDragEnd}
-                title={`Arraste para adicionar: ${est.nome}`}
-              >
-                <img src={est.imagem} alt={est.nome} />
-                <div className={styles.carouselCardOverlay}>
-                  <p className={styles.carouselCardName}>{est.nome}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* Categories Filter */}
+        <div className={styles.categoryFilter}>
+          {CATEGORIES.map(cat => (
+            <button
+              key={cat}
+              className={`${styles.filterBtn} ${activeCategory === cat ? styles.activeFilter : ''}`}
+              onClick={() => setActiveCategory(cat)}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
 
         {/* MASONRY PINTEREST GRID */}
         <div className={styles.masonryGrid}>
-          {ESTABLISHMENTS.map(est => (
+          {filteredEstablishments.map(est => (
             <div
               key={est.id}
-              className={`${styles.pinterestCard} ${draggingCardId ? styles.isDraggingActive : ''}`}
+              className={`${styles.pinterestCard} ${draggingCardId === est.id ? styles.isDraggingActive : ''}`}
               draggable
               onDragStart={e => onGridDragStart(e, est)}
+              onDrag={onGridDrag}
               onDragEnd={onGridDragEnd}
               title={`Arraste para adicionar ao roteiro: ${est.nome}`}
             >
-              <img
-                src={est.imagem}
-                alt={est.nome}
-                style={{ height: `${HEIGHTS[est.id] ?? 200}px`, objectFit: 'cover' }}
-              />
-
-              {/* Hover overlay */}
-              <div className={styles.pinterestOverlay}>
-                <p className={styles.poName}>{est.nome}</p>
-                <p className={styles.poCity}>
-                  <MapPin size={11} /> {est.cidade}
-                </p>
-                <div className={styles.poMeta}>
-                  <span className={styles.poType}>{est.tipo}</span>
-                  <span className={styles.poRating}>
-                    <Star size={12} fill="#FFD60A" color="#FFD60A" /> {est.avaliacao}
-                  </span>
-                </div>
+              <div className={styles.pcImageWrapper}>
+                <img
+                  src={est.imagem}
+                  alt={est.nome}
+                  style={{ height: `${HEIGHTS[est.id] ?? 200}px`, objectFit: 'cover' }}
+                />
+                <button 
+                  className={styles.pcAddBtn} 
+                  onClick={(e) => { e.stopPropagation(); addStep(est); }}
+                  title="Adicionar ao roteiro"
+                >
+                  <Plus size={18} strokeWidth={3} />
+                </button>
               </div>
-
-              {/* Drag grip hint */}
-              <div className={styles.dragHint}>
-                <GripVertical size={14} color="white" />
+              <div className={styles.pcMetaContainer}>
+                <p className={styles.pcTitle}>{est.nome}</p>
+                <div className={styles.pcDetails}>
+                  <span className={styles.pcLocation}><MapPin size={11} /> {est.cidade}</span>
+                  <span className={styles.pcRating}><Star size={11} fill="#FFD60A" color="#FFD60A" /> {est.avaliacao}</span>
+                </div>
               </div>
             </div>
           ))}
@@ -423,6 +517,117 @@ export default function TripPlanner() {
                 Enviar
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── TUTORIAL MODAL ─────────────────────────────────────── */}
+      {showTutorial && (
+        <div className={styles.modalOverlay} onClick={closeTutorial}>
+          <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
+            <button className={styles.modalCloseBtn} onClick={closeTutorial}>
+              <X size={16} />
+            </button>
+            <div className={styles.tutorialIcon}>
+              <Map size={36} color="#E86C2C" />
+            </div>
+            <h3>Bem-vindo ao Planejador de Roteiro!</h3>
+            <p>
+              Agora você pode organizar sua viagem de forma visual e interativa.
+            </p>
+            <ul className={styles.tutorialList}>
+              <li><strong>Descubra:</strong> Explore a nossa seleção de locais à direita.</li>
+              <li><strong>Arraste:</strong> Segure e arraste os locais que você mais gostou para a barra lateral do seu roteiro.</li>
+              <li><strong>Organize:</strong> Você pode reordenar os locais do roteiro apenas arrastando eles para cima ou para baixo.</li>
+            </ul>
+            <button className={styles.tutorialBtn} onClick={closeTutorial}>
+              Começar a Planejar!
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── CUSTOM DRAG GHOST ────────────────────────────────────── */}
+      {draggingFromGrid.current && draggingCardId === draggingFromGrid.current.id && (
+        <div
+          ref={ghostRef}
+          className={styles.customDragGhost}
+          style={{
+            transform: `translate(${ghostInitialPos.current.x + 15}px, ${ghostInitialPos.current.y + 15}px) rotate(3deg)`
+          }}
+        >
+          <div className={styles.pcImageWrapper}>
+            <img
+              src={draggingFromGrid.current.imagem}
+              alt={draggingFromGrid.current.nome}
+              style={{ height: `${HEIGHTS[draggingFromGrid.current.id] ?? 200}px`, objectFit: 'cover' }}
+            />
+          </div>
+          <div className={styles.pcMetaContainer}>
+            <p className={styles.pcTitle}>{draggingFromGrid.current.nome}</p>
+            <div className={styles.pcDetails}>
+              <span className={styles.pcLocation}><MapPin size={11} /> {draggingFromGrid.current.cidade}</span>
+              <span className={styles.pcRating}><Star size={11} fill="#FFD60A" color="#FFD60A" /> {draggingFromGrid.current.avaliacao}</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── CONFIRM ROUTE MODAL ────────────────────────────────────── */}
+      {isFinishModalOpen && (
+        <div className={styles.modalOverlay} onClick={() => setIsFinishModalOpen(false)}>
+          <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
+            <button className={styles.modalCloseBtn} onClick={() => setIsFinishModalOpen(false)}>
+              <X size={16} />
+            </button>
+            <Map size={36} color="#E86C2C" style={{ marginBottom: '12px' }} />
+            <h3>Rota do Dia {activeRoute.dayNumber}</h3>
+            <p>Confira os estabelecimentos selecionados para o seu roteiro.</p>
+            
+            <div className={styles.confirmRouteList}>
+              {activeRoute.steps.map((step) => (
+                <div key={step.id} className={styles.confirmRouteItem}>
+                  <img src={step.est.imagem} alt={step.est.nome} />
+                  <div className={styles.itemInfo}>
+                    <h4>{step.est.nome}</h4>
+                    <p><MapPin size={12} /> {step.est.cidade} • {step.time}</p>
+                  </div>
+                  <button className={styles.itemLink} onClick={() => navigate('/estabelecimentos', { state: { busca: step.est.nome } })}>
+                    <ExternalLink size={12} /> Ver Local
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <div className={styles.confirmActions}>
+              <button className={styles.btnMap} onClick={() => {
+                navigate('/mapa');
+              }}>
+                <Map size={16} /> Ver no Mapa
+              </button>
+              <button className={styles.btnConfirm} onClick={() => {
+                setIsRouteConfirmed(true);
+                setTimeout(() => {
+                  setIsRouteConfirmed(false);
+                  setIsFinishModalOpen(false);
+                }, 2800);
+              }}>
+                Confirmar Rota
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── SUCCESS OVERLAY ────────────────────────────────────── */}
+      {isRouteConfirmed && (
+        <div className={styles.successOverlay}>
+          <div className={styles.successContent}>
+            <div className={styles.successCircle}>
+              <Check size={48} strokeWidth={3} className={styles.successCheck} />
+            </div>
+            <h2 className={styles.successTitle}>Rota Confirmada!</h2>
+            <p className={styles.successSubtitle}>Boa viagem! Seu roteiro está salvo.</p>
           </div>
         </div>
       )}

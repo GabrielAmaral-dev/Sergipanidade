@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import styles from './Stores.module.scss';
 
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
@@ -621,12 +622,29 @@ const HorizontalSection: React.FC<{
 };
 
 const Stores: React.FC = () => {
-  const [categoriaAtiva, setCategoriaAtiva] = useState<Categoria>('restaurantes');
-  const [busca, setBusca] = useState('');
+  const location = useLocation();
+  const stateBusca = location.state?.busca || '';
+  
+  // Auto-detect if the searched item is a hotel
+  const isHotel = hoteis.some(h => h.nome.toLowerCase() === stateBusca.toLowerCase());
+  
+  const [categoriaAtiva, setCategoriaAtiva] = useState<Categoria>(isHotel ? 'hoteis' : 'restaurantes');
+  const [busca, setBusca] = useState(stateBusca);
   const [categoriaBusca, setCategoriaBusca] = useState('Todas as Categorias');
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [selectedItem, setSelectedItem] = useState<StoreItem | null>(null);
+
+  useEffect(() => {
+    if (stateBusca) {
+      const match = [...restaurantes, ...hoteis].find(
+        (item) => item.nome.toLowerCase() === stateBusca.toLowerCase()
+      );
+      if (match) {
+        setSelectedItem(match);
+      }
+    }
+  }, [stateBusca]);
 
   const dadosAtuais = categoriaAtiva === 'restaurantes' ? restaurantes : hoteis;
 
