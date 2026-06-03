@@ -13,8 +13,6 @@ import LocalParkingOutlinedIcon from '@mui/icons-material/LocalParkingOutlined';
 import WifiOutlinedIcon from '@mui/icons-material/WifiOutlined';
 
 type Categoria = 'restaurantes' | 'hoteis';
-
-type Categoria = 'restaurantes' | 'hoteis';
 interface IEstabelecimento {
  id: number;
  nome: string;
@@ -831,7 +829,6 @@ const Stores: React.FC = () => {
          </div>
        </section>
      </section>
-   </> 
  );
 };
 
