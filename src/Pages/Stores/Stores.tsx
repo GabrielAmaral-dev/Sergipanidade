@@ -3,17 +3,17 @@ import { useLocation } from 'react-router-dom';
 import styles from './Stores.module.scss';
 
 
-import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
-import CategoryOutlinedIcon from '@mui/icons-material/CategoryOutlined';
-import SearchIcon from '@mui/icons-material/Search';
-import FilterAltOutlinedIcon from '@mui/icons-material/FilterAltOutlined';
-import StarIcon from '@mui/icons-material/Star';
-import PoolOutlinedIcon from '@mui/icons-material/PoolOutlined';
-import LocalParkingOutlinedIcon from '@mui/icons-material/LocalParkingOutlined';
-import WifiOutlinedIcon from '@mui/icons-material/WifiOutlined';
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
+import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
+import SearchIcon from "@mui/icons-material/Search";
+import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
+import StarIcon from "@mui/icons-material/Star";
+import PoolOutlinedIcon from "@mui/icons-material/PoolOutlined";
+import LocalParkingOutlinedIcon from "@mui/icons-material/LocalParkingOutlined";
+import WifiOutlinedIcon from "@mui/icons-material/WifiOutlined";
 
 type Categoria = 'restaurantes' | 'hoteis';
-interface IEstabelecimento {
+export interface IEstabelecimento {
  id: number;
  nome: string;
  tipo: string;
@@ -282,7 +282,7 @@ class NorikoSushi extends Restaurante {
 }
 
 
-const restaurantes: Restaurante[] = [
+export const restaurantes: Restaurante[] = [
  new CasaDaFeijoada(),
  new Mandacaru(),
  new SaborNordestino(),
@@ -436,7 +436,7 @@ class HotelVillaNova extends Hotel {
 }
 
 
-const hoteis: Hotel[] = [
+export const hoteis: Hotel[] = [
  new PousadaLuaNova(),
  new HotelBeiraMarClass(),
  new PousadaXingo(),
@@ -457,7 +457,11 @@ const DetailPage: React.FC<{ item: Estabelecimento; onBack: () => void }> = ({ i
 
      {/* HERO */}
      <div className={styles.detailHero}>
-       <img src={galeria[activeImg]} alt={item.nome} className={styles.detailHeroImg} />
+       <img
+          src={galeria[activeImg]}
+          alt={item.nome}
+          className={styles.detailHeroImg}
+        />
        <div className={styles.detailHeroOverlay} />
 
 
@@ -641,6 +645,75 @@ const Stores: React.FC = () => {
      ? '/assets/banner-restaurantes.jpg'
      : '/assets/banner-hoteis.jpg';
 
+  const secoesExtras =
+    categoriaAtiva === "restaurantes"
+      ? [
+          {
+            titulo: "Mais visitados",
+            subtitulo:
+              "Restaurantes populares entre os visitantes, com boas avaliações e maior procura.",
+            selo: "Mais visitado",
+            itens: dadosFiltrados.filter((item) => item.avaliacoes >= 180),
+          },
+          {
+            titulo: "Comida típica",
+            subtitulo:
+              "Sabores regionais para conhecer melhor a culinária sergipana.",
+            selo: "Comida típica",
+            itens: dadosFiltrados.filter((item) =>
+              item.descricao.toLowerCase().includes("típica"),
+            ),
+          },
+          {
+            titulo: "Próximos ao centro",
+            subtitulo:
+              "Boas opções em regiões centrais ou de fácil acesso para turistas.",
+            selo: "Perto do centro",
+            itens: dadosFiltrados.filter(
+              (item) =>
+                item.cidade === "Aracaju" ||
+                item.cidade === "Itabaiana" ||
+                item.endereco?.toLowerCase().includes("centro"),
+            ),
+          },
+        ]
+      : [
+          {
+            titulo: "Mais reservados",
+            subtitulo:
+              "Hospedagens com maior procura entre visitantes que passam por Sergipe.",
+            selo: "Mais reservado",
+            itens: dadosFiltrados.filter((item) => item.avaliacoes >= 280),
+          },
+          {
+            titulo: "Próximos à praia",
+            subtitulo:
+              "Opções para quem deseja ficar perto do litoral e aproveitar melhor a viagem.",
+            selo: "Perto da praia",
+            itens: dadosFiltrados.filter(
+              (item) =>
+                item.tags?.includes("Praia") ||
+                item.descricao.toLowerCase().includes("praia"),
+            ),
+          },
+          {
+            titulo: "Próximos ao centro",
+            subtitulo:
+              "Hospedagens práticas para circular pela cidade com mais facilidade.",
+            selo: "Perto do centro",
+            itens: dadosFiltrados.filter(
+              (item) =>
+                item.tags?.includes("Central") ||
+                item.endereco?.toLowerCase().includes("centro"),
+            ),
+          },
+        ];
+
+  if (selectedItem) {
+    return (
+      <DetailPage item={selectedItem} onBack={() => setSelectedItem(null)} />
+    );
+  }
 
   return (
     <section className={styles.storesPage}>
@@ -653,15 +726,15 @@ const Stores: React.FC = () => {
             <span>Sergipanidade Turismo</span>
 
             <h1>
-              {categoriaAtiva === 'restaurantes'
-                ? 'Descubra sabores de Sergipe'
-                : 'Encontre sua hospedagem ideal'}
+              {categoriaAtiva === "restaurantes"
+                ? "Descubra sabores de Sergipe"
+                : "Encontre sua hospedagem ideal"}
             </h1>
 
             <p>
-              {categoriaAtiva === 'restaurantes'
-                ? 'Explore restaurantes, comidas típicas e experiências gastronômicas pelo estado.'
-                : 'Veja hotéis e pousadas para descansar e aproveitar melhor sua estadia.'}
+              {categoriaAtiva === "restaurantes"
+                ? "Explore restaurantes, comidas típicas e experiências gastronômicas pelo estado."
+                : "Veja hotéis e pousadas para descansar e aproveitar melhor sua estadia."}
             </p>
           </div>
 
@@ -672,9 +745,9 @@ const Stores: React.FC = () => {
               <input
                 type="text"
                 placeholder={
-                  categoriaAtiva === 'restaurantes'
-                    ? 'Digite o nome do restaurante'
-                    : 'Digite o nome do hotel'
+                  categoriaAtiva === "restaurantes"
+                    ? "Digite o nome do restaurante"
+                    : "Digite o nome do hotel"
                 }
                 value={busca}
                 onChange={(e) => setBusca(e.target.value)}
@@ -772,6 +845,13 @@ const Stores: React.FC = () => {
          </div>
          )}
 
+        <div className={styles.pageIntro}>
+          <p>
+            {categoriaAtiva === "restaurantes"
+              ? "Explore restaurantes selecionados em Sergipe, com opções de comida típica, ambientes familiares e experiências gastronômicas para diferentes estilos de viagem."
+              : "Encontre hotéis e pousadas em Sergipe com boas avaliações, localização estratégica e opções para lazer, descanso ou viagens rápidas."}
+          </p>
+        </div>
 
          <div className={styles.cardsGrid}>
            {dadosFiltrados.map((item) => (
@@ -834,5 +914,3 @@ const Stores: React.FC = () => {
 
 
 export default Stores;
-
-
