@@ -14,7 +14,7 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined";
 import SearchIcon from "@mui/icons-material/Search";
-import { hoteis, restaurantes } from "../Stores/Stores.tsx";
+import { hoteis, restaurantes, type IEstabelecimento } from "../Stores/Stores.tsx";
 
 type LocalMapa = {
   id?: string;
@@ -51,7 +51,7 @@ type SidebarFilter = {
 };
 
 const estabelecimentos: SidebarPlace[] = [...restaurantes, ...hoteis].map(
-  (item: StoreItem) => ({
+  (item: IEstabelecimento) => ({
     id: `estabelecimento-${item.tipo}-${item.id}`,
     nome: item.nome,
     tipo: item.tipo,

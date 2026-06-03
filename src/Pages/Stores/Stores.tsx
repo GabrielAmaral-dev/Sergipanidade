@@ -13,7 +13,7 @@ import LocalParkingOutlinedIcon from "@mui/icons-material/LocalParkingOutlined";
 import WifiOutlinedIcon from "@mui/icons-material/WifiOutlined";
 
 type Categoria = 'restaurantes' | 'hoteis';
-interface IEstabelecimento {
+export interface IEstabelecimento {
  id: number;
  nome: string;
  tipo: string;
