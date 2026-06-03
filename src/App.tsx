@@ -13,6 +13,7 @@ import FavoritesPage from './Pages/FavoritesPage/FavoritesPage.tsx';
 import Chatbot from './Pages/Chatbot/chatbot.tsx';
 import Curiosidades from './Pages/Curiosidades/Curiosidades.tsx';
 import TripPlanner from './Pages/TripPlanner/TripPlanner.tsx';
+import { Chatbot as ChatComponent } from './components/Chatbot/chatbot.tsx';
 
 function App() {
   return (
@@ -42,6 +43,7 @@ function App() {
                   </Routes>
                   </main>
                 <Footer />
+                <ChatComponent />
               </>
             }
           />
