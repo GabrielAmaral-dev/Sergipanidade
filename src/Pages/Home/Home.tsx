@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Map, View } from 'ol';
 import TileLayer from 'ol/layer/Tile';
-import { OSM } from 'ol/source';
+import OSM from 'ol/source/OSM';
 import { fromLonLat } from 'ol/proj';
 import 'ol/ol.css';
 import styles from './Home.module.scss';
@@ -344,18 +344,28 @@ function Home() {
           </div>
         </section>
 
-        {/* NEWSLETTER */}
-        <section className={styles.newsletter} data-reveal>
-          <h2 className={styles.nlTitle}>Receba Dicas de Viagem</h2>
-          <p className={styles.nlSub}>
-            Assine nossa newsletter e receba roteiros exclusivos e as melhores
-            ofertas para sua próxima aventura em Sergipe.
-          </p>
-          <div className={styles.nlForm}>
-            <input type="email" placeholder="Seu melhor e-mail" className={styles.nlInput} />
-            <button className={styles.nlBtn}>Cadastrar</button>
-          </div>
-        </section>
+        {/* CURIOSIDADES CTA */}
+<section className={styles.curiositiesCta} data-reveal>
+  <span className={styles.curiositiesTag}>Explore mais</span>
+
+  <h2 className={styles.curiositiesTitle}>
+    Conheça histórias e curiosidades de Sergipe
+  </h2>
+
+  <p className={styles.curiositiesText}>
+    Descubra fatos interessantes sobre cidades históricas, paisagens,
+    tradições e lugares marcantes do estado.
+  </p>
+
+  <button
+    type="button"
+    className={styles.curiositiesButton}
+    onClick={() => navigate('/curiosidades')}
+  >
+    Explorar curiosidades
+    {Icon.arrowRight}
+  </button>
+</section>
 
       </main>
     </div>
