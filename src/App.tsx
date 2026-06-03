@@ -12,6 +12,7 @@ import Profile from './Pages/UserPage/Profile.tsx';
 import FavoritesPage from './Pages/FavoritesPage/FavoritesPage.tsx';
 import Chatbot from './Pages/Chatbot/chatbot.tsx';
 import Curiosidades from './Pages/Curiosidades/Curiosidades.tsx';
+import TripPlanner from './Pages/TripPlanner/TripPlanner.tsx';
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
                       <Route path="favorites" element={<FavoritesPage />} />
                       <Route path="perfil" element={<Profile />} />
                       <Route path='/chat' element={<Chatbot />} />
+                      <Route path="/roteiro" element={<TripPlanner />} />
                   </Routes>
                   </main>
                 <Footer />
