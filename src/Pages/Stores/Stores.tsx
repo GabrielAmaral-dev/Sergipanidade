@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import styles from './Stores.module.scss';
 
 
@@ -11,6 +12,7 @@ import PoolOutlinedIcon from '@mui/icons-material/PoolOutlined';
 import LocalParkingOutlinedIcon from '@mui/icons-material/LocalParkingOutlined';
 import WifiOutlinedIcon from '@mui/icons-material/WifiOutlined';
 
+type Categoria = 'restaurantes' | 'hoteis';
 
 type Categoria = 'restaurantes' | 'hoteis';
 interface IEstabelecimento {
@@ -642,34 +644,44 @@ const Stores: React.FC = () => {
      : '/assets/banner-hoteis.jpg';
 
 
- return (
-   <>
-     {selectedItem && (
-       <DetailPage item={selectedItem} onBack={() => setSelectedItem(null)} />
-     )}
+  return (
+    <section className={styles.storesPage}>
+      <section
+        className={styles.hero}
+        style={{ backgroundImage: `url(${bannerAtual})` }}
+      >
+        <div className={styles.heroOverlay}>
+          <div className={styles.heroText}>
+            <span>Sergipanidade Turismo</span>
 
+            <h1>
+              {categoriaAtiva === 'restaurantes'
+                ? 'Descubra sabores de Sergipe'
+                : 'Encontre sua hospedagem ideal'}
+            </h1>
 
-     <section className={styles.storesPage}>
-       <section
-         className={styles.hero}
-         style={{ backgroundImage: `url(${bannerAtual})` }}
-       >
-         <div className={styles.heroOverlay}>
-           <div className={styles.searchBox}>
-             <div className={styles.searchField}>
-               <LocationOnOutlinedIcon className={styles.searchIcon} />
-               <input
-                 type="text"
-                 placeholder={
-                   categoriaAtiva === 'restaurantes'
-                     ? 'Digite o nome do restaurante'
-                     : 'Digite o nome do hotel'
-                 }
-                 value={busca}
-                 onChange={(e) => setBusca(e.target.value)}
-               />
-             </div>
+            <p>
+              {categoriaAtiva === 'restaurantes'
+                ? 'Explore restaurantes, comidas típicas e experiências gastronômicas pelo estado.'
+                : 'Veja hotéis e pousadas para descansar e aproveitar melhor sua estadia.'}
+            </p>
+          </div>
 
+          <div className={styles.searchBox}>
+            <div className={styles.searchField}>
+              <LocationOnOutlinedIcon className={styles.searchIcon} />
+
+              <input
+                type="text"
+                placeholder={
+                  categoriaAtiva === 'restaurantes'
+                    ? 'Digite o nome do restaurante'
+                    : 'Digite o nome do hotel'
+                }
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+              />
+            </div>
 
              <div className={styles.selectField}>
                <CategoryOutlinedIcon className={styles.searchIcon} />
@@ -686,12 +698,11 @@ const Stores: React.FC = () => {
              </div>
 
 
-             <button className={styles.searchButton}>
-               <SearchIcon sx={{ fontSize: 18 }} />
-               Buscar
-             </button>
-           </div>
-
+            <button className={styles.searchButton}>
+              <SearchIcon sx={{ fontSize: 18 }} />
+              Buscar
+            </button>
+          </div>
 
            <div className={styles.tabs}>
              <button
