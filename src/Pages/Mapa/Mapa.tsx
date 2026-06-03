@@ -12,11 +12,14 @@ import Icon from "ol/style/Icon.js";
 import VectorSource from "ol/source/Vector.js";
 import { features } from "process";
 import VectorLayer from "ol/layer/Vector.js";
+import  Estabelecimento from '../../domain/estabelecimentos.tsx'
 
 function Mapa() {
     const mapElement = useRef(null);
     const [mapInstance, setMapInstance] = useState<Map | undefined>();
     const vectorSourceRef = useRef(new VectorSource());
+
+    var estabelecimentos: Estabelecimento[];
 
   useEffect(() => {
     if (!mapElement.current) return;
@@ -76,9 +79,9 @@ function Mapa() {
 
     const loadPoints = async () => {
         try{
-            const locais = await getLocais();
+            estabelecimentos = await getLocais();
 
-            const features = locais.map((local: any) => {
+            const features = estabelecimentos.map((local: any) => {
                 const feature = new Feature({
                     geometry: new Point(fromLonLat([local.longitude, local.latitude])),
                     nome: local.nome,

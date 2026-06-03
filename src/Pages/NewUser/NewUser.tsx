@@ -28,12 +28,11 @@ const NewUser: React.FC = () => {
     try {
       const response = await api.post('/auth/register', { email: email, senha: password, nome: usuario, isAdmin: false });
       console.log('Sucesso:', response.data);
-      
+      navigate('/Home');
     } catch (error) {
       console.error('Erro ao registrar:', error);
+      alert("Erro ao criar login");
     }
-
-    navigate('/Home');
   };
 
   return (

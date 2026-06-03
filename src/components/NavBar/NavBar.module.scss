@@ -1,65 +1,229 @@
+$primary-color: #f57c00; // Sergipe Orange
+$text-primary: #333333;
+$text-secondary: #555555;
+$bg-nav: rgba(255, 255, 255, 0.98);
+$bg-nav-scrolled: rgba(255, 255, 255, 0.85);
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
 .navBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 40px;
-  height: 80px;
-  background-color: white;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 0 60px;
+  height: 90px;
+  background-color: $bg-nav;
+  backdrop-filter: blur(0px);
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    height: 70px;
+    background-color: $bg-nav-scrolled;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(245, 124, 0, 0.08);
+  }
 }
 
 .logoContainer {
   display: flex;
   align-items: center;
   cursor: pointer;
+  animation: slideDown 0.6s ease forwards;
+  gap: 0;
+  overflow: hidden;
+  position: relative;
+
+  &:hover {
+    .logoMark {
+      transform: scale(1.12);
+    }
+
+    .logoImage {
+      filter: drop-shadow(0 0 10px rgba(245, 124, 0, 0.35));
+    }
+
+    .brandText {
+      max-width: 200px;
+      opacity: 1;
+      margin-left: 4px;
+      transform: translateX(0);
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+.logoMark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .logoImage {
-  height: 45px; 
+  height: 48px;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .scrolled & {
+    height: 38px;
+  }
+}
+
+.brandText {
+  font-size: 20px;
+  font-weight: 800;
+  color: $primary-color;
+  white-space: nowrap;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-left: 0;
+  transform: translateX(-10px);
+  transition: 
+    max-width 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease 0.1s,
+    margin-left 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    letter-spacing 0.6s ease;
+  letter-spacing: -2px;
 }
 
 .menu {
   display: flex;
-  gap: 30px;
+  gap: 45px;
   list-style: none;
   margin: 0;
   padding: 0;
+
+  li {
+    opacity: 0;
+    animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    
+    &:nth-child(1) { animation-delay: 0.1s; }
+    &:nth-child(2) { animation-delay: 0.2s; }
+    &:nth-child(3) { animation-delay: 0.3s; }
+    &:nth-child(4) { animation-delay: 0.4s; }
+  }
 }
 
 .navLink {
   text-decoration: none;
-  color: #555;
-  font-size: 16px;
-  font-weight: 500;
-  padding: 28px 0; 
-  transition: color 0.2s;
-  border-bottom: 3px solid transparent;
-}
+  color: $text-secondary;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 8px 12px;
+  position: relative;
+  display: inline-block;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
-.navLink:hover {
-  color: #f57c00;
-}
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, $primary-color, transparent);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
 
+  &:hover {
+    color: $primary-color;
+    transform: scale(1.2) translateY(-2px);
+    
+    &::after {
+      width: 100%;
+    }
+  }
+}
 
 .activeLink {
-  color: #f57c00 !important;
-  border-bottom: 3px solid #f57c00;
+  color: $primary-color !important;
+  transform: scale(1.05);
+  
+  &::after {
+    width: 70% !important;
+    background: $primary-color !important;
+  }
 }
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 20px;
-  color: #555;
+  gap: 15px;
+  animation: slideDown 0.6s ease forwards;
+  animation-delay: 0.5s;
+  opacity: 0;
+}
+
+.iconWrapper {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  color: $text-secondary;
+  background-color: transparent;
+
+  &:hover {
+    background-color: rgba(245, 124, 0, 0.08);
+    color: $primary-color;
+    transform: translateY(-5px) scale(1.2) rotate(8deg);
+    box-shadow: 0 8px 20px rgba(245, 124, 0, 0.15);
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
 }
 
 .icon {
-  font-size: 22px;
-  cursor: pointer;
-  transition: color 0.2s;
+  font-size: 26px !important;
 }
 
-.icon:hover {
-  color: #f57c00;
+@media (max-width: 992px) {
+  .navBar {
+    padding: 0 30px;
+  }
+  .menu {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .menu {
+    display: none; 
+  }
 }
