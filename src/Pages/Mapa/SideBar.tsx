@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import styles from "./SideBar.module.scss";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import BeachAccessOutlinedIcon from "@mui/icons-material/BeachAccessOutlined";
@@ -14,35 +14,233 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined";
 import SearchIcon from "@mui/icons-material/Search";
+import { hoteis, restaurantes, type StoreItem } from "../Stores/Stores.tsx";
+
+type LocalMapa = {
+  id?: string;
+  nome: string;
+  categoria?: string;
+  cidade?: string;
+  descricao?: string;
+};
 
 interface SideBarProps {
   onFilterClick?: () => void;
   isOpen: boolean;
   onToggle: () => void;
+  locais?: LocalMapa[];
+  selectedFilterId?: string | null;
+  onSelectedFilterChange?: (filterId: string | null) => void;
 }
 
-const menuItems = [
-  { icon: BeachAccessOutlinedIcon, label: "Praias", count: 12 },
-  { icon: PaletteOutlinedIcon, label: "Artesanato", count: 8 },
-  { icon: AccountBalanceOutlinedIcon, label: "Centros Históricos", count: 5 },
-  { icon: LocalFloristOutlinedIcon, label: "Ecoturismo", count: 9 },
-  { icon: RestaurantOutlinedIcon, label: "Restaurantes", count: 24 },
-  { icon: FestivalOutlinedIcon, label: "Cultura & Festas", count: 7 },
-  { icon: HotelOutlinedIcon, label: "Hospedagem", count: 18 },
-  { icon: CameraAltOutlinedIcon, label: "Pontos Turísticos", count: 15 },
+type SidebarPlace = {
+  id: string;
+  nome: string;
+  tipo: string;
+  cidade: string;
+  descricao: string;
+  tags?: string[];
+  avaliacao?: number;
+};
+
+type SidebarFilter = {
+  id: string;
+  label: string;
+  icon: React.ElementType;
+  matches: (item: SidebarPlace) => boolean;
+};
+
+const estabelecimentos: SidebarPlace[] = [...restaurantes, ...hoteis].map(
+  (item: StoreItem) => ({
+    id: `estabelecimento-${item.tipo}-${item.id}`,
+    nome: item.nome,
+    tipo: item.tipo,
+    cidade: item.cidade,
+    descricao: item.descricao,
+    tags: item.tags,
+    avaliacao: item.avaliacao,
+  }),
+);
+
+const normalizarLocais = (locais: LocalMapa[] = []): SidebarPlace[] =>
+  locais.map((local, index) => ({
+    id: `local-${local.id ?? `${local.nome}-${index}`}`,
+    nome: local.nome,
+    tipo: local.categoria ?? "Local",
+    cidade: local.cidade ?? "Sergipe",
+    descricao: local.descricao ?? "",
+  }));
+
+const getSearchText = (item: SidebarPlace) =>
+  [item.nome, item.tipo, item.cidade, item.descricao, ...(item.tags ?? [])]
+    .join(" ")
+    .toLowerCase();
+
+const hasText = (item: SidebarPlace, ...terms: string[]) => {
+  const text = getSearchText(item);
+  return terms.some((term) => text.includes(term));
+};
+
+const sidebarFilters: SidebarFilter[] = [
+  {
+    id: "restaurantes",
+    label: "Restaurantes",
+    icon: RestaurantOutlinedIcon,
+    matches: (item) => hasText(item, "restaurante"),
+  },
+  {
+    id: "hoteis",
+    label: "Hotéis",
+    icon: HotelOutlinedIcon,
+    matches: (item) => hasText(item, "hotel"),
+  },
+  {
+    id: "pousadas",
+    label: "Pousadas",
+    icon: HotelOutlinedIcon,
+    matches: (item) => hasText(item, "pousada"),
+  },
+  {
+    id: "comida-tipica",
+    label: "Comida típica",
+    icon: RestaurantOutlinedIcon,
+    matches: (item) =>
+      hasText(item, "comida típica", "comida tipica", "típico", "tipico"),
+  },
+  {
+    id: "praia",
+    label: "Praia",
+    icon: BeachAccessOutlinedIcon,
+    matches: (item) => hasText(item, "praia", "beira-mar", "beira mar"),
+  },
+  {
+    id: "economico",
+    label: "Econômico",
+    icon: HotelOutlinedIcon,
+    matches: (item) => hasText(item, "econômico", "economico"),
+  },
+  {
+    id: "ecoturismo",
+    label: "Ecoturismo",
+    icon: LocalFloristOutlinedIcon,
+    matches: (item) =>
+      hasText(item, "ecoturismo", "natureza", "trilha", "cânion", "canion"),
+  },
+  {
+    id: "artesanato",
+    label: "Artesanato",
+    icon: PaletteOutlinedIcon,
+    matches: (item) => hasText(item, "artesanato"),
+  },
+  {
+    id: "centros-historicos",
+    label: "Centros Históricos",
+    icon: AccountBalanceOutlinedIcon,
+    matches: (item) =>
+      hasText(
+        item,
+        "histórico",
+        "historico",
+        "centro histórico",
+        "centro historico",
+      ),
+  },
+  {
+    id: "cultura-festas",
+    label: "Cultura & Festas",
+    icon: FestivalOutlinedIcon,
+    matches: (item) => hasText(item, "cultura", "festa", "festival"),
+  },
+  {
+    id: "pontos-turisticos",
+    label: "Pontos Turísticos",
+    icon: CameraAltOutlinedIcon,
+    matches: (item) => item.avaliacao === undefined,
+  },
 ];
+
+const getIconByStore = (item: SidebarPlace) => {
+  const texto =
+    `${item.tipo} ${item.descricao} ${item.tags?.join(" ") ?? ""}`.toLowerCase();
+
+  if (texto.includes("restaurante") || texto.includes("comida")) {
+    return RestaurantOutlinedIcon;
+  }
+
+  if (texto.includes("hotel") || texto.includes("pousada")) {
+    return HotelOutlinedIcon;
+  }
+
+  if (texto.includes("praia")) {
+    return BeachAccessOutlinedIcon;
+  }
+
+  if (texto.includes("artesanato")) {
+    return PaletteOutlinedIcon;
+  }
+
+  if (texto.includes("histórico") || texto.includes("historico")) {
+    return AccountBalanceOutlinedIcon;
+  }
+
+  if (texto.includes("ecoturismo") || texto.includes("natureza")) {
+    return LocalFloristOutlinedIcon;
+  }
+
+  if (texto.includes("cultura") || texto.includes("festa")) {
+    return FestivalOutlinedIcon;
+  }
+
+  return CameraAltOutlinedIcon;
+};
 
 const SideBar: React.FC<SideBarProps> = ({
   onFilterClick,
   isOpen,
   onToggle,
+  locais = [],
+  selectedFilterId,
+  onSelectedFilterChange,
 }) => {
-  const [activeItem, setActiveItem] = useState<string | null>(null);
-  const [searchValue, setSearchValue] = useState("");
-
-  const filteredItems = menuItems.filter((item) =>
-    item.label.toLowerCase().includes(searchValue.toLowerCase()),
+  const [internalActiveFilter, setInternalActiveFilter] = useState<string | null>(
+    null,
   );
+  const [searchValue, setSearchValue] = useState("");
+  const searchTerm = searchValue.trim().toLowerCase();
+  const activeFilter =
+    selectedFilterId === undefined ? internalActiveFilter : selectedFilterId;
+
+  const handleFilterSelect = (filterId: string) => {
+    const nextFilter = activeFilter === filterId ? null : filterId;
+
+    if (selectedFilterId === undefined) {
+      setInternalActiveFilter(nextFilter);
+    }
+
+    onSelectedFilterChange?.(nextFilter);
+  };
+
+  const sidebarItems = useMemo(
+    () => [...estabelecimentos, ...normalizarLocais(locais)],
+    [locais],
+  );
+
+  const filtersWithPlaces = sidebarFilters
+    .map((filter) => {
+      const places = sidebarItems.filter((item) => {
+        const matchesSearch =
+          !searchTerm || getSearchText(item).includes(searchTerm);
+        return matchesSearch && filter.matches(item);
+      });
+
+      return { ...filter, places };
+    })
+    .filter((filter) => filter.places.length > 0);
+
+  const visibleFilters =
+    activeFilter && !searchTerm
+      ? filtersWithPlaces.filter((filter) => filter.id === activeFilter)
+      : filtersWithPlaces;
 
   return (
     <aside
@@ -90,7 +288,7 @@ const SideBar: React.FC<SideBarProps> = ({
               <SearchIcon className={styles.searchIcon} fontSize="small" />
               <input
                 type="text"
-                placeholder="Buscar destinos..."
+                placeholder="Buscar estabelecimentos..."
                 className={styles.searchInput}
                 value={searchValue}
                 onChange={(e) => setSearchValue(e.target.value)}
@@ -111,37 +309,66 @@ const SideBar: React.FC<SideBarProps> = ({
           <div className={styles.divider} />
 
           <div className={styles.sidebarBody}>
-            <p className={styles.sectionLabel}>CATEGORIAS</p>
+            <p className={styles.sectionLabel}>FILTROS</p>
 
-            {filteredItems.length === 0 ? (
+            {visibleFilters.length === 0 ? (
               <div className={styles.emptyState}>
                 <SearchIcon fontSize="large" />
-                <p>Nenhuma categoria encontrada</p>
+                <p>Nenhum estabelecimento encontrado</p>
               </div>
             ) : (
               <ul className={styles.sidebarMenu}>
-                {filteredItems.map((item) => {
-                  const Icon = item.icon;
+                {visibleFilters.map((filter) => {
+                  const Icon = filter.icon;
+                  const isOpenFilter =
+                    activeFilter === filter.id || Boolean(searchTerm);
 
                   return (
-                    <li key={item.label}>
+                    <li key={filter.id}>
                       <button
                         className={`${styles.menuItem} ${
-                          activeItem === item.label ? styles.active : ""
+                          activeFilter === filter.id ? styles.active : ""
                         }`}
-                        onClick={() =>
-                          setActiveItem(
-                            activeItem === item.label ? null : item.label,
-                          )
-                        }
+                        onClick={() => handleFilterSelect(filter.id)}
                         type="button"
                       >
                         <span className={styles.menuIcon}>
                           <Icon fontSize="small" />
                         </span>
-                        <span className={styles.menuLabel}>{item.label}</span>
-                        <span className={styles.menuCount}>{item.count}</span>
+                        <span className={styles.menuLabel}>
+                          <span>{filter.label}</span>
+                        </span>
+                        <span className={styles.menuCount}>
+                          {filter.places.length}
+                        </span>
                       </button>
+
+                      {isOpenFilter && (
+                        <ul className={styles.filterResults}>
+                          {filter.places.map((item) => {
+                            const ItemIcon = getIconByStore(item);
+
+                            return (
+                              <li key={`${filter.id}-${item.id}`}>
+                                <button
+                                  className={styles.resultItem}
+                                  type="button"
+                                >
+                                  <span className={styles.resultIcon}>
+                                    <ItemIcon fontSize="inherit" />
+                                  </span>
+                                  <span className={styles.resultText}>
+                                    <span>{item.nome}</span>
+                                    <small>
+                                      {item.tipo} · {item.cidade}
+                                    </small>
+                                  </span>
+                                </button>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
                     </li>
                   );
                 })}
@@ -160,9 +387,12 @@ const SideBar: React.FC<SideBarProps> = ({
               Aplicar Filtros
             </button>
             <p className={styles.footerNote}>
-              {activeItem
-                ? `Filtrando: ${activeItem}`
-                : "Selecione uma categoria"}
+              {activeFilter
+                ? `Filtro aberto: ${
+                    sidebarFilters.find((filter) => filter.id === activeFilter)
+                      ?.label ?? "filtro"
+                  }`
+                : "Selecione um filtro"}
             </p>
           </div>
         </div>
