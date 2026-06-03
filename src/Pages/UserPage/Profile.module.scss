@@ -11,7 +11,7 @@
 .coverPhotoContainer {
   width: 100%;
   padding: 0 20px;
-  max-width: 1300px; /* Aumentado ligeiramente para acomodar o gap maior */
+  max-width: 1300px;
   margin: 0 auto;
   padding-top: 20px;
 }
@@ -50,8 +50,8 @@
 
 .mainLayout {
   display: flex;
-  gap: 80px; /* <--- ALTERAÇÃO PRINCIPAL: Espaçamento aumentado de 40px para 80px */
-  max-width: 1300px; /* Ajustado para acompanhar o container da capa */
+  gap: 80px;
+  max-width: 1300px;
   margin: 0 auto;
   padding: 0 20px;
   margin-top: -60px;
@@ -59,7 +59,7 @@
   @media (max-width: 900px) {
     flex-direction: column;
     margin-top: -80px;
-    gap: 40px; /* Volta para 40px no mobile para não ficar um buraco gigante */
+    gap: 40px;
   }
 }
 
@@ -240,9 +240,7 @@
   align-items: center;
   font-size: 0.95rem;
   
-  span { color: #888;
-    font-weight: 400; 
-}
+  span { color: #888; font-weight: 400; }
   strong { color: #111; font-weight: 800; }
 }
 
@@ -262,13 +260,15 @@
   align-items: center;
   cursor: help; 
   transition: transform 0.2s, box-shadow 0.2s;
-    svg{
-      font-size: 1.4rem;
-    }
   
-  &:hover { transform: translateY(-3px);
+  svg {
+    font-size: 1.4rem;
+  }
   
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  &:hover { 
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1); 
+  }
 }
 
 /* ==========================================================================
@@ -411,7 +411,6 @@
   white-space: nowrap;
 }
 
-
 /* ==========================================================================
    MODAIS
    ========================================================================== */
@@ -491,7 +490,12 @@
 
 /* --- FORMULÁRIOS MODAL --- */
 .formGroup { display: flex; flex-direction: column; text-align: left; width: 100%; }
-.formRow { display: flex; gap: 15px; width: 100%; .formGroup { flex: 1; min-width: 0; } }
+.formRow { 
+  display: flex; 
+  gap: 15px; 
+  width: 100%; 
+  .formGroup { flex: 1; min-width: 0; } 
+}
 .formLabel { font-size: 0.85rem; color: #555; margin-bottom: 8px; font-weight: bold; }
 .inputField, .textareaField {
   width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 12px;
@@ -522,3 +526,47 @@
 .previewCoverImage { width: 100%; height: 100%; object-fit: cover; }
 .placeholderAvatar { width: 100%; height: 100%; background: #1e293b; color: white; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
 .chooseImageBtn { background-color: #ff6b00; color: white; border: none; padding: 12px 25px; border-radius: 15px; font-weight: bold; cursor: pointer; margin: 0 auto; display: block; }
+
+
+/* ==========================================================================
+   ESTILOS EXCLUSIVOS DO MODAL DE BADGES
+   ========================================================================== */
+.modalBadgeList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.modalBadgeRow {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #f9f9f9;
+  }
+}
+
+.modalBadgeInfo {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+
+  h4 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+    color: #111;
+    font-weight: bold;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.4;
+  }
+}

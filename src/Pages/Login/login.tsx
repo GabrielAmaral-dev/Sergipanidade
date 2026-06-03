@@ -31,9 +31,7 @@ const Login: React.FC = () => {
   return (
     <div className={styles.container}>
       <div className={styles.card}>
-        <div className={styles.logo}>
-          <span>Sergi</span><span>panidade</span>
-        </div>
+        <div className={styles.logo}>Sergipanidade</div>
 
         <h2 className={styles.title}>Bem-vindo</h2>
         <p className={styles.subtitle}>Entre para explorar o melhor de Sergipe</p>

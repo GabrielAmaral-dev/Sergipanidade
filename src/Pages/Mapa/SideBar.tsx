@@ -14,7 +14,7 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined";
 import SearchIcon from "@mui/icons-material/Search";
-import { hoteis, restaurantes, type StoreItem } from "../Stores/Stores.tsx";
+import { hoteis, restaurantes } from "../Stores/Stores.tsx";
 
 type LocalMapa = {
   id?: string;

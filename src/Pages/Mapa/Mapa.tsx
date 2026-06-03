@@ -11,6 +11,7 @@ import Style from "ol/style/Style.js";
 import Icon from "ol/style/Icon.js";
 import VectorSource from "ol/source/Vector.js";
 import VectorLayer from "ol/layer/Vector.js";
+import  Estabelecimento from '../../domain/Estabelecimentos.tsx';
 import Geolocation from "ol/Geolocation.js";
 import { Circle as CircleStyle, Fill, Stroke } from "ol/style.js";
 
@@ -36,6 +37,8 @@ function Mapa() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [locaisData, setLocaisData] = useState<any[]>([]);
   const [selectedFilterId, setSelectedFilterId] = useState<string | null>(null);
+
+    var estabelecimentos: Estabelecimento[];
 
   useEffect(() => {
     if (!mapElement.current) return;
@@ -150,27 +153,24 @@ function Mapa() {
     setIsSidebarOpen(true);
   };
 
-  const loadPoints = async () => {
-    try {
-      const locais = await getLocais();
-      setLocaisData(locais);
+    const loadPoints = async () => {
+        try{
+            estabelecimentos = await getLocais();
 
-      const features = locais.map((local: any) => {
-        const feature = new Feature({
-          geometry: new Point(fromLonLat([local.longitude, local.latitude])),
-          nome: local.nome,
-          descricao: local.descricao,
-          categoria: local.categoria,
-        });
-        feature.setStyle(
-          new Style({
-            image: new Icon({
-              anchor: [0.5, 1],
-              scale: 0.05,
-              src: "https://cdn-icons-png.flaticon.com/512/684/684908.png",
-            }),
-          }),
-        );
+            const features = estabelecimentos.map((local: any) => {
+                const feature = new Feature({
+                    geometry: new Point(fromLonLat([local.longitude, local.latitude])),
+                    nome: local.nome,
+                    descricao: local.descricao,
+                    categoria: local.categoria,
+                });
+                feature.setStyle( new Style({
+                    image: new Icon({
+                        anchor: [0.5, 1],
+                        scale: 0.05,
+                        src: 'https://cdn-icons-png.flaticon.com/512/684/684908.png' //TODO: trocar por ícone personalizado
+                    })
+                }));
 
         return feature;
       });

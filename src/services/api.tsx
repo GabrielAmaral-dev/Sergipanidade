@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Estabelecimento from '../domain/Estabelecimentos.tsx';
 
 
 const api = axios.create({
@@ -18,7 +19,7 @@ export const login = async (identifier: any, senha: any) => {
   }
 }
 
-export const getLocais = async () => {
+export const getLocais = async (): Promise<Estabelecimento[]> => {
   const token = localStorage.getItem("@Sergipanidade:token");
   try {
     const response = await api.get('/locais', {

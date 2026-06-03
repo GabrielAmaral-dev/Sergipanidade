@@ -57,11 +57,18 @@ const Profile: React.FC = () => {
   const [editBio, setEditBio] = useState("");
   const [isPrivacyMenuOpen, setIsPrivacyMenuOpen] = useState(false);
 
+  // Estado para controlar a abertura do modal de Badges
+  const [isBadgesModalOpen, setIsBadgesModalOpen] = useState(false);
+
+  // Efeito para travar o scroll da página quando qualquer um dos modais estiver ativo
   useEffect(() => {
-    if (isSettingsModalOpen || editingPhotoType !== null) document.body.style.overflow = 'hidden';
-    else document.body.style.overflow = 'auto';
+    if (isSettingsModalOpen || editingPhotoType !== null || isBadgesModalOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'auto';
+    }
     return () => { document.body.style.overflow = 'auto'; };
-  }, [isSettingsModalOpen, editingPhotoType]);
+  }, [isSettingsModalOpen, editingPhotoType, isBadgesModalOpen]);
 
   const handleOpenPhotoModal = (type: 'avatar' | 'cover') => { 
     setEditingPhotoType(type); 
@@ -103,6 +110,7 @@ const Profile: React.FC = () => {
   return (
     <div className={styles.pageContainer}>
       
+      {/* SEÇÃO: FOTO DE CAPA */}
       <div className={styles.coverPhotoContainer}>
         <div className={styles.coverPhoto} style={currentCover ? { backgroundImage: `url(${currentCover})` } : {}}>
           <button className={styles.editCoverBtn} onClick={() => handleOpenPhotoModal('cover')} title="Alterar foto de capa">
@@ -116,6 +124,7 @@ const Profile: React.FC = () => {
         {/* COLUNA ESQUERDA (Sidebar) */}
         <aside className={styles.sidebar}>
           
+          {/* PERFIL (Avatar e Informações Básicas) */}
           <div className={styles.profileHeader}>
             <div className={styles.avatarWrapper}>
               <img 
@@ -140,6 +149,7 @@ const Profile: React.FC = () => {
             <p className={styles.userLocation}><LocationOnIcon fontSize="small" /> {user.location}</p>
           </div>
 
+          {/* CARD: SOBRE MIM */}
           <div className={styles.infoCard}>
             <div className={styles.cardHeader}>
               <AssignmentIndIcon className={styles.headerIcon} />
@@ -165,13 +175,15 @@ const Profile: React.FC = () => {
             </div>
           </div>
 
+          {/* CARD: BADGES CONQUISTADAS */}
           <div className={styles.infoCard}>
             <div className={styles.cardHeaderFlex}>
               <div className={styles.cardHeaderTitle}>
                 <StarIcon className={styles.headerIcon} style={{color: '#ff6b00'}} />
                 <h3>Badges Conquistadas</h3>
               </div>
-              <button className={styles.seeAllBtn} onClick={() => navigate('/badges')}>Detalhes</button>
+              {/* Evento alterado para acionar o Modal local */}
+              <button className={styles.seeAllBtn} onClick={() => setIsBadgesModalOpen(true)}>Detalhes</button>
             </div>
             <div className={styles.badgesContainer}>
               <div className={styles.badgeItem} style={{backgroundColor: '#e0edff', color: '#3b82f6'}} title="Explorador de Praias: Visitou 10 praias pelo estado.">
@@ -278,12 +290,10 @@ const Profile: React.FC = () => {
       {isSettingsModalOpen && (
         <div className={styles.modalOverlay} onClick={handleCloseSettingsModal}>
           <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
-            
             <div className={styles.modalHeader}>
               <h3>Editar Perfil</h3>
               <button className={styles.closeModalBtn} onClick={handleCloseSettingsModal}><CloseIcon /></button>
             </div>
-            
             <div className={styles.scrollableBody}>
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
@@ -318,15 +328,68 @@ const Profile: React.FC = () => {
                 )}
               </div>
             </div>
-            
             <div className={styles.modalFooter}>
               <button className={styles.cancelBtn} onClick={handleCloseSettingsModal}>Cancelar</button>
               <button className={styles.saveBtn} onClick={handleSaveSettings}>Salvar</button>
             </div>
-
           </div>
         </div>
       )}
+
+      {/* NOVO MODAL: DETALHES DAS CONQUISTAS (BADGES) */}
+      {isBadgesModalOpen && (
+        <div className={styles.modalOverlay} onClick={() => setIsBadgesModalOpen(false)}>
+          <div className={styles.modalContent} onClick={e => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3>Badges Conquistadas</h3>
+              <button className={styles.closeModalBtn} onClick={() => setIsBadgesModalOpen(false)}>
+                <CloseIcon />
+              </button>
+            </div>
+            
+            <div className={styles.scrollableBody}>
+              <div className={styles.modalBadgeList}>
+                
+                <div className={styles.modalBadgeRow}>
+                  <div className={styles.badgeItem} style={{backgroundColor: '#e0edff', color: '#3b82f6'}}>
+                    <BeachAccessIcon />
+                  </div>
+                  <div className={styles.modalBadgeInfo}>
+                    <h4>Explorador de Praias</h4>
+                    <p>Visitou 10 praias pelo estado de Sergipe.</p>
+                  </div>
+                </div>
+
+                <div className={styles.modalBadgeRow}>
+                  <div className={styles.badgeItem} style={{backgroundColor: '#ffedd5', color: '#f97316'}}>
+                    <RestaurantIcon />
+                  </div>
+                  <div className={styles.modalBadgeInfo}>
+                    <h4>Avaliador Gastronômico</h4>
+                    <p>Fez 5 reviews detalhadas de restaurantes locais.</p>
+                  </div>
+                </div>
+
+                <div className={styles.modalBadgeRow}>
+                  <div className={styles.badgeItem} style={{backgroundColor: '#dcfce7', color: '#22c55e'}}>
+                    <AccountBalanceIcon />
+                  </div>
+                  <div className={styles.modalBadgeInfo}>
+                    <h4>Historiador</h4>
+                    <p>Visitou 3 museus ou praças com patrimônio histórico.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div className={styles.modalFooter}>
+              <button className={styles.saveBtn} onClick={() => setIsBadgesModalOpen(false)}>Fechar</button>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };
