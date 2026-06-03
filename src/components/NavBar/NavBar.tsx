@@ -59,14 +59,14 @@ function NavBar() {
             Estabelecimentos
           </NavLink>
         </li>
-        <li>
+        {/* <li>
           <NavLink 
             to="/chat" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
           >
             Chat
           </NavLink>
-        </li>
+        </li> */}
         <li>
           <NavLink 
             to="/roteiro" 
