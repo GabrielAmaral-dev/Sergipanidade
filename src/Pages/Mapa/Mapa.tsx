@@ -62,8 +62,34 @@ function Mapa() {
       controls: [],
     });
 
+
+    loadPoints().then(() => {
+      // após o loadPoints terminar, pegue as features carregadas no vector source
+      const featuresLoaded = vectorSourceRef.current.getFeatures();
+      const featuresProps = featuresLoaded.map((f) => {
+        const p = { ...f.getProperties() } as any;
+        delete p.geometry; // remover geometry para não quebrar o JSON/alert
+        return p;
+      });
+
+      console.log("Retorno de loadPoints() (propriedades das features):", featuresProps);
+      setLocaisData(featuresProps);
+
+      // adiciona um listener de clique que identifica a feature clicada e mostra suas propriedades
+      initialMap.on("singleclick", (evt) => {
+        const feature = initialMap.forEachFeatureAtPixel(evt.pixel, (feat) => feat);
+        if (feature) {
+          const props = { ...feature.getProperties() } as any;
+          console.log("Feature clicada:", props);
+        } else {
+          console.log("Clique no mapa, sem feature neste pixel.");
+        }
+      });
+    });
     setMapInstance(initialMap);
-    loadPoints();
+
+  
+    
 
     const geolocation = new Geolocation({
       trackingOptions: {
@@ -93,6 +119,8 @@ function Mapa() {
     });
 
     userLocationSourceRef.current.addFeature(positionFeature);
+
+    
 
     geolocation.setTracking(true);
 
