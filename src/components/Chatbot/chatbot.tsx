@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import styles from './chatbot.module.scss';
-import { enviarMensagemParaIA } from '../../services/chatService.ts';
+import { gerarDescricaoIA } from '../../services/chatService.ts';
 
 
 interface Message {
@@ -36,7 +36,7 @@ export function Chatbot() {
 
     try {
       
-      const respostaDaIA = await enviarMensagemParaIA(userText);
+      const respostaDaIA = await gerarDescricaoIA(userText);
       
       const botMessage: Message = {
         id: Date.now() + 1,

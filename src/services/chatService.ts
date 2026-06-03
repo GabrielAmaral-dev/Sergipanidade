@@ -1,28 +1,13 @@
-export async function enviarMensagemParaIA(mensagemUsuario: string): Promise<string> {
-  try {
-    // ajusta a porta aqui 
-    const URL_DO_BACKEND = 'http://localhost:5001/api/chat'; 
+import axios from 'axios';
 
-    const response = await fetch(URL_DO_BACKEND, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      
-      body: JSON.stringify({ message: mensagemUsuario }), 
-    });
-
-    if (!response.ok) {
-      throw new Error("Erro ao se comunicar com o servidor backend");
-    }
-
-    const data = await response.json();
-    
-    
-    return data.reply; 
-    
-  } catch (error) {
-    console.error("Erro no chatService:", error);
-    throw error; 
-  }
-}
+export const gerarDescricaoIA = async (textoPrompt: any) => {
+  const token = localStorage.getItem('@Sergipanidade:token');
+  
+  const response = await axios.post('http://146.235.38.123:8080/api/externo/perguntar', 
+    { prompt: textoPrompt },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  
+  // O retorno será o JSON do Gemini, trate os nós para pegar o texto de resposta
+  return response.data;
+};
