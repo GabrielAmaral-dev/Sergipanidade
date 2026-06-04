@@ -47,11 +47,6 @@ div & .ol-viewport {
   display: flex;
   gap: 12px;
   padding: 22px 20px 24px;
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
   overflow-x: auto;
   scrollbar-width: none;
 
@@ -151,7 +146,7 @@ div & .ol-viewport {
   }
 
   .map-filters {
-    padding: 16px 14px 20px;
+    padding: 12px 14px;
   }
 
   .filter-pill {

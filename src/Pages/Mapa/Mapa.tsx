@@ -5,6 +5,7 @@ import { OSM } from "ol/source.js";
 import { fromLonLat } from "ol/proj.js";
 import styles from "./Mapa.module.scss";
 import Sidebar from "./SideBar.tsx";
+import { MapFilterProvider, useMapFilters } from "./MapFilterContext.tsx";
 import Point from "ol/geom/Point.js";
 import { getLocais } from "../../services/api.tsx";
 import Style from "ol/style/Style.js";
@@ -24,7 +25,7 @@ const topFilterPills = [
   { id: "ecoturismo", label: "🌿 Ecoturismo" },
 ];
 
-function Mapa() {
+function MapaContent() {
   const mapElement = useRef<HTMLDivElement | null>(null);
   const [mapInstance, setMapInstance] = useState<Map | undefined>();
 
@@ -36,7 +37,7 @@ function Mapa() {
 
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [locaisData, setLocaisData] = useState<any[]>([]);
-  const [selectedFilterId, setSelectedFilterId] = useState<string | null>(null);
+  const { toggleFilter, isFilterActive } = useMapFilters();
 
     var estabelecimentos: Estabelecimento[];
 
@@ -175,9 +176,7 @@ function Mapa() {
   };
 
   const handleTopFilterClick = (filterId: string) => {
-    setSelectedFilterId((currentFilter) =>
-      currentFilter === filterId ? null : filterId,
-    );
+    toggleFilter(filterId);
     setIsSidebarOpen(true);
   };
 
@@ -215,8 +214,6 @@ function Mapa() {
         onToggle={() => setIsSidebarOpen(!isSidebarOpen)}
         onFilterClick={() => console.log("Filtro clicado!")}
         locais={locaisData}
-        selectedFilterId={selectedFilterId}
-        onSelectedFilterChange={setSelectedFilterId}
       />
 
       <section className={styles.mapArea}>
@@ -228,7 +225,7 @@ function Mapa() {
               <button
                 key={filter.id}
                 className={`${styles["filter-pill"]} ${
-                  selectedFilterId === filter.id ? styles.active : ""
+                  isFilterActive(filter.id) ? styles.active : ""
                 }`}
                 onClick={() => handleTopFilterClick(filter.id)}
                 type="button"
@@ -257,6 +254,14 @@ function Mapa() {
         </div>
       </section>
     </main>
+  );
+}
+
+function Mapa() {
+  return (
+    <MapFilterProvider>
+      <MapaContent />
+    </MapFilterProvider>
   );
 }
 

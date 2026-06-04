@@ -313,11 +313,39 @@
 
 .filterResults {
   list-style: none;
-  margin: 6px 0 2px 44px;
   padding: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin: 0 0 0 44px;
+  transition:
+    max-height 0.3s ease,
+    opacity 0.25s ease,
+    margin 0.3s ease;
+
+  &.expanded {
+    max-height: 600px;
+    opacity: 1;
+    margin: 6px 0 2px 44px;
+  }
+}
+
+.menuChevron {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #9aa4b2;
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+
+  &.rotated {
+    transform: rotate(180deg);
+    color: #f57c00;
+  }
 }
 
 .resultItem {

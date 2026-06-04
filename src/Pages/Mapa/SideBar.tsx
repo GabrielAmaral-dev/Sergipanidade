@@ -14,7 +14,9 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined";
 import SearchIcon from "@mui/icons-material/Search";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { hoteis, restaurantes, type IEstabelecimento } from "../Stores/Stores.tsx";
+import { useMapFilters } from "./MapFilterContext.tsx";
 
 type LocalMapa = {
   id?: string;
@@ -29,8 +31,6 @@ interface SideBarProps {
   isOpen: boolean;
   onToggle: () => void;
   locais?: LocalMapa[];
-  selectedFilterId?: string | null;
-  onSelectedFilterChange?: (filterId: string | null) => void;
 }
 
 type SidebarPlace = {
@@ -199,26 +199,11 @@ const SideBar: React.FC<SideBarProps> = ({
   isOpen,
   onToggle,
   locais = [],
-  selectedFilterId,
-  onSelectedFilterChange,
 }) => {
-  const [internalActiveFilter, setInternalActiveFilter] = useState<string | null>(
-    null,
-  );
+  const { activeFilters, toggleFilter, isFilterActive, clearFilters } =
+    useMapFilters();
   const [searchValue, setSearchValue] = useState("");
   const searchTerm = searchValue.trim().toLowerCase();
-  const activeFilter =
-    selectedFilterId === undefined ? internalActiveFilter : selectedFilterId;
-
-  const handleFilterSelect = (filterId: string) => {
-    const nextFilter = activeFilter === filterId ? null : filterId;
-
-    if (selectedFilterId === undefined) {
-      setInternalActiveFilter(nextFilter);
-    }
-
-    onSelectedFilterChange?.(nextFilter);
-  };
 
   const sidebarItems = useMemo(
     () => [...estabelecimentos, ...normalizarLocais(locais)],
@@ -237,10 +222,10 @@ const SideBar: React.FC<SideBarProps> = ({
     })
     .filter((filter) => filter.places.length > 0);
 
-  const visibleFilters =
-    activeFilter && !searchTerm
-      ? filtersWithPlaces.filter((filter) => filter.id === activeFilter)
-      : filtersWithPlaces;
+  // Accordion: todas as categorias são sempre visíveis
+  const visibleFilters = filtersWithPlaces;
+
+  const activeCount = activeFilters.size;
 
   return (
     <aside
@@ -320,17 +305,18 @@ const SideBar: React.FC<SideBarProps> = ({
               <ul className={styles.sidebarMenu}>
                 {visibleFilters.map((filter) => {
                   const Icon = filter.icon;
-                  const isOpenFilter =
-                    activeFilter === filter.id || Boolean(searchTerm);
+                  const isActive = isFilterActive(filter.id);
+                  const isOpenFilter = isActive || Boolean(searchTerm);
 
                   return (
                     <li key={filter.id}>
                       <button
                         className={`${styles.menuItem} ${
-                          activeFilter === filter.id ? styles.active : ""
+                          isActive ? styles.active : ""
                         }`}
-                        onClick={() => handleFilterSelect(filter.id)}
+                        onClick={() => toggleFilter(filter.id)}
                         type="button"
+                        aria-expanded={isOpenFilter}
                       >
                         <span className={styles.menuIcon}>
                           <Icon fontSize="small" />
@@ -341,34 +327,43 @@ const SideBar: React.FC<SideBarProps> = ({
                         <span className={styles.menuCount}>
                           {filter.places.length}
                         </span>
+                        <span
+                          className={`${styles.menuChevron} ${
+                            isOpenFilter ? styles.rotated : ""
+                          }`}
+                        >
+                          <ExpandMoreIcon fontSize="small" />
+                        </span>
                       </button>
 
-                      {isOpenFilter && (
-                        <ul className={styles.filterResults}>
-                          {filter.places.map((item) => {
-                            const ItemIcon = getIconByStore(item);
+                      <ul
+                        className={`${styles.filterResults} ${
+                          isOpenFilter ? styles.expanded : ""
+                        }`}
+                      >
+                        {filter.places.map((item) => {
+                          const ItemIcon = getIconByStore(item);
 
-                            return (
-                              <li key={`${filter.id}-${item.id}`}>
-                                <button
-                                  className={styles.resultItem}
-                                  type="button"
-                                >
-                                  <span className={styles.resultIcon}>
-                                    <ItemIcon fontSize="inherit" />
-                                  </span>
-                                  <span className={styles.resultText}>
-                                    <span>{item.nome}</span>
-                                    <small>
-                                      {item.tipo} · {item.cidade}
-                                    </small>
-                                  </span>
-                                </button>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
+                          return (
+                            <li key={`${filter.id}-${item.id}`}>
+                              <button
+                                className={styles.resultItem}
+                                type="button"
+                              >
+                                <span className={styles.resultIcon}>
+                                  <ItemIcon fontSize="inherit" />
+                                </span>
+                                <span className={styles.resultText}>
+                                  <span>{item.nome}</span>
+                                  <small>
+                                    {item.tipo} · {item.cidade}
+                                  </small>
+                                </span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
                     </li>
                   );
                 })}
@@ -380,19 +375,16 @@ const SideBar: React.FC<SideBarProps> = ({
           <div className={styles.sidebarFooter}>
             <button
               className={styles.filterButton}
-              onClick={onFilterClick}
+              onClick={activeCount > 0 ? clearFilters : onFilterClick}
               type="button"
             >
               <FilterAltOutlinedIcon fontSize="small" />
-              Aplicar Filtros
+              {activeCount > 0 ? "Limpar Filtros" : "Aplicar Filtros"}
             </button>
             <p className={styles.footerNote}>
-              {activeFilter
-                ? `Filtro aberto: ${
-                    sidebarFilters.find((filter) => filter.id === activeFilter)
-                      ?.label ?? "filtro"
-                  }`
-                : "Selecione um filtro"}
+              {activeCount > 0
+                ? `${activeCount} filtro${activeCount > 1 ? "s" : ""} selecionado${activeCount > 1 ? "s" : ""}`
+                : "Selecione um ou mais filtros"}
             </p>
           </div>
         </div>
