@@ -127,3 +127,65 @@
 .sidebarMenu {
   margin-top: 10px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 240px;
+    padding: 16px 0;
+  }
+
+  .sidebarTop {
+    padding: 0 16px;
+  }
+
+  .sidebarTitle {
+    font-size: 14px;
+    padding: 10px;
+    margin-bottom: 20px;
+  }
+
+  .menuItem {
+    padding: 12px 16px;
+    font-size: 14px;
+
+    .icon {
+      margin-right: 12px;
+      font-size: 18px;
+    }
+  }
+
+  .searchContainer {
+    margin-bottom: 20px;
+    padding: 0 8px;
+  }
+
+  .searchInput {
+    width: 90%;
+    padding: 10px 10px 10px 36px;
+    font-size: 13px;
+  }
+
+  .searchIcon {
+    font-size: 13px;
+    left: 20px;
+  }
+
+  .sidebarFooter {
+    padding: 16px;
+  }
+
+  .filterButton {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}

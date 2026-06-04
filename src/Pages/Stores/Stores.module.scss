@@ -890,132 +890,499 @@
   background: #fff7ed;
 }
 
-/* RESPONSIVO */
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE - STORES PAGE
+═══════════════════════════════════════════════════════════════════════════ */
 
+/* Tablet - Medium Screens */
 @media (max-width: 950px) {
   .hero {
-    min-height: 380px;
+    min-height: 320px;
   }
 
   .heroOverlay {
-    min-height: 380px;
+    min-height: 320px;
+    padding: 30px 28px 20px;
+  }
+
+  .heroText {
+    max-width: 90%;
+    padding: 16px 20px;
+  }
+
+  .heroText h1 {
+    font-size: 32px;
+  }
+
+  .searchBox {
+    grid-template-columns: 1fr 1fr;
+    max-width: 90%;
+  }
+
+  .searchField,
+  .selectField {
+    border-right: 1px solid #eeeeee;
+    border-bottom: none;
+  }
+
+  .searchButton {
+    grid-column: 1 / -1;
+    border-top: 1px solid #eeeeee;
+    border-right: none;
+    min-height: 48px;
+  }
+
+  .cardsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .filterPanel {
+    position: static;
+    width: 100%;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .content {
+    padding: 36px 28px 60px;
+  }
+
+  .detailBody {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .detailRatingBadge {
+    right: 24px;
+  }
+
+  .infoCard {
+    position: static;
+    margin-top: 24px;
+  }
+
+  .detailHighlights {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .carouselCard {
+    flex: 0 0 270px;
+    width: 270px;
+    min-width: 270px;
+  }
+}
+
+/* Mobile - Small Screens */
+@media (max-width: 640px) {
+  .storesPage {
+    background-color: #f8f8f6;
+  }
+
+  .hero {
+    min-height: 280px;
+  }
+
+  .heroOverlay {
+    min-height: 280px;
+    padding: 24px 16px 16px;
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.5),
+      rgba(0, 0, 0, 0.3)
+    );
+  }
+
+  .heroText {
+    max-width: 100%;
+    margin: 0 auto 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.2);
+  }
+
+  .heroText span {
+    font-size: 10px;
+    padding: 4px 10px;
+    margin-bottom: 8px;
+  }
+
+  .heroText h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+
+  .heroText p {
+    font-size: 13px;
+    line-height: 1.5;
   }
 
   .searchBox {
     grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 95%;
+    margin: 0 auto;
+    border-radius: 10px;
   }
 
   .searchField,
   .selectField {
     border-right: none;
     border-bottom: 1px solid #eeeeee;
+    min-height: 48px;
+    padding: 0 12px;
+    font-size: 16px; /* Prevents iOS zoom */
+  }
+
+  .searchField input,
+  .selectField select {
+    font-size: 16px;
   }
 
   .searchButton {
-    min-height: 52px;
+    min-height: 48px;
+    border: none;
+    font-size: 15px;
+    border-top: 1px solid #eeeeee;
+    grid-column: 1 / -1;
   }
 
-  .cardsGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .tabs {
+    max-width: 100%;
+    margin-top: 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .tabButton {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .content {
+    padding: 24px 16px 50px;
+    max-width: 100%;
+  }
+
+  .titleRow {
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .titleRow h1 {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+  }
+
+  .resultCount {
+    font-size: 12px;
+    margin: 4px 0 0;
+  }
+
+  .filterButton {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
   }
 
   .filterPanel {
     position: static;
     width: 100%;
-    margin-bottom: 28px;
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   }
 
-  .detailBody {
-    grid-template-columns: 1fr;
+  .filterItem {
+    padding: 10px 12px;
+    gap: 8px;
+    font-size: 13px;
   }
 
-  .detailRatingBadge {
-    right: 24px;
-  }
-}
-
-@media (max-width: 650px) {
-  .heroOverlay {
-    padding: 35px 20px 20px;
+  .pageIntro {
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    border-left: 4px solid #f28705;
+    border-radius: 10px;
   }
 
-  .heroText {
-    padding: 16px;
-  }
-
-  .heroText h1 {
-    font-size: 28px;
-  }
-
-  .heroText p {
-    font-size: 14px;
-  }
-
-  .content {
-    padding: 32px 20px 50px;
-  }
-
-  .titleRow {
-    align-items: flex-start;
-    gap: 16px;
-  }
-
-  .titleRow h1 {
-    font-size: 25px;
-  }
-
-  .tabs {
-    max-width: 100%;
+  .pageIntro p {
+    font-size: 13px;
+    line-height: 1.6;
   }
 
   .cardsGrid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .horizontalSection {
-    padding: 22px;
-  }
-
-  .sectionHeader {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .sectionHeader h2 {
-    font-size: 23px;
-  }
-
-  .carouselCard {
-    flex: 0 0 285px;
-    width: 285px;
-    min-width: 285px;
-    max-width: 285px;
+  .card {
+    border-radius: 12px;
   }
 
   .cardImage {
-    height: 190px;
+    height: 160px;
+  }
+
+  .cardBody {
+    padding: 14px;
+  }
+
+  .cardBody h2 {
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+
+  .type {
+    font-size: 12px;
+  }
+
+  .amenities {
+    gap: 6px;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+
+  .rating {
+    gap: 6px;
+  }
+
+  .rating span {
+    font-size: 11px;
+  }
+
+  .location {
+    font-size: 12px;
+    margin-bottom: 10px;
+  }
+
+  .cardTags {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .cardTags span {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .detailsButton {
+    padding: 10px;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+
+  .extraSectionsWrapper {
+    margin-top: 36px;
+    gap: 32px;
+  }
+
+  .horizontalSection {
+    padding: 18px 16px 20px;
+    border-radius: 16px;
+    border: none;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .sectionHeader h2 {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    margin: 0 0 6px;
+  }
+
+  .sectionHeader p {
+    font-size: 13px;
+  }
+
+  .sectionEyebrow {
+    font-size: 10px;
+    padding: 4px 10px;
+  }
+
+  .sectionCount {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+
+  .horizontalScroll {
+    gap: 16px;
+    padding: 4px 4px 16px;
+  }
+
+  .carouselCard {
+    flex: 0 0 220px;
+    width: 220px;
+    min-width: 220px;
+    max-width: 220px;
+  }
+
+  .carouselCard .cardImage {
+    height: 140px;
+  }
+
+  .detailPage {
+    overflow-y: auto;
+    overflow-x: hidden;
   }
 
   .detailHero {
-    height: 420px;
+    height: 300px;
   }
 
   .detailHeroContent {
-    left: 22px;
-    right: 22px;
-    bottom: 28px;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .detailTags {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .detailTag {
+    font-size: 10px;
+    padding: 2px 10px;
+  }
+
+  .detailTitle {
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    margin: 0 0 4px;
+  }
+
+  .detailSubtitle {
+    font-size: 13px;
   }
 
   .detailRatingBadge {
     display: none;
   }
 
+  .detailThumbs {
+    display: none;
+  }
+
+  .detailBackBtn {
+    top: 12px;
+    left: 12px;
+    padding: 8px 16px;
+    font-size: 12px;
+    border-radius: 20px;
+  }
+
   .detailBody {
-    padding: 34px 20px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .detailLeft {
+    gap: 28px;
+  }
+
+  .detailSectionTitle {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  .detailSobre {
+    font-size: 14px;
+    line-height: 1.6;
   }
 
   .detailHighlights {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .detailHighlightItem {
+    padding: 12px 14px;
+    gap: 10px;
+    font-size: 13px;
+    border-radius: 10px;
+  }
+
+  .reviewCard {
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+
+  .reviewAvatar {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .reviewName {
+    font-size: 13px;
+  }
+
+  .reviewText {
+    font-size: 13px;
+  }
+
+  .infoCard {
+    position: static;
+    margin-top: 0;
+    border-radius: 12px;
+  }
+
+  .infoCardHeader {
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+
+  .infoCardBody {
+    padding: 16px;
+  }
+
+  .infoRow {
+    padding: 12px 0;
+    gap: 10px;
+  }
+
+  .infoIcon {
+    font-size: 16px;
+  }
+
+  .infoLabel {
+    font-size: 10px;
+  }
+
+  .infoValue {
+    font-size: 12px;
+  }
+
+  .infoTags {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .infoTag {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+
+  .infoCtaPrimary,
+  .infoCtaSecondary {
+    font-size: 14px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+
+  .infoCtaSecondary {
+    margin-top: 8px;
   }
 }

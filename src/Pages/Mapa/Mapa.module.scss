@@ -1,4 +1,5 @@
 
+
 .mapWrapper {
   flex: 1;
   position: relative; 
@@ -13,9 +14,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  z-index: 1; // Camada base
+  z-index: 1;
 }
-
 
 .map-overlay {
   position: absolute;
@@ -31,16 +31,17 @@
   pointer-events: auto; 
 }
 
-
-div & .ol-viewport{
-    width: 100vw;
-    height: 100vh;
+div & .ol-viewport {
+  width: 100vw;
+  height: 100vh;
 }
+
 .map-filters {
   display: flex;
   gap: 10px;
   padding: 15px 20px;
   background: linear-gradient(to bottom, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%);
+  flex-wrap: wrap;
 }
 
 .filter-pill {
@@ -48,11 +49,12 @@ div & .ol-viewport{
   font-weight: 500;
   color: black;
   background-color: #fff;
-  border: 1px solid ;
+  border: 1px solid;
   border-radius: 20px;
   padding: 8px 16px;
   box-shadow: 0 2px 5px rgba(0,0,0,0.05);
   transition: all 0.2s;
+  white-space: nowrap;
 
   &:hover {
     background-color: rgba(255, 166, 0, 0.842);
@@ -93,6 +95,7 @@ div & .ol-viewport{
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
   }
 
   .card-badge {
@@ -127,7 +130,7 @@ div & .ol-viewport{
   .card-rating {
     font-size: 14px;
     font-weight: 600;
-    color:orange;
+    color: orange;
   }
 
   .card-description {
@@ -143,6 +146,7 @@ div & .ol-viewport{
     font-size: 12px;
     color: white;
     margin-bottom: 16px;
+    flex-wrap: wrap;
   }
 
   .card-action-btn {
@@ -153,10 +157,16 @@ div & .ol-viewport{
     font-weight: 600;
     padding: 12px;
     border-radius: 8px;
+    border: none;
+    cursor: pointer;
     transition: background-color 0.2s;
 
     &:hover {
-      background-color: darken(cyan, 10%);
+      background-color: rgba(0, 200, 255, 0.9);
+    }
+
+    &:active {
+      transform: scale(0.98);
     }
   }
 }
@@ -174,18 +184,24 @@ div & .ol-viewport{
   width: 44px;
   height: 44px;
   background-color: #fff;
-  color:black;
+  color: black;
   font-size: 20px;
   font-weight: 600;
   border-radius: 50%;
+  border: none;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
 
   &:hover {
     background-color: #f0f0f0;
+  }
+
+  &:active {
+    transform: scale(0.95);
   }
 
   &--blue {
@@ -193,7 +209,160 @@ div & .ol-viewport{
     color: #fff;
 
     &:hover {
-      background-color: darken(cyan, 10%);
+      background-color: rgba(0, 200, 255, 0.9);
     }
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .mapWrapper {
+    width: 100%;
+    height: calc(100vh - 80px);
+  }
+
+  .mapCanvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-overlay {
+    width: 100%;
+    height: 100%;
+  }
+
+  div & .ol-viewport {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .map-filters {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .filter-pill {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+
+  .floating-card {
+    top: 70px;
+    left: 12px;
+    width: 90vw;
+    max-width: 300px;
+    z-index: 10;
+  }
+
+  .floating-card .card-image-container {
+    height: 140px;
+  }
+
+  .floating-card .card-content {
+    padding: 12px;
+  }
+
+  .floating-card .card-title {
+    font-size: 16px;
+  }
+
+  .floating-card .card-rating {
+    font-size: 13px;
+  }
+
+  .map-controls {
+    bottom: 20px;
+    right: 12px;
+    gap: 8px;
+  }
+
+  .control-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mapWrapper {
+    width: 100%;
+    height: calc(100vh - 64px);
+  }
+
+  .mapCanvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-overlay {
+    width: 100%;
+    height: 100%;
+  }
+
+  .map-filters {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .filter-pill {
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 16px;
+  }
+
+  .floating-card {
+    top: 60px;
+    left: 8px;
+    width: calc(100vw - 32px);
+    max-width: none;
+    border-radius: 12px;
+  }
+
+  .floating-card .card-image-container {
+    height: 120px;
+  }
+
+  .floating-card .card-content {
+    padding: 10px;
+  }
+
+  .floating-card .card-title {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .floating-card .card-rating {
+    font-size: 12px;
+  }
+
+  .floating-card .card-description {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+
+  .floating-card .card-amenities {
+    gap: 8px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .floating-card .card-action-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .map-controls {
+    bottom: 16px;
+    right: 8px;
+    gap: 6px;
+  }
+
+  .control-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
   }
 }

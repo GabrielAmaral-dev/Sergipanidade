@@ -1,3 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -5,9 +14,43 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE GLOBALS
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Mobile-first: base styles for small screens */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+  }
+  
+  button, input, select, textarea {
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+/* Tablet and up */
+@media (min-width: 641px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* Desktop and up */
+@media (min-width: 1025px) {
+  body {
+    font-size: 16px;
+  }
 }

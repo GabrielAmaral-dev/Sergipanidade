@@ -25,7 +25,11 @@ function App() {
             element={
               <>
                 <NavBar />
-                  <main style={{ minHeight: 'calc(100vh - 80px)' }}>
+                  <main style={{ 
+                    minHeight: 'calc(100vh - 80px)',
+                    width: '100%',
+                    overflowX: 'hidden'
+                  }}>
                     <Routes>
                       <Route path="/Home" element={<Home />} />
                       

@@ -239,28 +239,163 @@
 }
 
 @media (max-width: 768px) {
-  .sidebar {
-    display: none;
-  }
-
-  .chatArea {
-    padding: 12px;
-  }
-
-  .chatHeader {
-    padding: 16px;
-  }
-
-  .cards {
+  .chatbot {
     flex-direction: column;
   }
 
-  .card {
-    width: 100%;
+  .sidebar {
+    display: none;
+    width: 0;
+  }
+
+  .chatArea {
+    padding: 16px 12px;
+    min-height: calc(100vh - 80px);
+  }
+
+  .chatHeader {
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .info h2 {
+    font-size: 16px;
+  }
+
+  .info span {
+    font-size: 12px;
+  }
+
+  .messages {
+    gap: 16px;
+    padding: 16px 0;
   }
 
   .messageBot,
   .messageUser {
-    max-width: 100%;
+    max-width: 90%;
+    padding: 12px 14px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+
+  .cards {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .inputArea {
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  .inputArea input {
+    font-size: 14px;
+  }
+
+  .inputArea button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .chatbot {
+    min-height: calc(100vh - 56px);
+  }
+
+  .chatArea {
+    padding: 12px 10px;
+  }
+
+  .chatHeader {
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .info h2 {
+    font-size: 15px;
+    margin: 0;
+  }
+
+  .info span {
+    font-size: 11px;
+  }
+
+  .messages {
+    gap: 12px;
+    padding: 12px 0;
+  }
+
+  .messageBot,
+  .messageUser {
+    max-width: 85%;
+    padding: 10px 12px;
+    font-size: 13px;
+    border-radius: 12px;
+    line-height: 1.4;
+  }
+
+  .messageUser {
+    max-width: 90%;
+  }
+
+  .cards {
+    gap: 10px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 240px;
+    border-radius: 14px;
+  }
+
+  .card img {
+    height: 110px;
+  }
+
+  .card h4 {
+    padding: 10px 10px 0;
+    font-size: 13px;
+  }
+
+  .card button {
+    margin: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .inputArea {
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .inputArea input {
+    font-size: 14px;
+  }
+
+  .inputArea button {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
   }
 }

@@ -6,8 +6,25 @@
   background-color: #f5f3ee;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-image: url('../../../public/assets/Gemini_Generated_Image_uoi7pjuoi7pjuoi7.png');
-  background-size: 100%;
+  background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-clip: border-box;
+  padding: 16px;
+
+  @media (max-width: 768px) {
+    background-attachment: scroll;
+    background-size: cover;
+    background-position: center;
+  }
+
+  @media (max-width: 640px) {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.1)), url('../../../public/assets/Gemini_Generated_Image_uoi7pjuoi7pjuoi7.png');
+    background-size: auto 100%;
+    background-position: center center;
+    background-attachment: scroll;
+  }
 }
 
 .card {
@@ -29,10 +46,15 @@
   align-items: center;
 }
 
-.logo span:nth-child(1) { background: linear-gradient(45deg, #f2b705 29%, #038c33, #0367a6 65%);
-                          -webkit-background-clip: text;
-                          -webkit-text-fill-color: transparent; } 
-.logo span:nth-child(2) { color: #f57c00; } 
+.logo span:nth-child(1) { 
+  background: linear-gradient(45deg, #f2b705 29%, #038c33, #0367a6 65%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent; 
+} 
+
+.logo span:nth-child(2) { 
+  color: #f57c00; 
+}
 
 .title {
   font-size: 24px;
@@ -69,6 +91,11 @@
   font-size: 12px;
   color: #f57c00;
   text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.forgotPass:hover {
+  opacity: 0.8;
 }
 
 .inputWrapper {
@@ -82,6 +109,14 @@
   border-radius: 12px;
   background-color: #f9f9f9;
   box-sizing: border-box;
+  font-size: 16px; /* Prevents iOS zoom */
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #f57c00;
+  background-color: #fff;
 }
 
 .icon {
@@ -90,6 +125,7 @@
   top: 50%;
   transform: translateY(-50%);
   color: #aaa;
+  pointer-events: none;
 }
 
 .btnPrimary {
@@ -103,10 +139,16 @@
   font-size: 16px;
   cursor: pointer;
   margin-top: 10px;
-  transition: opacity 0.2s;
+  transition: opacity 0.2s, transform 0.1s;
 }
 
-.btnPrimary:hover { opacity: 0.9; }
+.btnPrimary:hover {
+  opacity: 0.9;
+}
+
+.btnPrimary:active {
+  transform: scale(0.98);
+}
 
 .divider {
   margin: 25px 0;
@@ -116,7 +158,8 @@
   font-size: 12px;
 }
 
-.divider::before, .divider::after {
+.divider::before, 
+.divider::after {
   content: "";
   flex: 1;
   height: 1px;
@@ -139,4 +182,121 @@
   color: #333;
   font-weight: 500;
   cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btnOutline:hover {
+  background-color: #f9f9f9;
+  border-color: #f57c00;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  .container {
+    padding: 12px;
+    background-size: cover;
+  }
+
+  .card {
+    padding: 28px 20px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .logo {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .formGroup {
+    margin-bottom: 16px;
+  }
+
+  .formGroup label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .input {
+    padding: 11px 11px 11px 36px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+  .icon {
+    left: 10px;
+    font-size: 16px;
+  }
+
+  .btnPrimary {
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 8px;
+    border-radius: 10px;
+  }
+
+  .divider {
+    margin: 20px 0;
+    font-size: 11px;
+  }
+
+  .divider::before, 
+  .divider::after {
+    margin: 0 8px;
+  }
+
+  .signupText {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .btnOutline {
+    padding: 11px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+
+  .labelRow {
+    gap: 8px;
+  }
+
+  .forgotPass {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
 }

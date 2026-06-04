@@ -147,3 +147,118 @@
   font-size: 12px;
   margin-top: 5px;
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  .container {
+    padding: 12px;
+    background-size: cover;
+  }
+
+  .card {
+    padding: 28px 20px;
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .logo {
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .formGroup {
+    margin-bottom: 16px;
+  }
+
+  .formGroup label {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .input {
+    padding: 11px 11px 11px 36px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+
+  .icon {
+    left: 10px;
+    font-size: 16px;
+  }
+
+  .btnPrimary {
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 8px;
+    border-radius: 10px;
+  }
+
+  .divider {
+    margin: 20px 0;
+    font-size: 11px;
+  }
+
+  .divider::before, 
+  .divider::after {
+    margin: 0 8px;
+  }
+
+  .signupText {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .btnOutline {
+    padding: 11px;
+    border-radius: 20px;
+    font-size: 13px;
+  }
+
+  .labelRow {
+    gap: 8px;
+  }
+
+  .forgotPass {
+    font-size: 11px;
+  }
+
+  .error {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .title {
+    font-size: 18px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+}

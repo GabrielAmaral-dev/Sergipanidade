@@ -167,3 +167,153 @@
     }
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .header {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .header .headerTop {
+    gap: 12px;
+  }
+
+  .header .titleInfo h1 {
+    font-size: 1.1rem;
+  }
+
+  .header .titleInfo span {
+    font-size: 0.75rem;
+  }
+
+  .searchBar {
+    padding: 8px 12px;
+  }
+
+  .searchBar input {
+    font-size: 14px;
+  }
+
+  .filters {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+
+  .filters button {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 12px;
+    max-width: 100%;
+  }
+
+  .header {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .header .headerTop {
+    gap: 10px;
+  }
+
+  .header .titleInfo h1 {
+    font-size: 1rem;
+  }
+
+  .header .titleInfo span {
+    font-size: 0.7rem;
+  }
+
+  .searchBar {
+    padding: 8px 10px;
+    border-radius: 10px;
+    gap: 8px;
+  }
+
+  .searchBar input {
+    font-size: 16px;
+  }
+
+  .filters {
+    gap: 6px;
+  }
+
+  .filters button {
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+
+  .list {
+    gap: 10px;
+  }
+
+  .horizontalCard {
+    padding: 10px;
+    gap: 10px;
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+
+  .horizontalCard .imageWrapper {
+    width: 80px;
+    height: 80px;
+  }
+
+  .horizontalCard .imageWrapper img {
+    border-radius: 10px;
+  }
+
+  .horizontalCard .imageWrapper .heartBadge {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+
+  .horizontalCard .info {
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .horizontalCard .info .mainDetails h3 {
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  .horizontalCard .info .mainDetails .categoryLabel {
+    font-size: 0.65rem;
+    padding: 2px 6px;
+  }
+
+  .horizontalCard .info .mainDetails p {
+    font-size: 0.75rem;
+  }
+
+  .horizontalCard .info .stats {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .horizontalCard .info .stats .rating {
+    font-size: 0.85rem;
+  }
+
+  .horizontalCard .info .stats .distance {
+    font-size: 0.75rem;
+  }
+}
