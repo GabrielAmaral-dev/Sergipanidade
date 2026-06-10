@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import styles from "./SideBar.module.scss";
+import { SavedRoute } from "../../services/api.tsx";
 import AccountBalanceOutlinedIcon from "@mui/icons-material/AccountBalanceOutlined";
 import BeachAccessOutlinedIcon from "@mui/icons-material/BeachAccessOutlined";
 import CameraAltOutlinedIcon from "@mui/icons-material/CameraAltOutlined";
@@ -14,14 +15,19 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PaletteOutlinedIcon from "@mui/icons-material/PaletteOutlined";
 import RestaurantOutlinedIcon from "@mui/icons-material/RestaurantOutlined";
 import SearchIcon from "@mui/icons-material/Search";
-import { hoteis, restaurantes, type IEstabelecimento } from "../Stores/Stores.tsx";
 
 type LocalMapa = {
-  id?: string;
+  id?: string | number;
   nome: string;
-  categoria?: string;
+  categoria?: string | Array<{ id?: any; nomeCategoria?: string }>;
+  categorias?: Array<{ id?: any; nomeCategoria?: string }>;
   cidade?: string;
   descricao?: string;
+  latitude?: number;
+  longitude?: number;
+  fotos?: string[];
+  avaliacao?: number;
+  endereco?: string;
 };
 
 interface SideBarProps {
@@ -31,6 +37,11 @@ interface SideBarProps {
   locais?: LocalMapa[];
   selectedFilterId?: string | null;
   onSelectedFilterChange?: (filterId: string | null) => void;
+  savedRoutes?: SavedRoute[];
+  selectedSavedRouteId?: string | null;
+  onSavedRouteChange?: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+  onItemHover?: (local: SidebarPlace) => void;
+  onItemLeave?: () => void;
 }
 
 type SidebarPlace = {
@@ -40,7 +51,13 @@ type SidebarPlace = {
   cidade: string;
   descricao: string;
   tags?: string[];
+  latitude?: number;
+  longitude?: number;
+  fotos?: string[];
+  categorias?: Array<{ id?: any; nomeCategoria?: string }>;
+  categoria?: string | Array<{ id?: any; nomeCategoria?: string }>;
   avaliacao?: number;
+  endereco?: string;
 };
 
 type SidebarFilter = {
@@ -50,25 +67,56 @@ type SidebarFilter = {
   matches: (item: SidebarPlace) => boolean;
 };
 
-const estabelecimentos: SidebarPlace[] = [...restaurantes, ...hoteis].map(
-  (item: IEstabelecimento) => ({
-    id: `estabelecimento-${item.tipo}-${item.id}`,
-    nome: item.nome,
-    tipo: item.tipo,
-    cidade: item.cidade,
-    descricao: item.descricao,
-    tags: item.tags,
-    avaliacao: item.avaliacao,
-  }),
-);
+const normalizeCategory = (local: LocalMapa): string => {
+  if (typeof local.categoria === "string") {
+    return local.categoria;
+  }
+
+  const source = Array.isArray(local.categoria)
+    ? local.categoria
+    : Array.isArray(local.categorias)
+    ? local.categorias
+    : [];
+
+  return source
+    .map((categoria) => categoria?.nomeCategoria)
+    .filter(Boolean)
+    .join(", ") || "Local";
+};
+
+const normalizeTags = (local: LocalMapa): string[] => {
+  const source = Array.isArray(local.categoria)
+    ? local.categoria
+    : Array.isArray(local.categorias)
+    ? local.categorias
+    : [];
+
+  return Array.from(
+    new Set(
+      source
+        .map((categoria) =>
+          typeof categoria === "string" ? categoria : categoria?.nomeCategoria,
+        )
+        .filter((value): value is string => Boolean(value)),
+    ),
+  );
+};
 
 const normalizarLocais = (locais: LocalMapa[] = []): SidebarPlace[] =>
   locais.map((local, index) => ({
     id: `local-${local.id ?? `${local.nome}-${index}`}`,
     nome: local.nome,
-    tipo: local.categoria ?? "Local",
+    tipo: normalizeCategory(local),
     cidade: local.cidade ?? "Sergipe",
     descricao: local.descricao ?? "",
+    tags: normalizeTags(local),
+    latitude: local.latitude,
+    longitude: local.longitude,
+    fotos: local.fotos,
+    categorias: local.categorias,
+    categoria: local.categoria,
+    avaliacao: local.avaliacao,
+    endereco: local.endereco,
   }));
 
 const getSearchText = (item: SidebarPlace) =>
@@ -201,6 +249,11 @@ const SideBar: React.FC<SideBarProps> = ({
   locais = [],
   selectedFilterId,
   onSelectedFilterChange,
+  savedRoutes = [],
+  selectedSavedRouteId,
+  onSavedRouteChange,
+  onItemHover,
+  onItemLeave,
 }) => {
   const [internalActiveFilter, setInternalActiveFilter] = useState<string | null>(
     null,
@@ -221,7 +274,7 @@ const SideBar: React.FC<SideBarProps> = ({
   };
 
   const sidebarItems = useMemo(
-    () => [...estabelecimentos, ...normalizarLocais(locais)],
+    () => normalizarLocais(locais),
     [locais],
   );
 
@@ -304,6 +357,32 @@ const SideBar: React.FC<SideBarProps> = ({
                 </button>
               )}
             </div>
+
+            {savedRoutes.length > 0 && (
+              <div className={styles.routeSelector}>
+                <label htmlFor="saved-route-select">Roteiros salvos</label>
+                <select
+                  id="saved-route-select"
+                  value={selectedSavedRouteId ?? ""}
+                  onChange={onSavedRouteChange}
+                >
+                  <option value="">Selecione um roteiro</option>
+                  {savedRoutes.map((route, index) => {
+                    const key = route.id ?? `local-${index}`;
+                    const dateLabel = route.date
+                      ? ` (${new Date(route.date).toLocaleDateString("pt-BR")})`
+                      : "";
+
+                    return (
+                      <option key={key} value={key}>
+                        Dia {route.dayNumber}
+                        {dateLabel}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
+            )}
           </div>
 
           <div className={styles.divider} />
@@ -353,6 +432,8 @@ const SideBar: React.FC<SideBarProps> = ({
                                 <button
                                   className={styles.resultItem}
                                   type="button"
+                                  onMouseEnter={() => onItemHover?.(item)}
+                                  onMouseLeave={() => onItemLeave?.()}
                                 >
                                   <span className={styles.resultIcon}>
                                     <ItemIcon fontSize="inherit" />

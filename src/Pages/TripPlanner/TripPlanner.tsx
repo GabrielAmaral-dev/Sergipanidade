@@ -2,6 +2,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './TripPlanner.module.scss';
 import { Map, Plus, X, Users, Star, MapPin, GripVertical, Calendar, Check, ExternalLink } from 'lucide-react';
+import { getLocais, getRoutes, saveRoute, SavedRoute } from '../../services/api.tsx';
 
 // ─────────────────────────────────────────────────────────────────
 // TYPES
@@ -15,6 +16,9 @@ interface Establishment {
   imagem: string;
   tempo: number;
   preco: number | string;
+  latitude?: number;
+  longitude?: number;
+  endereco?: string;
 }
 
 interface TimelineStep {
@@ -85,6 +89,11 @@ export default function TripPlanner() {
   const [showTutorial, setShowTutorial] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
   const [isRouteConfirmed, setIsRouteConfirmed] = useState(false);
+  const [establishments, setEstablishments] = useState<Establishment[]>(ESTABLISHMENTS);
+  const [isSavingRoute, setIsSavingRoute] = useState(false);
+  const [routes, setRoutes] = useState<DayRoute[]>(getInitialRoutes());
+  const [savedRoutes, setSavedRoutes] = useState<SavedRoute[]>([]);
+  const [selectedSavedRoute, setSelectedSavedRoute] = useState<SavedRoute | null>(null);
 
   useEffect(() => {
     const hasSeenTutorial = localStorage.getItem('tripPlannerTutorialSeen');
@@ -93,21 +102,120 @@ export default function TripPlanner() {
     }
   }, []);
 
+  const normalizeLocal = (local: any): Establishment => {
+    const rawCategoria = local.categoria;
+    let tipo = 'Outros';
+    if (typeof rawCategoria === 'string') {
+      if (rawCategoria.toLowerCase().includes('hotel') || rawCategoria.toLowerCase().includes('pousada')) tipo = 'Hotel';
+      else if (rawCategoria.toLowerCase().includes('restaurante')) tipo = 'Restaurante';
+      else if (rawCategoria.toLowerCase().includes('entretenimento') || rawCategoria.toLowerCase().includes('praia') || rawCategoria.toLowerCase().includes('museu')) tipo = 'Entretenimento';
+    }
+    if (Array.isArray(rawCategoria)) {
+      const joined = rawCategoria.map((item: any) => item?.nomeCategoria || item?.nome).join(' ').toLowerCase();
+      if (joined.includes('hotel') || joined.includes('pousada')) tipo = 'Hotel';
+      else if (joined.includes('restaurante') || joined.includes('comida')) tipo = 'Restaurante';
+      else if (joined.includes('praia') || joined.includes('museu') || joined.includes('entretenimento')) tipo = 'Entretenimento';
+    }
+
+    const cidade = typeof local.cidade === 'string'
+      ? local.cidade
+      : typeof local.endereco === 'string'
+      ? local.endereco.split(',')[1]?.trim() || 'Sergipe'
+      : 'Sergipe';
+
+    return {
+      id: String(local.id),
+      nome: local.nome || 'Local sem nome',
+      tipo,
+      cidade,
+      avaliacao: Number(local.avaliacao ?? 0),
+      imagem: Array.isArray(local.fotos) && local.fotos.length ? local.fotos[0] : local.imagem || '/assets/placeholder.png',
+      tempo: typeof local.tempo === 'number' ? local.tempo : tipo === 'Hotel' ? 0 : 90,
+      preco: local.mediaPreco || '—',
+      endereco: local.endereco,
+      latitude: Number(local.latitude ?? local.lat),
+      longitude: Number(local.longitude ?? local.lng),
+    };
+  };
+
+  useEffect(() => {
+    const loadEstablishments = async () => {
+      try {
+        const locais = await getLocais();
+        const mapped = locais.map(normalizeLocal);
+        setEstablishments(mapped);
+      } catch (error) {
+        console.error('Falha ao carregar estabelecimentos:', error);
+      }
+    };
+    loadEstablishments();
+  }, []);
+
+  function formatShortDate(date: Date) {
+    const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+    return `${String(date.getDate()).padStart(2, '0')} ${months[date.getMonth()]}`;
+  }
+
+  function getInitialRoutes(): DayRoute[] {
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    return [
+      { id: 'd1', dayNumber: 1, date: formatShortDate(today), steps: [] },
+      { id: 'd2', dayNumber: 2, date: formatShortDate(tomorrow), steps: [] },
+    ];
+  }
+
   const closeTutorial = () => {
     localStorage.setItem('tripPlannerTutorialSeen', 'true');
     setShowTutorial(false);
   };
 
-  const [routes, setRoutes] = useState<DayRoute[]>([
-    {
-      id: 'd1', dayNumber: 1, date: '12 Out',
-      steps: [
-        { id: 's1', time: '09:00', est: ESTABLISHMENTS[0] },
-        { id: 's2', time: '11:00', est: ESTABLISHMENTS[6] },
-      ]
-    },
-    { id: 'd2', dayNumber: 2, date: '13 Out', steps: [] },
-  ]);
+  useEffect(() => {
+    const loadSavedRoutes = async () => {
+      try {
+        const routes = await getRoutes();
+        setSavedRoutes(routes);
+      } catch (error) {
+        const localValue = localStorage.getItem('@Sergipanidade:lastRoute');
+        if (localValue) {
+          try {
+            setSavedRoutes([JSON.parse(localValue) as SavedRoute]);
+          } catch {
+            setSavedRoutes([]);
+          }
+        }
+      }
+    };
+    loadSavedRoutes();
+  }, []);
+
+  const loadSavedRouteIntoPlanner = (route: SavedRoute) => {
+    const mappedSteps: TimelineStep[] = route.steps.map((step) => {
+      const matchedEst = establishments.find(est => Number(est.id) === step.localId);
+      return {
+        id: step.id,
+        time: step.time,
+        est: {
+          id: String(step.localId),
+          nome: step.nome,
+          tipo: step.tipo,
+          cidade: step.cidade,
+          avaliacao: matchedEst?.avaliacao ?? 0,
+          imagem: matchedEst?.imagem ?? step.imagem ?? '/assets/placeholder.png',
+          tempo: matchedEst?.tempo ?? 0,
+          preco: matchedEst?.preco ?? '—',
+          latitude: step.latitude,
+          longitude: step.longitude,
+          endereco: step.endereco,
+        },
+      };
+    });
+
+    setRoutes([{ id: `r${route.dayNumber}`, dayNumber: route.dayNumber, date: route.date, steps: mappedSteps }]);
+    setActiveDayId(`r${route.dayNumber}`);
+    setSelectedSavedRoute(null);
+  };
 
   // ─── Drag state from grid ────────────────────────────────────────
   const draggingFromGrid = useRef<Establishment | null>(null);
@@ -133,7 +241,7 @@ export default function TripPlanner() {
   const activeRoute = routes.find(r => r.id === activeDayId)!;
 
   // ─── Filtered establishments ──────────────────────────────────────
-  const filteredEstablishments = ESTABLISHMENTS.filter(est => {
+  const filteredEstablishments = establishments.filter(est => {
     if (activeCategory === 'Todos') return true;
     if (activeCategory === 'Hospedagem') return est.tipo === 'Hotel' || est.tipo === 'Pousada';
     if (activeCategory === 'Restaurante') return est.tipo === 'Restaurante';
@@ -152,6 +260,44 @@ export default function TripPlanner() {
       };
     }));
   }, [activeDayId]);
+
+  const persistRouteLocally = (route: SavedRoute) => {
+    try {
+      localStorage.setItem('@Sergipanidade:lastRoute', JSON.stringify(route));
+    } catch {
+      // ignore storage failure
+    }
+  };
+
+  const handleSaveRoute = async (route: DayRoute) => {
+    const payload: SavedRoute = {
+      dayNumber: route.dayNumber,
+      date: route.date,
+      createdAt: new Date().toISOString(),
+      steps: route.steps.map((step) => ({
+        id: step.id,
+        time: step.time,
+        localId: Number(step.est.id),
+        nome: step.est.nome,
+        tipo: step.est.tipo,
+        cidade: step.est.cidade,
+        endereco: step.est.endereco,
+        latitude: step.est.latitude,
+        longitude: step.est.longitude,
+        imagem: step.est.imagem,
+      })),
+    };
+
+    setIsSavingRoute(true);
+    try {
+      await saveRoute(payload);
+    } catch (_error) {
+      // se o backend não suportar, salvamos localmente para exibição imediata
+    } finally {
+      persistRouteLocally(payload);
+      setIsSavingRoute(false);
+    }
+  };
 
   // ─── Remove step ──────────────────────────────────────────────────
   const removeStep = (stepId: string) => {
@@ -327,6 +473,29 @@ export default function TripPlanner() {
               Dia {r.dayNumber} · {r.date}
             </button>
           ))}
+        </div>
+
+        {/* Saved Routes */}
+        <div className={styles.savedRoutesSection}>
+          <div className={styles.savedRoutesHeader}>
+            <h3>Roteiros salvos</h3>
+          </div>
+          {savedRoutes.length > 0 ? (
+            <div className={styles.savedRoutesList}>
+              {savedRoutes.map(route => (
+                <button
+                  key={`${route.dayNumber}-${route.createdAt}`}
+                  className={styles.savedRouteButton}
+                  onClick={() => setSelectedSavedRoute(route)}
+                >
+                  <span>Dia {route.dayNumber} · {route.date}</span>
+                  <small>{route.steps.length} local{route.steps.length === 1 ? '' : 's'}</small>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className={styles.savedRoutesEmpty}>Nenhum roteiro salvo ainda.</p>
+          )}
         </div>
 
         {/* Timeline body */}
@@ -605,14 +774,15 @@ export default function TripPlanner() {
               }}>
                 <Map size={16} /> Ver no Mapa
               </button>
-              <button className={styles.btnConfirm} onClick={() => {
+              <button className={styles.btnConfirm} onClick={async () => {
+                await handleSaveRoute(activeRoute);
                 setIsRouteConfirmed(true);
                 setTimeout(() => {
                   setIsRouteConfirmed(false);
                   setIsFinishModalOpen(false);
                 }, 2800);
-              }}>
-                Confirmar Rota
+              }} disabled={isSavingRoute || activeRoute.steps.length === 0}>
+                {isSavingRoute ? 'Salvando...' : 'Confirmar Rota'}
               </button>
             </div>
           </div>
@@ -620,6 +790,39 @@ export default function TripPlanner() {
       )}
 
       {/* ── SUCCESS OVERLAY ────────────────────────────────────── */}
+      {selectedSavedRoute && (
+        <div className={styles.modalOverlay} onClick={() => setSelectedSavedRoute(null)}>
+          <div className={styles.modalBox} onClick={e => e.stopPropagation()}>
+            <button className={styles.modalCloseBtn} onClick={() => setSelectedSavedRoute(null)}>
+              <X size={16} />
+            </button>
+            <Map size={36} color="#4A90E2" style={{ marginBottom: '12px' }} />
+            <h3>Roteiro do Dia {selectedSavedRoute.dayNumber}</h3>
+            <p>Visualize o roteiro salvo e carregue-o no planner.</p>
+
+            <div className={styles.confirmRouteList}>
+              {selectedSavedRoute.steps.map(step => (
+                <div key={step.id} className={styles.confirmRouteItem}>
+                  <div className={styles.itemInfo}>
+                    <h4>{step.nome}</h4>
+                    <p><MapPin size={12} /> {step.cidade} • {step.time}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className={styles.confirmActions}>
+              <button className={styles.btnMap} onClick={() => setSelectedSavedRoute(null)}>
+                Fechar
+              </button>
+              <button className={styles.btnConfirm} onClick={() => loadSavedRouteIntoPlanner(selectedSavedRoute)}>
+                Carregar no planner
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {isRouteConfirmed && (
         <div className={styles.successOverlay}>
           <div className={styles.successContent}>
