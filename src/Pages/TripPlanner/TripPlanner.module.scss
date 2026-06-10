@@ -1,0 +1,1210 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+// ─── TOKENS ───────────────────────────────────────────────────────
+$bg-main:       #FDFCF9;
+$bg-secondary:  #F4F1EA;
+$accent:        #E86C2C;
+$accent-hover:  #D65A20;
+$text-main:     #1A1A1A;
+$text-secondary:#4A4A4A;
+$text-muted:    #8E8E93;
+$white:         #FFFFFF;
+$border:        #EAE5D9;
+$radius-lg:     20px;
+$radius-md:     14px;
+$radius-sm:     8px;
+$shadow-soft:   0 6px 24px rgba(0,0,0,0.06);
+$shadow-hover:  0 16px 40px rgba(232,108,44,0.14);
+$duration:      0.35s;
+$ease:          cubic-bezier(0.25, 0.8, 0.25, 1);
+
+// ─── LAYOUT ───────────────────────────────────────────────────────
+.container {
+  display: flex;
+  height: calc(100vh - 72px);
+  background: $bg-secondary;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  color: $text-main;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+// ─── SIDEBAR / TIMELINE ───────────────────────────────────────────
+.sidebar {
+  width: 380px;
+  min-width: 380px;
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border-right: 1px solid $border;
+  height: 100%;
+  z-index: 10;
+  box-shadow: 4px 0 32px rgba(0,0,0,0.04);
+
+  @media (max-width: 900px) {
+    width: 100%;
+    min-width: 100%;
+    height: 50vh;
+    border-right: none;
+    border-bottom: 1px solid $border;
+  }
+}
+
+.sidebarHeader {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid $border;
+  flex-shrink: 0;
+  background: $white;
+  z-index: 5;
+}
+
+.sidebarTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+
+  h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+    color: $text-main;
+  }
+}
+
+.clearRouteBtn {
+  background: transparent;
+  color: $text-muted;
+  border: 1px solid $border;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 59, 48, 0.1);
+    color: #FF3B30;
+    border-color: rgba(255, 59, 48, 0.3);
+  }
+}
+
+.sidebarSubtitle {
+  font-size: 0.85rem;
+  color: $text-muted;
+  margin: 0;
+  line-height: 1.5;
+}
+
+// Friends row
+.friendsRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.avatarStack {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid $white;
+  background: $accent;
+  color: $white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -7px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+
+  &:first-child { margin-left: 0; }
+}
+
+.inviteBtn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(232,108,44,0.08);
+  color: $accent;
+  border: 1px dashed rgba(232,108,44,0.5);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s $ease;
+
+  &:hover {
+    background: $accent;
+    color: $white;
+    border-style: solid;
+    transform: scale(1.04);
+  }
+}
+
+// Day tabs
+.dayTabs {
+  display: flex;
+  gap: 8px;
+  padding: 14px 20px 0;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.savedRoutesSection {
+  padding: 16px 20px 0;
+  border-bottom: 1px solid $border;
+}
+
+.savedRoutesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $text-main;
+  }
+}
+
+.savedRoutesList {
+  display: grid;
+  gap: 8px;
+}
+
+.savedRouteButton {
+  width: 100%;
+  text-align: left;
+  border: 1px solid $border;
+  border-radius: 14px;
+  background: $bg-main;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: $text-main;
+
+  small {
+    font-size: 0.74rem;
+    color: $text-muted;
+  }
+
+  &:hover {
+    border-color: rgba(232,108,44,0.3);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+  }
+}
+
+.savedRoutesEmpty {
+  font-size: 0.85rem;
+  color: $text-muted;
+  margin: 0;
+}
+
+.dayTab {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $text-secondary;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+
+  &:hover { background: $bg-secondary; }
+
+  &.activeTab {
+    background: $accent;
+    color: $white;
+    border-color: $accent;
+    box-shadow: 0 4px 12px rgba(232,108,44,0.28);
+  }
+}
+
+// ─── TIMELINE BODY ─────────────────────────────────────────────────
+.timelineBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 16px 20px 20px;
+  position: relative;
+
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-thumb {
+    background: $border;
+    border-radius: 10px;
+  }
+}
+
+// Drop Zone highlight
+.timelineDropZone {
+  border: 2px dashed $accent;
+  border-radius: $radius-lg;
+  padding: 20px;
+  text-align: center;
+  color: $accent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: pulse 1.2s ease-in-out infinite;
+  margin-bottom: 16px;
+  background: rgba(232,108,44,0.04);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+// Thin gray vertical rail connecting circles
+.timelineList {
+  position: relative;
+  padding-left: 56px;
+
+  // The single continuous rail
+  &::before {
+    content: '';
+    position: absolute;
+    left: 41px;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, $border, rgba(234,229,217,0.2));
+    border-radius: 2px;
+    z-index: 0;
+  }
+}
+
+.timelineItem {
+  position: relative;
+  margin-bottom: 12px;
+  animation: slideIn $duration $ease;
+
+  &.dragging { opacity: 0.4; }
+  &.dragOver .timelineCard { border: 2px dashed $accent; }
+}
+
+.isClearing .timelineItem {
+  animation: slideOut 0.35s $ease forwards;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-30px); }
+}
+
+// Orange circle bullet on the rail
+.timelineBullet {
+  position: absolute;
+  left: -20px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: $white;
+  border: 3px solid $accent;
+  box-shadow: 0 0 0 3px $white;
+  z-index: 2;
+}
+
+.timelineTimeLabel {
+  position: absolute;
+  left: -54px;
+  top: 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: $text-muted;
+  white-space: nowrap;
+  letter-spacing: 0.03em;
+}
+
+.explicitDropZone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1.5px dashed $border;
+  border-radius: $radius-md;
+  color: $text-muted;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 8px;
+  background: transparent;
+  transition: all 0.2s;
+  cursor: default;
+
+  &:hover {
+    background: rgba(0,0,0,0.02);
+    border-color: $text-secondary;
+    color: $text-main;
+  }
+}
+
+// TIMELINE CARD — photo gradient transitioning to white
+.timelineCard {
+  display: flex;
+  flex-direction: column;
+  background: $white;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $border;
+  box-shadow: $shadow-soft;
+  cursor: grab;
+  transition: all $duration $ease;
+  position: relative;
+
+  &:active { cursor: grabbing; }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-hover;
+    border-color: rgba(232,108,44,0.2);
+  }
+}
+
+.timelineCardImage {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+}
+
+// Gradient overlay that bleeds from photo into white card body
+.timelineCardGradient {
+  height: 36px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), $white);
+  margin-top: -36px;
+  position: relative;
+  z-index: 1;
+}
+
+.timelineCardBody {
+  padding: 8px 14px 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timelineCardInfo {
+  flex: 1;
+
+  .tcName {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $text-main;
+    margin: 0 0 2px;
+    line-height: 1.2;
+  }
+
+  .tcMeta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: $text-muted;
+    font-weight: 500;
+    flex-wrap: wrap;
+  }
+
+  .tcType {
+    display: inline-block;
+    background: rgba(232,108,44,0.1);
+    color: $accent;
+    border-radius: 20px;
+    padding: 1px 7px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+.tcActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  .timelineCard:hover & { opacity: 1; }
+}
+
+.tcRemoveBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255,59,48,0.1);
+  color: #FF3B30;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+
+  &:hover { background: #FF3B30; color: $white; }
+}
+
+.tcDragHandle {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $border;
+  cursor: grab;
+  transition: color 0.2s;
+
+  &:active { cursor: grabbing; }
+  &:hover { color: $text-muted; }
+}
+
+// Empty state
+.emptyTimeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  text-align: center;
+
+  .emptyIcon {
+    color: $border;
+    margin-bottom: 16px;
+  }
+
+  h3 { font-size: 1rem; margin: 0 0 6px; color: $text-secondary; }
+  p  { font-size: 0.85rem; color: $text-muted; line-height: 1.5; max-width: 220px; }
+}
+
+.exploreArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  overflow: hidden;
+}
+
+.exploreHeader {
+  padding: 20px 28px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(244,241,234,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  flex-shrink: 0;
+
+  h2 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin: 0;
+    color: $text-main;
+    letter-spacing: -0.01em;
+  }
+}
+
+.mapNavBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: $accent;
+  color: $white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $duration $ease;
+  box-shadow: 0 4px 14px rgba(232,108,44,0.15);
+  font-family: 'Inter', sans-serif;
+
+  &:hover {
+    background: $accent-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,108,44,0.3);
+  }
+}
+
+// ─── CATEGORY FILTER ──────────────────────────────────────────────
+.categoryFilter {
+  display: flex;
+  gap: 10px;
+  padding: 16px 28px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+.filterBtn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid $border;
+  background: $white;
+  color: $text-secondary;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  box-shadow: $shadow-soft;
+
+  &:hover {
+    background: rgba(232,108,44,0.08);
+    color: $accent;
+    border-color: rgba(232,108,44,0.3);
+    transform: translateY(-1px);
+  }
+
+  &.activeFilter {
+    background: $accent;
+    color: $white;
+    border-color: $accent;
+    box-shadow: 0 4px 12px rgba(232,108,44,0.25);
+
+    &:hover {
+      background: $accent-hover;
+      border-color: $accent-hover;
+    }
+  }
+}
+
+// ─── MASONRY PINTEREST GRID ───────────────────────────────────────
+.masonryGrid {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 20px 24px 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-thumb {
+    background: $border;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 1000px) {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+
+  @media (max-width: 700px) {
+    padding: 4px 14px 24px 16px;
+    grid-template-columns: 1fr;
+  }
+}
+
+// Pinterest card
+// Pinterest card
+.pinterestCard {
+  break-inside: avoid;
+  border-radius: $radius-md;
+  overflow: hidden;
+  position: relative;
+  cursor: grab;
+  margin-bottom: 14px;
+  background: $white;
+  transition: transform 0.3s $ease, box-shadow 0.3s $ease;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  &:active {
+    cursor: grabbing;
+    transform: scale(0.98);
+    opacity: 0.85;
+  }
+
+  &:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  &.isDraggingActive {
+    opacity: 0.5;
+    transform: scale(0.97);
+  }
+}
+
+.pcImageWrapper {
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-soft;
+  transition: box-shadow 0.3s, transform 0.3s;
+
+  .pinterestCard:hover & {
+    box-shadow: $shadow-hover;
+    transform: translateY(-2px);
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s $ease;
+    pointer-events: none;
+  }
+
+  .pinterestCard:hover & img { transform: scale(1.08); }
+}
+
+.pcAddBtn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $accent;
+  color: $white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.2s $ease;
+  box-shadow: 0 4px 12px rgba(232,108,44,0.3);
+  
+  .pinterestCard:hover & {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  &:hover {
+    transform: scale(1.1) !important;
+    background: $accent-hover;
+  }
+}
+
+.customDragGhost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  background: $white;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(232,108,44,0.3);
+  pointer-events: none;
+  z-index: 999999;
+  /* Will be translated and rotated via inline styles */
+  
+  .pcImageWrapper {
+    border-radius: $radius-md $radius-md 0 0;
+    box-shadow: none;
+  }
+}
+
+.pcMetaContainer {
+  padding: 14px 14px 16px;
+  background: $white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s $ease, opacity 0.25s $ease;
+}
+
+.pinterestCard:hover .pcMetaContainer {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.pcTitle {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  color: $text-main;
+  line-height: 1.25;
+}
+
+.pcDetails {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: $text-muted;
+  font-weight: 600;
+}
+
+.pcLocation {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pcRating {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #E86C2C;
+}
+.dragHint {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(6px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+
+  .pinterestCard:hover & { opacity: 1; }
+}
+
+// ─── MODAL (Convidar) ─────────────────────────────────────────────
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: modalFadeIn 0.25s ease;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modalBox {
+  background: $white;
+  width: 92%;
+  max-width: 420px;
+  border-radius: 24px;
+  padding: 36px 32px 32px;
+  position: relative;
+  animation: modalUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 32px 64px rgba(0,0,0,0.22);
+
+  h3 {
+    font-size: 1.4rem;
+    margin: 16px 0 6px;
+    color: $text-main;
+    font-weight: 800;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 0.9rem;
+    margin: 0 0 24px;
+    line-height: 1.6;
+  }
+}
+
+@keyframes modalUp {
+  from { opacity: 0; transform: translateY(50px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+.modalCloseBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $bg-secondary;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $text-muted;
+  transition: all 0.2s ease;
+
+  &:hover { background: #FFE5D6; color: $accent; }
+}
+
+.inviteInputRow {
+  display: flex;
+  gap: 8px;
+
+  input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid $border;
+    border-radius: $radius-sm;
+    outline: none;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s ease;
+
+    &:focus { border-color: $accent; }
+  }
+
+  button {
+    background: $accent;
+    color: $white;
+    border: none;
+    padding: 0 20px;
+    border-radius: $radius-sm;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover { background: $accent-hover; }
+  }
+}
+
+// ─── TUTORIAL ─────────────────────────────────────────────────────
+.tutorialIcon {
+  margin-bottom: 12px;
+}
+
+.tutorialList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  text-align: left;
+  
+  li {
+    color: $text-secondary;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    position: relative;
+    padding-left: 16px;
+    
+    &::before {
+      content: '•';
+      color: $accent;
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+      font-size: 1.2rem;
+      top: -2px;
+    }
+    
+    strong {
+      color: $text-main;
+    }
+  }
+}
+
+.tutorialBtn {
+  width: 100%;
+  padding: 14px;
+  background: $accent;
+  color: $white;
+  border: none;
+  border-radius: $radius-sm;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-family: 'Inter', sans-serif;
+
+  &:hover { background: $accent-hover; }
+}
+
+// ─── FINALIZAR ROTA BTN ──────────────────────────────────────────
+.finishRouteBtn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: $accent;
+  color: $white;
+  border: none;
+  border-radius: $radius-sm;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all $duration $ease;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 12px rgba(232,108,44,0.25);
+
+  &:hover { 
+    background: $accent-hover; 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(232,108,44,0.35);
+  }
+
+  &:disabled {
+    background: #E0E0E0;
+    color: #A0A0A0;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+// ─── CONFIRMATION MODAL ──────────────────────────────────────────
+.confirmRouteList {
+  max-height: 250px;
+  overflow-y: auto;
+  margin: 16px 0;
+  padding-right: 8px;
+
+  &::-webkit-scrollbar { width: 5px; }
+  &::-webkit-scrollbar-thumb {
+    background: $border;
+    border-radius: 10px;
+  }
+}
+
+.confirmRouteItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid $border;
+
+  &:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-sm;
+    object-fit: cover;
+  }
+
+  .itemInfo {
+    flex: 1;
+    h4 {
+      font-size: 0.95rem;
+      margin: 0 0 4px;
+      color: $text-main;
+      font-weight: 700;
+    }
+    p {
+      font-size: 0.8rem;
+      margin: 0;
+      color: $text-muted;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
+
+  .itemLink {
+    color: $accent;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 16px;
+    background: rgba(232,108,44,0.1);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s;
+
+    &:hover {
+      background: $accent;
+      color: $white;
+    }
+  }
+}
+
+.confirmActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+
+  button {
+    flex: 1;
+    padding: 12px;
+    border-radius: $radius-sm;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    border: none;
+  }
+
+  .btnMap {
+    background: $text-main;
+    color: $white;
+
+    &:hover { background: #333; }
+  }
+
+  .btnConfirm {
+    background: $accent;
+    color: $white;
+
+    &:hover { background: $accent-hover; }
+  }
+}
+
+// ─── SUCCESS OVERLAY ──────────────────────────────────────────────
+.successOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(12px);
+  animation: successOverlayIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes successOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.successContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: successContentPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes successContentPop {
+  0%   { opacity: 0; transform: scale(0.7) translateY(30px); }
+  60%  { opacity: 1; transform: scale(1.05) translateY(-5px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.successCircle {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: $accent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: circleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  box-shadow:
+    0 0 0 0 rgba(232, 108, 44, 0.4),
+    0 20px 60px rgba(232, 108, 44, 0.35);
+
+  // Expanding ring pulse
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 3px solid rgba(232, 108, 44, 0.5);
+    animation: ringPulse 1.4s ease-out 0.4s forwards;
+    opacity: 0;
+  }
+
+  // Second ring for depth
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 2px solid rgba(232, 108, 44, 0.25);
+    animation: ringPulse 1.4s ease-out 0.6s forwards;
+    opacity: 0;
+  }
+}
+
+@keyframes circleIn {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes ringPulse {
+  0%   { transform: scale(0.8); opacity: 0; }
+  30%  { opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.successCheck {
+  color: $white;
+  animation: checkDraw 0.45s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+@keyframes checkDraw {
+  0%   { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+  50%  { opacity: 1; transform: scale(1.2) rotate(5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.successTitle {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: $white;
+  margin: 0;
+  letter-spacing: -0.02em;
+  animation: textSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.successSubtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  font-weight: 500;
+  animation: textSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+@keyframes textSlideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

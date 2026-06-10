@@ -1,0 +1,183 @@
+.container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f3ee;
+  background-image: url('../../../public/assets/Gemini_Generated_Image_uoi7pjuoi7pjuoi7.png');
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.15), transparent 35%),
+              radial-gradient(circle at bottom left, rgba(255, 255, 255, 0.12), transparent 25%);
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 30px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 20px 60px rgba(4, 28, 59, 0.16);
+  backdrop-filter: blur(18px);
+  text-align: center;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-align: center;
+  color: transparent;
+  background: linear-gradient(45deg, #f2b705 28%, #038c33 48%, #0367a6 72%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.title {
+  font-size: 26px;
+  color: #10203a;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #4f5d78;
+  margin-bottom: 28px;
+}
+
+.formGroup {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #28354f;
+}
+
+.labelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgotPass {
+  font-size: 12px;
+  color: #f57c00;
+  text-decoration: none;
+}
+
+.inputWrapper {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 14px 14px 44px;
+  border: 1px solid rgba(56, 71, 108, 0.18);
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #1a2340;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #fbc02d;
+}
+
+.icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #7f8aac;
+}
+
+.btnPrimary {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #fbc02d 0%, #f57c00 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btnPrimary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.divider {
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  color: #9aa1b5;
+  font-size: 12px;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(154, 161, 181, 0.35);
+  margin: 0 12px;
+}
+
+.signupText {
+  font-size: 13px;
+  color: #5d657d;
+  margin-bottom: 14px;
+}
+
+.btnOutline {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid rgba(56, 71, 108, 0.18);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  color: #22304c;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 540px) {
+  .container {
+    padding: 20px 16px;
+  }
+
+  .card {
+    padding: 28px 22px;
+    border-radius: 24px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}
