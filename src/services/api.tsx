@@ -34,4 +34,63 @@ export const getLocais = async (): Promise<Estabelecimento[]> => {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   Admin API — Endpoints para o painel administrativo
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const getAuthHeaders = () => {
+  const token = localStorage.getItem("@Sergipanidade:token");
+  return { Authorization: `Bearer ${token}` };
+};
+
+/* ─── Usuários ───────────────────────────────────────────────────────────── */
+export const getUsuarios = async () => {
+  try {
+    const response = await api.get('/users', {
+      headers: getAuthHeaders(),
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao buscar usuários:', error);
+    throw error;
+  }
+};
+
+export const deleteUsuario = async (id: number) => {
+  try {
+    const response = await api.delete(`/users/${id}`, {
+      headers: getAuthHeaders(),
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao deletar usuário:', error);
+    throw error;
+  }
+};
+
+/* ─── Estabelecimentos (admin) ───────────────────────────────────────────── */
+export const getEstabelecimentos = async () => {
+  try {
+    const response = await api.get('/locais', {
+      headers: getAuthHeaders(),
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao buscar estabelecimentos:', error);
+    throw error;
+  }
+};
+
+export const deleteEstabelecimento = async (id: number) => {
+  try {
+    const response = await api.delete(`/locais/${id}`, {
+      headers: getAuthHeaders(),
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Erro ao deletar estabelecimento:', error);
+    throw error;
+  }
+};
+
 export default api;

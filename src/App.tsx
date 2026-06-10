@@ -14,8 +14,23 @@ import Chatbot from './Pages/Chatbot/chatbot.tsx';
 import Curiosidades from './Pages/Curiosidades/Curiosidades.tsx';
 import TripPlanner from './Pages/TripPlanner/TripPlanner.tsx';
 import { Chatbot as ChatComponent } from './components/Chatbot/chatbot.tsx';
+import AdminDashboard from './Pages/AdminDashboard/AdminDashboard.tsx';
 
 function App() {
+  React.useEffect(() => {
+    // Simulador de contagem de acessos (Visualizações do site)
+    const storedViews = localStorage.getItem('@Sergipanidade:site_views');
+    const sessionCounted = sessionStorage.getItem('@Sergipanidade:session_counted');
+    
+    let currentViews = storedViews ? parseInt(storedViews, 10) : 0; // Base inicial
+
+    if (!sessionCounted) {
+      currentViews += 1;
+      localStorage.setItem('@Sergipanidade:site_views', currentViews.toString());
+      sessionStorage.setItem('@Sergipanidade:session_counted', 'true');
+    }
+  }, []);
+
   return (
     
     <Router>
@@ -23,6 +38,7 @@ function App() {
         <Routes>
           <Route path='/NewUser' element={<NewUser />} />
           <Route path='' element={<Login />} />
+          <Route path='/admin/dashboard' element={<AdminDashboard />} />
           <Route
             path="*"
             element={
@@ -54,3 +70,4 @@ function App() {
 }
 
 export default App;
+

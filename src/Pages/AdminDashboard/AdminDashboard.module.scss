@@ -1,0 +1,745 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Admin Dashboard – Sergipanidade
+   Seguindo a paleta quente: ambar, laranja, verde sergipano
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+$primary: #f57c00;
+$primary-light: #fbc02d;
+$primary-dark: #e65100;
+$green: #038c33;
+$bg-page: #f5f3ee;
+$bg-card: rgba(255, 255, 255, 0.96);
+$text-dark: #10203a;
+$text-muted: #4f5d78;
+$text-light: #7f8aac;
+$border: rgba(56, 71, 108, 0.1);
+$radius: 16px;
+$radius-sm: 10px;
+$shadow-sm: 0 2px 8px rgba(4, 28, 59, 0.06);
+$shadow-md: 0 8px 30px rgba(4, 28, 59, 0.1);
+$sidebar-width: 260px;
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  background: $bg-page;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ─── Sidebar ────────────────────────────────────────────────────────────── */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: $sidebar-width;
+  background: linear-gradient(180deg, #1a1f36 0%, #10172a 100%);
+  padding: 28px 16px;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  overflow-y: auto;
+}
+
+.sidebarBrand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 8px 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 24px;
+}
+
+.brandLogo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-right: 2px;
+}
+
+.brandLogoImg {
+  height: 38px;
+}
+
+.brandText {
+  font-size: 18px;
+  font-weight: 800;
+  color: $primary;
+  letter-spacing: -1.5px;
+  margin-right: 8px;
+}
+
+.brandBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(251, 192, 45, 0.15);
+  color: $primary-light;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: $radius-sm;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.navItemActive {
+  color: white !important;
+  background: linear-gradient(90deg, rgba($primary, 0.25) 0%, rgba($primary, 0.08) 100%) !important;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 60%;
+    border-radius: 0 3px 3px 0;
+    background: $primary-light;
+  }
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: $radius-sm;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 8px;
+
+  &:hover {
+    background: rgba(220, 38, 38, 0.12);
+    color: #fca5a5;
+    border-color: rgba(220, 38, 38, 0.2);
+  }
+}
+
+/* ─── Main content ───────────────────────────────────────────────────────── */
+.main {
+  margin-left: $sidebar-width;
+  flex: 1;
+  padding: 32px 36px;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.pageTitle {
+  font-size: 28px;
+  font-weight: 800;
+  color: $text-dark;
+  margin: 0 0 6px;
+}
+
+.pageSubtitle {
+  font-size: 14px;
+  color: $text-muted;
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dateLabel {
+  font-size: 13px;
+  color: $text-light;
+  padding: 8px 16px;
+  background: $bg-card;
+  border-radius: 10px;
+  border: 1px solid $border;
+}
+
+/* ─── Dashboard content ──────────────────────────────────────────────────── */
+.dashContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Metrics grid */
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.metricCard {
+  background: $bg-card;
+  border-radius: $radius;
+  padding: 22px 20px;
+  border: 1px solid $border;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: $shadow-sm;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.metricIconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metricInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.metricLabel {
+  font-size: 12.5px;
+  color: $text-light;
+  font-weight: 500;
+}
+
+.metricValue {
+  font-size: 26px;
+  font-weight: 800;
+  color: $text-dark;
+  line-height: 1.1;
+}
+
+.metricChange {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.changeUp {
+  color: #16a34a;
+  background: rgba(22, 163, 74, 0.08);
+}
+
+.changeDown {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+/* ─── Charts row ─────────────────────────────────────────────────────────── */
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+}
+
+.chartCard {
+  background: $bg-card;
+  border-radius: $radius;
+  padding: 24px;
+  border: 1px solid $border;
+  box-shadow: $shadow-sm;
+}
+
+.chartHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0;
+  }
+}
+
+.chartBadge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba($primary, 0.08);
+  color: $primary;
+}
+
+/* Bar chart */
+.barChart {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 180px;
+  padding-top: 10px;
+}
+
+.barCol {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+}
+
+.barTrack {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(180deg, $primary-light 0%, $primary 100%);
+  transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 4px;
+  position: relative;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.barLabel {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: $text-light;
+}
+
+/* Distribution list */
+.distributionList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.distItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.distLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+  font-size: 13px;
+  font-weight: 500;
+  color: $text-dark;
+}
+
+.distDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.distBarTrack {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(56, 71, 108, 0.06);
+  overflow: hidden;
+}
+
+.distBar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.distPct {
+  font-size: 13px;
+  font-weight: 700;
+  color: $text-dark;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* ─── Table cards ────────────────────────────────────────────────────────── */
+.tableCard {
+  background: $bg-card;
+  border-radius: $radius;
+  border: 1px solid $border;
+  box-shadow: $shadow-sm;
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid $border;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0;
+  }
+}
+
+.viewAllBtn {
+  font-size: 13px;
+  font-weight: 600;
+  color: $primary;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $primary-dark;
+  }
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: $text-light;
+    background: rgba(56, 71, 108, 0.03);
+    border-bottom: 1px solid $border;
+  }
+
+  td {
+    padding: 14px 20px;
+    font-size: 13.5px;
+    color: $text-muted;
+    border-bottom: 1px solid $border;
+    white-space: nowrap;
+  }
+
+  tr {
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(251, 192, 45, 0.03);
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+.tdId {
+  font-weight: 600;
+  color: $text-light !important;
+  font-size: 12px !important;
+}
+
+.tdName {
+  font-weight: 600;
+  color: $text-dark !important;
+}
+
+.cityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: $text-muted;
+
+  svg {
+    color: $primary;
+  }
+}
+
+.ratingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.statusAtivo {
+  background: rgba(22, 163, 74, 0.08);
+  color: #16a34a;
+}
+
+.statusPendente {
+  background: rgba(245, 158, 11, 0.08);
+  color: #f59e0b;
+}
+
+.statusInativo {
+  background: rgba(220, 38, 38, 0.08);
+  color: #dc2626;
+}
+
+/* ─── Toolbar ────────────────────────────────────────────────────────────── */
+.toolbarCard {
+  background: $bg-card;
+  border-radius: $radius;
+  border: 1px solid $border;
+  box-shadow: $shadow-sm;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.searchWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 440px;
+  padding: 0 4px;
+  color: $text-light;
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: $text-dark;
+
+    &::placeholder {
+      color: $text-light;
+    }
+  }
+}
+
+.resultCount {
+  font-size: 12.5px;
+  color: $text-light;
+  font-weight: 500;
+}
+
+/* Action buttons in table */
+.actionBtns {
+  display: flex;
+  gap: 6px;
+}
+
+.actionBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  background: transparent;
+  color: $text-light;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: $primary;
+    border-color: rgba($primary, 0.3);
+    background: rgba($primary, 0.04);
+  }
+}
+
+.actionDanger {
+  &:hover {
+    color: #dc2626 !important;
+    border-color: rgba(220, 38, 38, 0.3) !important;
+    background: rgba(220, 38, 38, 0.04) !important;
+  }
+}
+
+/* User cell with avatar */
+.userCell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userAvatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+/* ─── Responsividade ─────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .metricsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chartsRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    width: 70px;
+    padding: 20px 8px;
+    align-items: center;
+  }
+
+  .sidebarBrand {
+    padding: 0 0 20px;
+    justify-content: center;
+  }
+
+  .brandText, .brandBadge {
+    display: none;
+  }
+
+  .navItem span, .logoutBtn span {
+    display: none;
+  }
+
+  .navItem, .logoutBtn {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .main {
+    margin-left: 70px;
+    padding: 24px 16px;
+  }
+
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .pageTitle {
+    font-size: 22px;
+  }
+}
+
+/* ─── Loading / Error states ─────────────────────────────────────────────── */
+.loadingState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: $text-light;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(56, 71, 108, 0.1);
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.retryBtn {
+  padding: 8px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  background: rgba(220, 38, 38, 0.04);
+  color: #dc2626;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(220, 38, 38, 0.08);
+  }
+}
