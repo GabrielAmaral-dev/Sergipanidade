@@ -6,7 +6,6 @@ import { getLocais } from '../../services/api.tsx';
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import CategoryOutlinedIcon from "@mui/icons-material/CategoryOutlined";
 import SearchIcon from "@mui/icons-material/Search";
-import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import StarIcon from "@mui/icons-material/Star";
 import PoolOutlinedIcon from "@mui/icons-material/PoolOutlined";
 import LocalParkingOutlinedIcon from "@mui/icons-material/LocalParkingOutlined";
@@ -124,7 +123,6 @@ const Stores: React.FC = () => {
   const [categoriaAtiva, setCategoriaAtiva] = useState<Categoria>('restaurantes');
   const [busca, setBusca] = useState('');
   const [categoriaBusca, setCategoriaBusca] = useState('Todas as Categorias');
-  const [filtrosAbertos, setFiltrosAbertos] = useState(false);
   const [stores, setStores] = useState<IEstabelecimento[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -258,34 +256,7 @@ const Stores: React.FC = () => {
               ? 'Restaurantes típicos'
               : 'Hotéis e Pousadas'}
           </h1>
-          <button
-            className={styles.filterButton}
-            onClick={() => setFiltrosAbertos((prev) => !prev)}
-          >
-            <FilterAltOutlinedIcon sx={{ fontSize: 24 }} />
-          </button>
         </div>
-
-        {filtrosAbertos && (
-          <div className={styles.filterPanel}>
-            <div className={styles.filterItem}>
-              <span className={styles.toggle}></span>
-              <strong>Promoções 🏷️</strong>
-              <span>5</span>
-            </div>
-            <div className={styles.filterItem}>
-              <span className={styles.toggle}></span>
-              <strong>Preço máximo</strong>
-              <span>R$ 300</span>
-            </div>
-            <div className={styles.filterItem}>
-              <span className={styles.toggle}></span>
-              <strong>Populares 🔥</strong>
-              <span>16</span>
-            </div>
-          </div>
-        )}
-
         <div className={styles.pageIntro}>
           <p>
             {categoriaAtiva === 'restaurantes'
