@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './Profile.module.scss';
+import { useAuth } from '../../services/AuthContext';
 
 // Ícones do Material UI
 import EditIcon from '@mui/icons-material/Edit';
@@ -23,15 +24,24 @@ import DeleteForeverIcon from '@mui/icons-material/DeleteForever';
 
 const Profile: React.FC = () => {
   const navigate = useNavigate();
+  const { usuario } = useAuth();
+
+  // Gera o username a partir do nome: minúsculas e espaços → underscores
+  const generateUsername = (nome: string) =>
+    nome.trim().toLowerCase().replace(/\s+/g, '_');
+
+  const loggedName = usuario?.nome ?? 'Usuário';
+  const loggedUsername = generateUsername(loggedName);
+  const avatarInitial = loggedName.charAt(0).toUpperCase();
 
   const [user, setUser] = useState({
-    name: "Mateus Oliveira",
-    username: "mateus_oliveira",
+    name: loggedName,
+    username: loggedUsername,
     location: "Aracaju, Sergipe",
-    bio: "Explorador nato das belezas sergipanas. Adoro descobrir novos sabores na Orla de Atalaia e trilhas escondidas pelo interior do nosso estado.",
-    memberSince: "Março 2023",
-    totalVisits: 42,
-    reviewsCount: 18,
+    bio: "",
+    memberSince: "—",
+    totalVisits: 0,
+    reviewsCount: 0,
     favorites: [
       { id: 1, name: "Mercado Central", category: "ARTESANATO", location: "Centro, Aracaju", rating: 5, image: "https://placehold.co/400x200/e2e8f0/64748b?text=Mercado" },
       { id: 2, name: "Mangue e Piche", category: "GASTRONOMIA", location: "Mosqueiro, Aracaju", rating: 5, image: "https://placehold.co/400x200/e2e8f0/64748b?text=Restaurante" }
@@ -42,6 +52,17 @@ const Profile: React.FC = () => {
       { id: 3, name: "Praia do Saco", location: "Estância, SE", date: "15 OUT 2023", image: "https://placehold.co/100x100/e2e8f0/64748b?text=Praia" }
     ]
   });
+
+  // Sincroniza o nome/username caso o contexto de auth carregue após o render inicial
+  useEffect(() => {
+    if (usuario?.nome) {
+      setUser(prev => ({
+        ...prev,
+        name: usuario.nome,
+        username: generateUsername(usuario.nome),
+      }));
+    }
+  }, [usuario]);
 
   const [editingPhotoType, setEditingPhotoType] = useState<'avatar' | 'cover' | null>(null);
   const [currentAvatar, setCurrentAvatar] = useState<string | null>(null);
@@ -128,7 +149,7 @@ const Profile: React.FC = () => {
           <div className={styles.profileHeader}>
             <div className={styles.avatarWrapper}>
               <img 
-                src={currentAvatar || "https://placehold.co/150x150/1e293b/ffffff?text=M"} 
+                src={currentAvatar || `https://placehold.co/150x150/1e293b/ffffff?text=${avatarInitial}`} 
                 alt="Avatar" 
                 className={styles.avatarImage} 
               />
@@ -273,7 +294,7 @@ const Profile: React.FC = () => {
             </div>
             <div className={styles.scrollableBody}>
               <div className={editingPhotoType === 'avatar' ? styles.previewAvatarWrapper : styles.previewCoverWrapper}>
-                {previewUrl ? <img src={previewUrl} alt="Preview" className={editingPhotoType === 'avatar' ? styles.previewAvatarImage : styles.previewCoverImage} /> : <div className={styles.placeholderAvatar}>M</div>}
+                {previewUrl ? <img src={previewUrl} alt="Preview" className={editingPhotoType === 'avatar' ? styles.previewAvatarImage : styles.previewCoverImage} /> : <div className={styles.placeholderAvatar}>{avatarInitial}</div>}
               </div>
               <input type="file" accept="image/*" ref={fileInputRef} style={{display: 'none'}} onChange={handleFileChange} />
               <button className={styles.chooseImageBtn} onClick={() => fileInputRef.current?.click()}>Escolher Imagem</button>

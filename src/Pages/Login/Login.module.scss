@@ -7,7 +7,7 @@
   padding: 40px 20px;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f5f3ee;
-  background-image: url('../../../public/assets/Gemini_Generated_Image_uoi7pjuoi7pjuoi7.png');
+  background-image: url('../../../public/assets/canions.jpg');
   background-size: 100%;
   background-repeat: no-repeat;
 }
@@ -161,6 +161,62 @@
   color: #22304c;
   font-weight: 600;
   cursor: pointer;
+}
+
+.adminIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, rgba(245, 124, 0, 0.08) 0%, rgba(251, 192, 45, 0.08) 100%);
+  border: 1px solid rgba(245, 124, 0, 0.18);
+  color: #f57c00;
+  font-size: 11.5px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  animation: fadeSlideIn 0.3s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.btnAdmin {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(56, 71, 108, 0.12);
+  border-radius: 16px;
+  background: transparent;
+  color: #7f8aac;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+
+  &:hover {
+    border-color: rgba(245, 124, 0, 0.25);
+    color: #f57c00;
+    background: rgba(245, 124, 0, 0.03);
+  }
+}
+
+.btnAdminActive {
+  border-color: rgba(245, 124, 0, 0.3);
+  color: #f57c00;
+  background: rgba(245, 124, 0, 0.04);
 }
 
 @media (max-width: 540px) {
