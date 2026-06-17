@@ -8,6 +8,7 @@ import Home from './Pages/Home/Home.tsx';
 import Footer from './components/Footer/Footer.tsx';
 import { AuthProvider } from './services/AuthContext.tsx';
 import Stores from './Pages/Stores/Stores.tsx';
+import StoreDetails from './Pages/StoreDetails/StoreDetails.tsx';
 import Profile from './Pages/UserPage/Profile.tsx';
 import FavoritesPage from './Pages/FavoritesPage/FavoritesPage.tsx';
 import Chatbot from './Pages/Chatbot/chatbot.tsx';
@@ -51,6 +52,7 @@ function App() {
                       <Route path="/" element={<Navigate to="/Home" />} />
                       <Route path='/mapa' element={<Mapa />} />
                       <Route path="/estabelecimentos" element={<Stores />} />
+                      <Route path="/estabelecimentos/:id" element={<StoreDetails />} />
                       <Route path="/curiosidades" element={<Curiosidades />} />
                       <Route path="favorites" element={<FavoritesPage />} />
                       <Route path="perfil" element={<Profile />} />

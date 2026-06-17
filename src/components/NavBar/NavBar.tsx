@@ -1,25 +1,33 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import styles from './NavBar.module.scss';
 import SearchIcon from '@mui/icons-material/Search';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
 
 function NavBar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      setIsScrolled(window.scrollY > 20);
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location]);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(prev => !prev);
+  };
 
   return (
     <nav className={`${styles.navBar} ${isScrolled ? styles.scrolled : ''}`}>
@@ -34,11 +42,21 @@ function NavBar() {
         <span className={styles.brandText}>ergipanidade</span>
       </div>
 
-      <ul className={styles.menu}>
+      <button
+        className={styles.mobileToggle}
+        onClick={toggleMobileMenu}
+        aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+        aria-expanded={mobileMenuOpen}
+      >
+        {mobileMenuOpen ? <CloseIcon className={styles.icon} /> : <MenuIcon className={styles.icon} />}
+      </button>
+
+      <ul className={`${styles.menu} ${mobileMenuOpen ? styles.menuOpen : ''}`}>
         <li>
           <NavLink 
             to="/Home" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
+            onClick={() => setMobileMenuOpen(false)}
           >
             Início
           </NavLink>
@@ -47,6 +65,7 @@ function NavBar() {
           <NavLink 
             to="/mapa" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
+            onClick={() => setMobileMenuOpen(false)}
           >
             Mapa
           </NavLink>
@@ -55,22 +74,25 @@ function NavBar() {
           <NavLink 
             to="/estabelecimentos" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
+            onClick={() => setMobileMenuOpen(false)}
           >
             Estabelecimentos
           </NavLink>
         </li>
-        <li>
+        {/* <li>
           <NavLink 
             to="/chat" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
+            onClick={() => setMobileMenuOpen(false)}
           >
             Chat
           </NavLink>
-        </li>
+        </li> */}
         <li>
           <NavLink 
             to="/roteiro" 
             className={({ isActive }) => isActive ? `${styles.navLink} ${styles.activeLink}` : styles.navLink}
+            onClick={() => setMobileMenuOpen(false)}
           >
             Roteiro
           </NavLink>

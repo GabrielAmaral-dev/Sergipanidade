@@ -34,8 +34,65 @@ export const getLocais = async (): Promise<Estabelecimento[]> => {
   }
 }
 
+export interface SavedRouteStep {
+  id: string;
+  time: string;
+  localId: number;
+  nome: string;
+  tipo: string;
+  cidade: string;
+  endereco?: string;
+  latitude?: number;
+  longitude?: number;
+  imagem?: string;
+}
+
+export interface SavedRoute {
+  id?: string | null;
+  dayNumber: number;
+  date: string;
+  createdAt?: string;
+  steps: SavedRouteStep[];
+}
+
+export const getLocalById = async (id: number): Promise<Estabelecimento | undefined> => {
+  const locais = await getLocais();
+  return locais.find((local) => local.id.toString() === id.toString());
+};
+
+export const saveRoute = async (route: SavedRoute) => {
+  const token = localStorage.getItem("@Sergipanidade:token");
+  route.id = null;
+  try {
+    const response = await api.post('/roteiros', route, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Falha ao salvar roteiro no servidor:', error);
+    throw error;
+  }
+};
+
+export const getRoutes = async (): Promise<SavedRoute[]> => {
+  const token = localStorage.getItem("@Sergipanidade:token");
+  try {
+    const response = await api.get('/roteiros', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Falha ao carregar roteiros do servidor:', error);
+    throw error;
+  }
+};
+
 /* ═══════════════════════════════════════════════════════════════════════════
-   Admin API — Endpoints para o painel administrativo
+  Admin API — Endpoints para o painel administrativo
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const getAuthHeaders = () => {
